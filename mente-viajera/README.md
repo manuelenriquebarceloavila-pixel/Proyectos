@@ -1,0 +1,1 @@
+# Mente Viajera\n\nPrototipo inicial. Sopas con 5 a 25 palabras aleatorias, sin posiciones reveladas; selección en líneas horizontales, verticales y diagonales. React/Vite.\n\n`npm install` y `npm run dev`
