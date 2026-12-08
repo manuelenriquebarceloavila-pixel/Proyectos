@@ -225,3 +225,77 @@ body{min-width:320px;overflow-x:hidden}
  .welcome-map .atlas-sky{height:300px;min-height:300px}
  .welcome-bottom{margin-top:10px}
 }
+
+
+/* Ajuste fiel a la referencia móvil: mapa primero, avatar recortado sin fondo y ruta progresiva */
+.avatar-svg{background:transparent!important;object-fit:contain!important;object-position:center bottom!important;border-radius:0!important;mix-blend-mode:normal}
+.avatar-frame{background:transparent!important}
+.avatar-frame .avatar-svg.small{object-fit:cover!important;object-position:center 18%!important}
+.welcome-copy{background:linear-gradient(180deg,#b8efff 0%,#69cbed 60%,#168fc8 100%)!important}
+.welcome-avatar{background:transparent!important;overflow:visible!important}
+.welcome-avatar img{background:transparent!important;object-fit:contain!important;object-position:center bottom!important;border-radius:0!important;filter:drop-shadow(0 8px 8px #06466c66)!important}
+.atlas-lock{position:absolute;z-index:3;transform:translate(-50%,-50%);display:grid;place-items:center;width:38px;height:44px;border:3px solid #fff;border-radius:22px 22px 22px 7px;background:linear-gradient(#e5efff,#899db9);box-shadow:0 4px 0 #526b8a,0 6px 10px #043d6a66;font-size:19px;pointer-events:none}
+.candy-node{width:46px;height:48px;min-width:46px;min-height:48px;padding:2px;border:3px solid #fff;border-radius:50% 50% 48% 48%;gap:0}
+.candy-node span{font-size:17px;line-height:19px}
+.candy-node small{font-size:7px;line-height:9px;color:#fff}
+.candy-node b{top:calc(100% + 5px)!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;padding:4px 7px;font-size:9px;max-width:86px;white-space:nowrap;z-index:4}
+.candy-node.locked{filter:saturate(.7)}
+.candy-node.chosen{z-index:8}
+.welcome-level{width:100%;min-width:0}
+.welcome-progressbar{display:flex;align-items:center;gap:9px}
+.welcome-progressbar>div{flex:1;height:13px;margin:6px 0;border:2px solid #fff;border-radius:20px;background:#59258d;overflow:hidden}
+.welcome-progressbar>div i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#ffe45a,#ff9e16)}
+.welcome-progressbar>b{font-size:12px;color:#fff;white-space:nowrap}
+.welcome-level>small{display:block;font-size:10px;line-height:1.2}
+@media(max-width:720px){
+ .app-shell:has(.welcome-screen) .main-panel{padding:5px!important}
+ .welcome-screen{display:flex;flex-direction:column;gap:0;padding:10px 9px 13px;min-height:0;border-radius:27px}
+ .welcome-top{align-items:center;gap:7px;margin-bottom:12px}
+ .game-logo{flex:1 1 120px;min-width:0}
+ .game-logo>span{font-size:34px}
+ .game-logo b{font-size:clamp(22px,6vw,29px)}
+ .game-logo small{font-size:8px}
+ .welcome-wallet{flex:1 1 170px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;justify-content:end}
+ .welcome-wallet>span{justify-content:center;padding:5px 6px;font-size:12px;min-width:0}
+ .welcome-wallet>button{grid-column:2;justify-self:end;width:34px;height:34px;padding:5px}
+ .welcome-world{display:flex;flex-direction:column;gap:12px;min-height:0}
+ .welcome-map{order:0;display:flex;flex-direction:column;padding:7px;min-height:0;border-radius:22px}
+ .welcome-map-heading{padding:6px 5px 9px;gap:5px}
+ .welcome-map-heading span{font-size:clamp(15px,4.2vw,20px)}
+ .welcome-map-heading small{font-size:9px;white-space:nowrap}
+ .welcome-map .atlas{display:flex;flex:1;min-height:0}
+ .welcome-map .atlas-sky{height:clamp(285px,83vw,370px)!important;min-height:285px;flex:0 0 auto;border-radius:16px}
+ .welcome-map .candy-node{width:40px;height:42px;min-width:40px;min-height:42px}
+ .welcome-map .candy-node span{font-size:15px}
+ .welcome-map .candy-node small{font-size:6px}
+ .welcome-map .candy-node b{font-size:8px;padding:4px 6px;max-width:82px}
+ .welcome-play{bottom:10px;width:min(270px,66%)}
+ .welcome-play .green-btn{min-height:58px;font-size:22px;border-width:4px}
+ .welcome-play .green-btn small{font-size:12px}
+ .welcome-copy{order:1;min-height:clamp(300px,95vw,410px);height:clamp(300px,95vw,410px);border-radius:23px}
+ .hello-scroll{top:8%;left:4%;right:auto;width:53%;padding:11px 9px;border-radius:18px 18px 23px 23px}
+ .hello-scroll small{font-size:11px}
+ .hello-scroll strong{font-size:clamp(23px,6vw,31px)}
+ .hello-scroll p{font-size:clamp(10px,2.9vw,12px);line-height:1.28}
+ .welcome-avatar{left:43%;right:0;width:57%;height:100%;bottom:0;align-items:flex-end}
+ .welcome-avatar img{width:100%;height:100%;max-width:none;object-fit:contain!important;object-position:center bottom!important}
+ .welcome-bottom{display:flex;flex-direction:column;align-items:stretch;gap:9px;margin-top:13px}
+ .welcome-level{width:100%;font-size:12px}
+ .game-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+ .game-nav button{min-width:0;min-height:70px;padding:5px 2px;border-radius:16px}
+ .game-nav button svg{width:24px;height:24px}
+ .game-nav button b{font-size:clamp(9px,2.7vw,11px)}
+ .welcome-screen:after{height:8px}
+ .welcome-benefits{display:none}
+}
+@media(max-width:390px){
+ .welcome-map .atlas-sky{height:clamp(275px,82vw,320px)!important}
+ .welcome-map .candy-node{width:36px;height:38px;min-width:36px;min-height:38px}
+ .welcome-map .candy-node b{font-size:7px;max-width:72px}
+ .atlas-lock{width:33px;height:39px;font-size:16px}
+ .welcome-copy{min-height:300px;height:300px}
+ .hello-scroll{width:55%;padding:8px}
+ .hello-scroll p{font-size:9px}
+ .welcome-avatar{left:45%;width:55%}
+ .welcome-play{width:65%}
+}
