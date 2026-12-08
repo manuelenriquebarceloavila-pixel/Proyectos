@@ -44,3 +44,40 @@
 .hero-explorer{width:52%;height:100%;left:24%;bottom:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:0}
 .hero-explorer .avatar-svg{width:100%;height:100%;object-fit:contain;object-position:center bottom;border-radius:0;filter:drop-shadow(0 8px 8px #173c4866)}
 @media(max-width:620px){.hero-explorer{left:18%;width:64%;height:100%}.hero-explorer .avatar-svg{object-fit:contain}}
+
+
+/* Rediseño Candy Crush: navegación limpia, mapa de aventura y avatar ilustrado */
+.avatar-svg{display:block;object-fit:contain;overflow:visible}
+.avatar-svg svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 4px #49205b35)}
+.avatar-svg.small{width:58px;height:58px;transform:none;border-radius:50%;overflow:hidden}
+.avatar-frame .avatar-svg.small svg{width:100%;height:100%;transform:scale(1.45) translateY(8%)}
+.hero-explorer{width:46%;height:100%;left:29%;bottom:0;display:flex;align-items:flex-end;justify-content:center;overflow:visible;background:none}
+.hero-explorer .avatar-svg{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.hero-explorer .avatar-svg svg{animation:manuel-bob 3.8s ease-in-out infinite;transform-origin:50% 90%}
+.sidebar nav{gap:10px;margin-top:4px}
+.sidebar nav button{min-height:54px;border-radius:17px;font-size:14px;font-weight:1000;box-shadow:0 4px 0 #d0b0ec}
+.sidebar nav button svg:last-child{display:none}
+.sidebar nav button.active{background:linear-gradient(180deg,#ffed9a,#ffc43b);border:2px solid #fff;color:#703b12;box-shadow:0 4px 0 #c88a2b}
+.sidebar .big-play{min-height:58px;border-radius:18px;font-size:19px}
+.atlas.candy-atlas{border:5px solid #fff;border-radius:26px;background:#0878b9;box-shadow:0 7px 0 #b98ce8,0 14px 24px #29104c35;overflow:hidden}
+.atlas-title{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;background:linear-gradient(180deg,#a9eaff,#fff);color:#4b247d}
+.atlas-title span{font-weight:1000;font-size:17px;text-shadow:0 1px white}
+.atlas-title small{font-weight:900;color:#8a50b2}
+.candy-atlas .atlas-sky{height:470px;background:linear-gradient(#31c0ee,#0577b7);position:relative}
+.candy-atlas .world-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.continent-label{position:absolute;z-index:2;color:#fff3bd;text-shadow:0 2px 3px #15557c;font-size:10px;font-weight:1000;letter-spacing:1.5px;pointer-events:none}
+.continent-label.na{left:10%;top:29%}.continent-label.sa{left:22%;top:68%}.continent-label.eu{left:53%;top:28%}.continent-label.af{left:55%;top:60%}.continent-label.as{right:12%;top:34%}
+.candy-node{position:absolute;z-index:4;transform:translate(-50%,-50%);min-width:46px;min-height:46px;border:3px solid #fff;border-radius:50%;padding:4px;background:linear-gradient(180deg,#ff9bdc,#e344ad);color:#fff;box-shadow:0 5px 0 #9d277d,0 7px 12px #073e6a66;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-shadow:0 1px 2px #69235a;animation:candy-hop 3s ease-in-out infinite}
+.candy-node:nth-of-type(2n){animation-delay:-1.3s}
+.candy-node span{font-size:15px;line-height:15px}
+.candy-node small{font-size:9px;font-weight:1000;line-height:10px}
+.candy-node b{position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(#fff,#f0dcff);border:2px solid white;border-radius:14px;padding:4px 9px;color:#51227e;text-shadow:none;font-size:10px;box-shadow:0 3px 0 #8752b4}
+.candy-node.chosen{background:linear-gradient(#fff38c,#ffad21);box-shadow:0 5px 0 #bc7815,0 0 0 5px #fff8,0 0 18px #ffe45a;scale:1.16}
+.candy-node.locked{background:linear-gradient(#a7b4c8,#687b9e);box-shadow:0 5px 0 #425a7e}
+.candy-node.locked b{color:#6a6c82}
+.candy-atlas .atlas-bottom{padding:13px 18px;background:linear-gradient(90deg,#fff1a2,#fff,#f0d8ff);font-size:12px}
+.route-progress{border:2px solid #fff}
+@keyframes manuel-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes candy-hop{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(max-width:980px){.sidebar{min-height:unset}.sidebar nav{grid-template-columns:repeat(4,1fr)}.sidebar nav button{min-height:58px;flex-direction:column;justify-content:center;font-size:11px;gap:4px}.candy-atlas .atlas-sky{height:380px}}
+@media(max-width:620px){.sidebar nav button{min-height:51px;font-size:10px}.atlas-title{padding:10px 12px}.atlas-title span{font-size:13px}.atlas-title small{font-size:9px}.candy-atlas .atlas-sky{height:310px}.candy-node{min-width:37px;min-height:37px;padding:2px}.candy-node span{font-size:12px;line-height:12px}.candy-node b{font-size:8px;padding:3px 6px}.continent-label{font-size:7px;letter-spacing:.5px}.hero-explorer{left:23%;width:54%}}
