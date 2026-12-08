@@ -1,5 +1,5 @@
 import React,{useMemo,useState,useEffect} from "react";
-import {Home,Globe2,Trophy,BookOpen,UserRound,Settings,Gift,Star,ChevronRight,Lock,Lightbulb,Shuffle,Volume2,Heart,CalendarDays,ArrowLeft,Play,Clock,Shield,HelpCircle,Music,Languages,Bell,Compass,MapPin,Plane,Medal,Camera,Check,Plus} from "lucide-react";
+import {Home,Globe2,Trophy,BookOpen,UserRound,Settings,Gift,Star,ChevronRight,Lock,Lightbulb,Shuffle,Volume2,Heart,CalendarDays,ArrowLeft,Play,Clock,Shield,HelpCircle,Music,Languages,Bell,Compass,MapPin,Plane,Medal,Camera,Check,Plus,Search} from "lucide-react";
 import {geoNaturalEarth1,geoPath} from "d3-geo";
 import {feature} from "topojson-client";
 import world from "world-atlas/countries-110m.json";
