@@ -36,3 +36,11 @@
 @keyframes route-glow{0%,100%{box-shadow:0 3px 0 #91c9c0}50%{box-shadow:0 3px 0 #91c9c0,0 0 14px #ffd85a88}}
 @keyframes ribbon-glow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Avatar original de Manuel: fotografía 3D proporcionada por el usuario */
+.avatar-svg{object-fit:cover;object-position:center 24%;border-radius:inherit}
+.avatar-svg.small{object-fit:cover;object-position:center 18%;transform:none}
+.hero-explorer{width:52%;height:100%;left:24%;bottom:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;border-radius:0}
+.hero-explorer .avatar-svg{width:100%;height:100%;object-fit:contain;object-position:center bottom;border-radius:0;filter:drop-shadow(0 8px 8px #173c4866)}
+@media(max-width:620px){.hero-explorer{left:18%;width:64%;height:100%}.hero-explorer .avatar-svg{object-fit:contain}}
