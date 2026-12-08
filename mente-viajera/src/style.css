@@ -299,3 +299,193 @@ body{min-width:320px;overflow-x:hidden}
  .welcome-avatar{left:45%;width:55%}
  .welcome-play{width:65%}
 }
+
+
+/* MENTE VIAJERA — entorno inmersivo de juego */
+.main-panel:has(.game-layout){
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.78) 0 2%,transparent 19%),
+    radial-gradient(ellipse at 90% 18%,rgba(255,255,255,.5) 0 2%,transparent 17%),
+    linear-gradient(180deg,#8fe2ff 0%,#d9f7ff 28%,#f7edff 100%);
+}
+.main-panel:has(.game-layout):before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:.42;
+  background:
+    radial-gradient(ellipse at 8% 100%,#36b95b 0 9%,transparent 10%),
+    radial-gradient(ellipse at 92% 100%,#49c66a 0 11%,transparent 12%),
+    radial-gradient(ellipse at 48% 0%,#fff 0 1%,transparent 28%),
+    repeating-linear-gradient(135deg,transparent 0 54px,rgba(255,255,255,.18) 55px 57px);
+  pointer-events:none;
+}
+.main-panel:has(.game-layout) .page-heading{
+  position:relative;
+  overflow:hidden;
+  padding:20px 23px;
+  margin:-4px -4px 16px;
+  border:3px solid #fff;
+  border-radius:22px;
+  background:
+    linear-gradient(90deg,rgba(4,76,139,.82),rgba(16,147,193,.45)),
+    linear-gradient(135deg,#1a9fd5,#66d9ee);
+  box-shadow:0 6px 0 #1977a6,0 10px 18px rgba(12,75,125,.2);
+}
+.main-panel:has(.game-layout) .page-heading:after{
+  content:"🏰   🌴   🏝️";
+  position:absolute;
+  right:18px;
+  bottom:9px;
+  font-size:clamp(24px,4vw,48px);
+  opacity:.9;
+  filter:drop-shadow(0 3px 2px #07517b66);
+  pointer-events:none;
+}
+.main-panel:has(.game-layout) .page-heading h1,
+.main-panel:has(.game-layout) .page-heading p,
+.main-panel:has(.game-layout) .page-heading small{color:#fff;text-shadow:0 2px 4px #064c78}
+.main-panel:has(.game-layout) .page-heading h1{font-size:clamp(25px,3.2vw,38px)}
+.main-panel:has(.game-layout) .map-level{
+  position:relative;z-index:1;
+  border:2px solid #fff;
+  border-radius:22px;
+  padding:10px 15px;
+  color:#633018;
+  background:linear-gradient(#fff2a9,#ffbd39);
+  box-shadow:0 4px 0 #bd7420;
+}
+.main-panel:has(.game-layout) .game-info{gap:8px;margin:0 0 15px}
+.main-panel:has(.game-layout) .game-info span{
+  border:2px solid #fff;
+  border-radius:22px;
+  padding:9px 13px;
+  color:#4e287b;
+  background:linear-gradient(180deg,#fff,#e9d8ff);
+  box-shadow:0 3px 0 #c7a3e9;
+  font-size:12px;
+}
+.main-panel:has(.game-layout) .game-layout{
+  grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);
+  align-items:stretch;
+  gap:15px;
+}
+.main-panel:has(.game-layout) .puzzle-card{
+  position:relative;
+  padding:clamp(10px,1.7vw,19px);
+  border:4px solid #fff;
+  border-radius:25px;
+  background:
+    radial-gradient(circle at 0 0,#fff9 0 5%,transparent 22%),
+    linear-gradient(145deg,#fff1b8 0%,#fff 38%,#e8faff 100%);
+  box-shadow:0 7px 0 #b47be0,0 12px 22px rgba(49,37,100,.16);
+}
+.main-panel:has(.game-layout) .puzzle-card:before{
+  content:"🔎  EXPEDICIÓN DE PALABRAS";
+  display:block;
+  margin:0 0 12px;
+  padding:9px 12px;
+  border-radius:15px;
+  color:#fff;
+  background:linear-gradient(90deg,#7c35c7,#bd58df);
+  border:2px solid #fff;
+  box-shadow:0 4px 0 #64239e;
+  font-size:12px;
+  font-weight:1000;
+  letter-spacing:.5px;
+  text-align:center;
+}
+.main-panel:has(.game-layout) .puzzle-grid{gap:4px}
+.main-panel:has(.game-layout) .letter{
+  border:1px solid #c5d7e8;
+  border-radius:9px;
+  color:#173b67;
+  background:linear-gradient(180deg,#fff 0%,#eaf4ff 100%);
+  box-shadow:0 3px 0 #b6cce0,0 4px 7px rgba(39,85,127,.12);
+  font-size:clamp(10px,1.45vw,18px);
+  transition:transform .12s,filter .12s,background .12s;
+}
+.main-panel:has(.game-layout) .letter.selected{
+  color:#63300a;
+  border:2px solid #ffb52e;
+  background:linear-gradient(#fff8a9,#ffbd28);
+  box-shadow:0 0 0 2px #fff,0 0 13px #ffb52e;
+  transform:scale(1.04);
+}
+.main-panel:has(.game-layout) .letter.solved{
+  color:#145a29;
+  border:2px solid #62c93e;
+  background:linear-gradient(#e4ffae,#7ce052);
+  box-shadow:0 0 0 2px #fff,0 3px 0 #4cae2d;
+}
+.main-panel:has(.game-layout) .word-list{
+  padding:17px;
+  border:3px solid #fff;
+  border-radius:23px;
+  background:linear-gradient(155deg,#fff 0%,#f3e6ff 52%,#e3f5ff 100%);
+  box-shadow:0 7px 0 #a875d4,0 12px 22px rgba(49,37,100,.14);
+}
+.main-panel:has(.game-layout) .word-list h3{
+  margin:-3px -3px 14px;
+  padding:12px;
+  border:2px solid #fff;
+  border-radius:15px;
+  color:#fff;
+  text-align:center;
+  background:linear-gradient(90deg,#7b35c8,#bd58df);
+  box-shadow:0 4px 0 #64239e;
+  font-size:16px;
+}
+.main-panel:has(.game-layout) .word-chips{gap:8px}
+.main-panel:has(.game-layout) .word-chips span{
+  padding:8px 10px;
+  border:1px solid #d4b7f0;
+  border-radius:12px;
+  color:#54247e;
+  background:linear-gradient(#fff,#eee0ff);
+  box-shadow:0 2px 0 #d6c0e8;
+  font-size:12px;
+}
+.main-panel:has(.game-layout) .word-chips .word-found{
+  color:#236b25;
+  border-color:#9ad47e;
+  background:linear-gradient(#f1ffdd,#c9f4a7);
+  box-shadow:0 2px 0 #94ca71;
+}
+.main-panel:has(.game-layout) .game-tools{grid-template-columns:1fr;gap:10px;margin-top:17px}
+.main-panel:has(.game-layout) .game-tools button{
+  min-height:48px;
+  border:2px solid #fff;
+  border-radius:15px;
+  color:#fff;
+  background:linear-gradient(180deg,#a64bea,#7628bc);
+  box-shadow:0 4px 0 #55208c;
+  font-size:13px;
+}
+.main-panel:has(.game-layout) .game-tools button:first-child{
+  background:linear-gradient(180deg,#ffda62,#f29a16);
+  box-shadow:0 4px 0 #b96a12;
+  color:#713d12;
+}
+.main-panel:has(.game-layout) .word-list p{
+  color:#72558e;
+  font-size:12px;
+  line-height:1.55;
+}
+@media(max-width:760px){
+  .main-panel:has(.game-layout){padding:12px}
+  .main-panel:has(.game-layout) .page-heading{padding:15px 14px;margin:0 0 13px}
+  .main-panel:has(.game-layout) .page-heading:after{right:8px;bottom:5px;font-size:26px}
+  .main-panel:has(.game-layout) .page-heading h1{max-width:72%;font-size:25px}
+  .main-panel:has(.game-layout) .page-heading p{max-width:75%;font-size:11px}
+  .main-panel:has(.game-layout) .game-layout{grid-template-columns:1fr;gap:12px}
+  .main-panel:has(.game-layout) .puzzle-card{padding:9px;border-radius:19px}
+  .main-panel:has(.game-layout) .puzzle-card:before{font-size:10px;padding:7px;margin-bottom:9px}
+  .main-panel:has(.game-layout) .puzzle-grid{gap:3px}
+  .main-panel:has(.game-layout) .letter{border-radius:5px;font-size:clamp(9px,2.7vw,13px);box-shadow:0 2px 0 #b6cce0}
+  .main-panel:has(.game-layout) .word-list{padding:13px}
+  .main-panel:has(.game-layout) .word-chips span{font-size:11px}
+}
