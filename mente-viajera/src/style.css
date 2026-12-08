@@ -1061,3 +1061,72 @@ button:focus-visible{outline:4px solid #ffe26b;outline-offset:3px}
 @media(max-width:900px){.app-shell{padding:9px}.main-panel{padding:14px}.home-hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:15px 12px 5px}.home-world-map .atlas-sky{min-height:300px;height:300px}.destination-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.app-shell{padding:6px 6px 14px}.topbar{min-height:66px;padding:7px 9px;border-radius:17px;gap:6px}.brand{gap:7px}.brand-emblem{width:38px;height:38px;flex-basis:38px}.brand-emblem svg:first-child{width:24px;height:24px}.brand-emblem svg:nth-child(2){width:18px;height:18px}.brand-emblem i{font-size:6px}.brand>span:last-child b{font-size:17px}.brand>span:last-child small{font-size:8px}.resources{gap:4px}.resource{gap:3px;padding:5px 6px;font-size:10px;border-width:1px}.resource button{width:18px;height:18px;font-size:14px;line-height:12px}.settings-shortcut{width:34px;height:34px;border-width:2px}.settings-shortcut svg{width:17px}.main-panel{min-height:0;padding:9px;border-width:3px;border-radius:19px}.home-hero{gap:9px;padding:9px;border-width:3px;border-radius:19px}.hero-copy{padding:10px 8px 3px}.brand-mark{font-size:29px;margin-bottom:9px}.brand-emblem.large{width:48px;height:48px;flex-basis:48px}.brand-emblem.large svg:first-child{width:30px;height:30px}.brand-emblem.large svg:nth-child(2){width:22px;height:22px}.gold-tag{font-size:8px;padding:6px 10px}.hero-copy h1{font-size:29px;margin:13px 0 5px}.hero-copy p{font-size:12px;line-height:1.45}.hero-actions{gap:7px;margin:9px 0 12px}.primary-action,.secondary-action{min-height:46px;padding:9px 13px;border-radius:15px;font-size:14px}.hero-progress{padding:8px;font-size:10px}.home-world-map{padding:7px;border-radius:17px}.map-scene-heading{padding:3px 5px 7px}.map-scene-heading span{font-size:13px}.map-scene-heading small{font-size:8px}.home-world-map .atlas-sky{height:250px;min-height:250px}.map-pin{min-width:38px;padding:3px 5px;border-width:2px;border-radius:12px}.map-pin span{font-size:14px;line-height:15px}.map-pin small{font-size:7px}.map-pin b{font-size:6px}.map-scene-caption{font-size:9px}.quick-grid{gap:8px;margin:11px 0 17px}.quick-grid button{min-height:70px;grid-template-columns:42px 1fr;column-gap:7px;padding:8px;border-width:2px;border-radius:15px}.quick-grid button>span{width:39px;height:39px;border-radius:12px;font-size:21px}.quick-grid b{font-size:11px}.quick-grid small{font-size:9px}.section-heading{margin:16px 2px 9px}.section-heading h2{font-size:18px}.section-heading .eyebrow{font-size:8px}.section-heading button{font-size:10px}.destination-cards{gap:7px}.destination-cards>button{padding:6px;border-width:2px;border-radius:13px}.destination-art{height:72px;font-size:29px}.destination-art b{font-size:14px}.destination-cards strong{font-size:11px}.destination-cards small,.destination-cards em{font-size:8px}.benefit-strip{grid-template-columns:repeat(2,1fr);font-size:9px;padding:9px}.bottom-nav{position:sticky;bottom:5px;margin-top:10px;padding:5px;border-radius:17px;border-width:2px;gap:2px}.bottom-nav button{padding:6px 2px;font-size:8px;border-radius:12px}.bottom-nav button svg{width:19px;height:19px}.screen-heading h1{font-size:23px}.screen-heading p{font-size:10px}.back-button{padding:7px 9px;font-size:10px}.atlas-sky{height:280px}.atlas-foot{font-size:9px;padding:9px}.game-layout{grid-template-columns:1fr}.puzzle-card{padding:8px}.puzzle-grid{gap:2px}.letter{border-radius:3px;font-size:clamp(9px,2.5vw,15px)}.word-list{padding:12px}.stats-grid{grid-template-columns:repeat(2,1fr)}.collection-grid,.secret-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-hero{padding:11px}.profile-avatar{width:60px;height:60px;font-size:30px}.event-card{padding:11px}.event-card>span{font-size:30px}footer{justify-content:center;text-align:center;font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ===== MENTE VIAJERA · acabado visual ilustrado y consistente ===== */
+:root{color-scheme:light}
+html,body,#root{min-height:100%;background:#160a3d}
+body{background:radial-gradient(ellipse at 50% -10%,#6846bd 0,#2d146d 48%,#10062e 100%)}
+.app-shell{max-width:1540px;padding:12px 16px 28px}
+.topbar{background:linear-gradient(180deg,#6b35bd 0%,#351078 100%);border:3px solid #e5cfff;border-radius:25px;box-shadow:0 5px 0 #160638,0 12px 28px #08021d99}
+.brand-emblem{background:radial-gradient(circle at 32% 24%,#8beaff 0,#2188d5 54%,#392078 100%);border-color:#ffe38a;box-shadow:0 3px 0 #211052,0 0 0 3px #fff8}
+.brand>span:last-child b{font-size:clamp(21px,2.8vw,30px);letter-spacing:-.8px;text-shadow:0 2px 0 #271052,0 4px 7px #18063f}
+.brand>span:last-child small{color:#f8e9ff;letter-spacing:.8px}
+.resource{background:linear-gradient(180deg,#fff 0%,#e6d5ff 100%);border:2px solid #fff;box-shadow:0 4px 0 #210b55, inset 0 1px 0 #fff}
+.settings-shortcut{background:linear-gradient(180deg,#54d8ff,#176bc7);border-color:#fff;box-shadow:0 4px 0 #17447b}
+.main-panel{background:linear-gradient(155deg,#f6efff 0%,#e7e0ff 45%,#cfeaff 100%);border:4px solid #fff;box-shadow:0 7px 0 #a56bd5,0 16px 30px #08021d99}
+.home-hero{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:490px;padding:17px;background:linear-gradient(145deg,#42cafa 0%,#168edb 48%,#2756b4 100%);border:4px solid #fff;box-shadow:0 7px 0 #8e55c5}
+.home-hero:after{content:"";position:absolute;left:-5%;right:-5%;bottom:-70px;height:170px;border-radius:50% 50% 0 0;background:linear-gradient(180deg,#b7f36a,#42b85b);border-top:9px solid #e4ff9a;opacity:.9;pointer-events:none}
+.hero-copy{z-index:2}
+.brand-mark{color:#fff;text-shadow:0 3px 0 #763c19,0 5px 8px #123b75}
+.gold-tag{width:max-content;max-width:100%;padding:9px 15px;border:2px solid #fff4bf;border-radius:22px;background:linear-gradient(180deg,#ffe88a,#ffad27);color:#6d3510;box-shadow:0 4px 0 #a75d20;font-size:10px;font-weight:1000;letter-spacing:1.1px}
+.hero-copy h1{color:#fff;font-size:clamp(31px,4vw,47px);font-weight:1000;text-shadow:0 3px 0 #67319b,0 5px 8px #064b8c}
+.hero-copy p{max-width:490px;color:#f4fbff;font-size:15px;font-weight:800;line-height:1.55;text-shadow:0 2px 3px #07528c}
+.primary-action{border:3px solid #eaffc5;background:linear-gradient(180deg,#a4ff45 0%,#45d52d 55%,#20a82b 100%);color:#164d1e;box-shadow:0 6px 0 #16752a,0 9px 14px #063e5a77;text-shadow:0 1px 0 #fff8}
+.secondary-action{border:3px solid #fff;background:linear-gradient(180deg,#fff 0%,#e8d7ff 100%);color:#55228c;box-shadow:0 6px 0 #9a5cc1,0 9px 14px #063e5a55}
+.hero-progress{background:linear-gradient(180deg,#fff,#e9e0ff);border:2px solid #fff;box-shadow:0 4px 0 #8752b4;color:#4e217e}
+.hero-progress i{background:linear-gradient(90deg,#ffe24c,#ff9b22)}
+.home-world-map{z-index:2;background:linear-gradient(180deg,#38c8fa,#0875c5);border:3px solid #fff;box-shadow:0 5px 0 #164c92}
+.home-world-map .atlas{background:#087ec0}
+.atlas{border:4px solid #fff;background:#087ec0;box-shadow:0 6px 0 #8e55c5}
+.atlas-sky{background:linear-gradient(180deg,#42cafa 0%,#087ac1 100%)}
+.atlas-foot{background:linear-gradient(90deg,#ffed9a,#fff,#e9d5ff);color:#51217f}
+.map-pin{border:3px solid #fff;background:linear-gradient(180deg,#fff,#e7d2ff);color:#4b197e;box-shadow:0 4px 0 #70369e,0 4px 8px #063b6d77}
+.map-pin.chosen{background:linear-gradient(180deg,#fff2a1,#ffb82d);box-shadow:0 5px 0 #b66b19,0 0 0 4px #fff9,0 5px 12px #063b6d77}
+.quick-grid button,.destination-cards>button,.collect-card,.achievement-row,.event-card,.daily-list>div,.settings-group,.word-list,.puzzle-card{border:3px solid #fff;background:linear-gradient(145deg,#fff 0%,#f0e4ff 100%);box-shadow:0 5px 0 #b48bd8,0 7px 12px #34116a22}
+.quick-grid button>span{background:linear-gradient(180deg,#fff0a1,#ffb632);box-shadow:0 3px 0 #b86f24}
+.bottom-nav{background:linear-gradient(180deg,#6838bd,#32106e);border:3px solid #fff;box-shadow:0 6px 0 #160638,0 12px 22px #0c032b99}
+.bottom-nav button{color:#f8efff}
+.bottom-nav button.active{background:linear-gradient(180deg,#fff1a4,#ffc23a);border-color:#fff;color:#673516;box-shadow:0 4px 0 #b87822}
+.screen-heading h1,.section-heading h2{color:#482078}
+.screen-heading .eyebrow,.eyebrow{color:#a348c2}
+.country-banner,.profile-hero,.daily-banner,.daily-reward{background:linear-gradient(110deg,#b8edff,#fff,#ffe8a7);border:3px solid #fff;box-shadow:0 5px 0 #b48bd8}
+button{transition:transform .14s ease,filter .14s ease}
+button:active{transform:translateY(2px);filter:brightness(1.04)}
+@media(max-width:900px){
+ .app-shell{padding:9px}
+ .home-hero{grid-template-columns:1fr;min-height:0}
+ .hero-copy{padding:15px 12px 5px}
+ .home-world-map .atlas-sky{height:330px;min-height:330px}
+}
+@media(max-width:620px){
+ .app-shell{padding:6px 6px 14px}
+ .topbar{min-height:66px;padding:7px 9px;border-radius:18px;margin-bottom:11px}
+ .brand>span:last-child b{font-size:17px}
+ .main-panel{padding:9px;border-radius:20px}
+ .home-hero{gap:9px;padding:9px;border-radius:19px}
+ .hero-copy{padding:10px 8px 5px}
+ .hero-copy h1{font-size:29px;margin:13px 0 5px}
+ .hero-copy p{font-size:12px;line-height:1.5}
+ .gold-tag{font-size:8px;padding:7px 11px}
+ .hero-actions{gap:8px;margin:10px 0 13px}
+ .primary-action,.secondary-action{min-height:47px;padding:9px 13px;font-size:14px}
+ .home-world-map{padding:7px}
+ .home-world-map .atlas-sky{height:255px;min-height:255px}
+ .quick-grid{gap:8px;margin:12px 0 17px}
+ .quick-grid button{min-height:72px;padding:8px;border-radius:15px}
+ .bottom-nav{bottom:5px;margin-top:11px;padding:5px}
+ .bottom-nav button{padding:7px 2px;font-size:8px}
+ .destination-cards{gap:7px}
+ .destination-art{height:76px}
+}
