@@ -138,3 +138,66 @@
 .app-shell:has(.welcome-screen) footer{margin-top:12px}
 @media(max-width:1000px){.welcome-world{grid-template-columns:minmax(180px,.72fr) minmax(0,1.6fr)}.welcome-map .atlas-sky{height:350px}.game-nav button{min-width:82px}.welcome-level{width:140px}}
 @media(max-width:720px){.welcome-screen{padding:10px;min-height:unset}.welcome-top{align-items:flex-start}.game-logo>span{font-size:27px}.game-logo b{font-size:23px}.game-logo small{font-size:8px}.welcome-wallet{gap:4px;flex-wrap:wrap;justify-content:flex-end}.welcome-wallet>span{padding:5px 8px;font-size:12px;border-width:2px}.welcome-wallet>button{padding:5px}.welcome-world{grid-template-columns:1fr;gap:9px}.welcome-copy{min-height:310px;order:2}.hello-scroll{top:10px;left:10px;right:10px;width:54%;padding:9px}.hello-scroll p{font-size:10px}.welcome-avatar{left:42%;height:95%;width:58%}.welcome-map{order:1}.welcome-map .atlas-sky{height:290px}.welcome-map .candy-node{min-width:36px;min-height:36px}.welcome-map .candy-node b{font-size:8px}.welcome-play{bottom:10px;width:58%}.welcome-play .green-btn{min-height:56px;font-size:21px}.welcome-bottom{flex-direction:column;align-items:stretch}.welcome-level{width:100%}.game-nav{justify-content:space-between;gap:5px}.game-nav button{min-width:0;flex:1;min-height:62px;padding:5px 3px;border-radius:14px}.game-nav button svg{width:22px;height:22px}.game-nav button b{font-size:10px}.welcome-benefits{justify-content:center;text-align:center;font-size:10px}.welcome-benefits>b{width:100%}}
+
+
+/* Ajustes de publicación: áreas seguras, jerarquía móvil y mapa sin etiquetas superpuestas */
+html{min-height:100%;scroll-padding-top:env(safe-area-inset-top)}
+body{min-width:320px;overflow-x:hidden}
+.app-shell{width:100%;padding-top:max(14px,env(safe-area-inset-top));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(18px,env(safe-area-inset-bottom));padding-left:max(10px,env(safe-area-inset-left))}
+.topbar{min-width:0;scroll-margin-top:env(safe-area-inset-top)}
+.main-panel,.welcome-screen,.welcome-world,.welcome-map{min-width:0}
+.welcome-screen{scroll-margin-top:env(safe-area-inset-top)}
+.welcome-copy{isolation:isolate}
+.welcome-avatar{pointer-events:none}
+.welcome-avatar img{width:min(92%,390px);height:94%;object-fit:contain;object-position:center bottom;border-radius:46% 46% 18% 18%;filter:drop-shadow(0 10px 8px #164c6b88);}
+.candy-node{z-index:4;min-width:44px;min-height:44px}
+.candy-node b{z-index:2;top:calc(100% + 6px);left:50%;right:auto;bottom:auto;transform:translateX(-50%);max-width:100px;white-space:nowrap}
+.candy-node.label-right b{left:calc(100% + 7px);right:auto;top:50%;bottom:auto;transform:translateY(-50%)}
+.candy-node.label-left b{left:auto;right:calc(100% + 7px);top:50%;bottom:auto;transform:translateY(-50%)}
+.candy-node.label-above b{left:50%;right:auto;top:auto;bottom:calc(100% + 6px);transform:translateX(-50%)}
+.candy-node.chosen{z-index:8}
+.candy-node.locked{z-index:5}
+.atlas-sky,.candy-atlas .atlas-sky{isolation:isolate}
+.world-svg{pointer-events:none}
+@media(max-width:720px){
+ .app-shell{padding-top:max(8px,env(safe-area-inset-top));padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right));padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .welcome-screen{padding:10px 9px 12px;border-width:4px;border-radius:23px}
+ .welcome-top{gap:7px;align-items:center;flex-wrap:wrap}
+ .game-logo{min-width:0;flex:1 1 135px}
+ .welcome-wallet{flex:1 1 170px;min-width:0;gap:4px}
+ .welcome-wallet>span{padding:5px 7px;font-size:11px}
+ .welcome-wallet>button{width:31px;height:31px;justify-content:center}
+ .welcome-map{padding:7px;border-radius:18px}
+ .welcome-map .atlas-sky{height:clamp(245px,66vw,340px)}
+ .welcome-map .candy-node{min-width:34px;min-height:34px}
+ .welcome-map .candy-node b{font-size:8px;padding:3px 6px;max-width:76px}
+ .welcome-copy{min-height:260px}
+ .welcome-avatar{height:90%;left:38%;width:62%}
+ .welcome-avatar img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+ .welcome-bottom{gap:10px}
+ .game-nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .game-nav button{min-width:0;width:100%;min-height:60px;padding:5px 2px}
+ .game-nav button b{font-size:clamp(8px,2.4vw,10px)}
+ .welcome-level{width:100%}
+ .page-heading{gap:8px;align-items:flex-start}
+ .page-heading>div:first-child{min-width:0}
+ .page-heading h1{overflow-wrap:anywhere}
+ .map-level{flex-shrink:0}
+ .candy-atlas .atlas-sky{height:clamp(250px,68vw,360px)}
+ .selected-destination{align-items:center}
+}
+@media(max-width:390px){
+ .welcome-wallet{flex-basis:100%;justify-content:flex-start}
+ .welcome-top{align-items:flex-start}
+ .welcome-map .candy-node{min-width:31px;min-height:31px}
+ .welcome-map .candy-node b{font-size:7px;max-width:65px}
+ .atlas-title small{display:none}
+ .selected-destination .green-btn{font-size:10px;padding:9px}
+}
+@media(min-width:721px) and (max-width:1100px){
+ .welcome-world{grid-template-columns:minmax(180px,.65fr) minmax(0,1.6fr)}
+ .welcome-map .atlas-sky{height:clamp(300px,38vw,390px)}
+ .welcome-screen{min-height:unset}
+ .welcome-bottom{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.candy-node,.welcome-avatar img{animation:none!important}}
