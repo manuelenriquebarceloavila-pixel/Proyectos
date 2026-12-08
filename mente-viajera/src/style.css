@@ -1295,3 +1295,139 @@ footer{padding-bottom:14px}
  .resource b{font-size:9px}
  .settings-shortcut{width:31px;height:31px;flex-basis:31px}
 }
+
+
+/* ===== Corrección visual real: tipografía nítida y jerarquía limpia ===== */
+:root{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-synthesis:none;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+html,body,#root{min-width:320px;overflow-x:hidden}
+body,button,input{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+*,*::before,*::after{text-shadow:none!important}
+button,.brand,.resource,.map-pin,.quick-grid button,.bottom-nav button{filter:none!important}
+.brand b,.brand small,.brand>span:last-child b,.brand>span:last-child small,
+.hero-copy h1,.hero-copy p,.brand-mark,.gold-tag,.map-scene-heading,
+.map-scene-heading span,.map-scene-heading small,.map-pin small,.map-pin b,
+.hero-progress,.quick-grid button b,.quick-grid button small,
+.section-heading h2,.section-heading button,.bottom-nav button b,
+.screen-heading h1,.screen-heading p,.atlas-foot{
+  text-shadow:none!important;
+  -webkit-text-stroke:0!important;
+  filter:none!important;
+}
+.brand>span:last-child b{font-weight:850!important;letter-spacing:-.45px!important}
+.brand>span:last-child small{font-weight:650!important;letter-spacing:.15px!important}
+.hero-copy h1{font-weight:850!important;letter-spacing:-.8px!important;line-height:1.08!important}
+.hero-copy p{font-weight:600!important;line-height:1.55!important;color:#eafaff!important}
+.map-scene-heading span{font-weight:850!important}
+.map-scene-heading small{font-weight:600!important}
+.map-pin small{font-weight:800!important}
+.map-pin b{font-weight:700!important}
+.quick-grid button b{font-weight:800!important}
+.quick-grid button small{font-weight:600!important}
+.bottom-nav button b{font-weight:750!important}
+.resource b{font-weight:800!important}
+.brand-emblem svg,.brand-emblem.large svg{filter:none!important}
+.world-svg{filter:none!important}
+.app-shell{padding-bottom:24px!important}
+.app-frame{
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.main-panel{
+  padding:12px!important;border:0!important;border-radius:24px!important;
+  background:linear-gradient(160deg,#f4f7ff 0%,#e7f3ff 100%)!important;
+  box-shadow:0 8px 22px #09052235!important;
+}
+.home-hero{
+  grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;
+  gap:18px!important;min-height:460px!important;padding:22px!important;
+  border:0!important;border-radius:24px!important;
+  background:linear-gradient(135deg,#20b9ed 0%,#168fd7 55%,#1768bd 100%)!important;
+  box-shadow:inset 0 0 0 2px #ffffffa8!important;
+}
+.home-hero:before,.home-hero:after{display:none!important}
+.hero-copy{padding:14px!important}
+.brand-mark{font-size:clamp(30px,3.5vw,43px)!important;font-weight:900!important;letter-spacing:-1px!important}
+.gold-tag{box-shadow:none!important;border:1px solid #fff!important}
+.hero-actions{gap:12px!important}
+.primary-action,.secondary-action{
+  box-shadow:0 3px 0 #164b8055!important;
+  text-shadow:none!important;border-width:2px!important;
+  font-weight:800!important;
+}
+.hero-progress{box-shadow:none!important;border:1px solid #ffffff!important}
+.home-world-map{
+  padding:12px!important;border:0!important;border-radius:20px!important;
+  background:linear-gradient(180deg,#53d0f5,#087ac1)!important;
+  box-shadow:inset 0 0 0 2px #ffffffa8!important;
+}
+.home-world-map .atlas{
+  border:0!important;border-radius:15px!important;box-shadow:none!important;
+}
+.home-world-map .atlas-sky{min-height:300px!important;height:100%!important}
+.map-pin{
+  border:2px solid #fff!important;box-shadow:0 2px 0 #1d578c55!important;
+}
+.map-pin.chosen{box-shadow:0 2px 0 #a96919!important}
+.quick-grid button{
+  border:1px solid #e2d5f5!important;border-radius:17px!important;
+  box-shadow:0 3px 0 #c6a9e3!important;
+}
+.quick-grid button>span{box-shadow:none!important}
+.bottom-nav{
+  position:sticky!important;left:auto!important;bottom:auto!important;
+  transform:none!important;width:100%!important;max-width:850px!important;
+  margin:20px auto 0!important;z-index:20!important;
+  border:1px solid #b994e6!important;border-radius:20px!important;
+  box-shadow:0 4px 0 #21104f!important;
+}
+.bottom-nav button{box-shadow:none!important}
+@media(max-width:900px){
+  .app-shell{padding:8px 10px 20px!important}
+  .home-hero{grid-template-columns:1fr!important;min-height:0!important;padding:16px!important;gap:12px!important}
+  .hero-copy{padding:8px 6px!important}
+  .home-world-map .atlas-sky{height:270px!important;min-height:270px!important}
+}
+@media(max-width:620px){
+  .app-shell{padding:7px 7px 18px!important}
+  .topbar{min-height:68px!important;height:auto!important;padding:7px 9px!important;margin-bottom:10px!important}
+  .brand{min-width:0!important;gap:7px!important}
+  .brand-emblem{width:42px!important;height:42px!important;flex-basis:42px!important}
+  .brand>span:last-child b{font-size:16px!important}
+  .brand>span:last-child small{font-size:8px!important}
+  .resource{min-height:35px!important;padding:4px 6px!important}
+  .resource b{font-size:10px!important}
+  .settings-shortcut{width:34px!important;height:34px!important;flex-basis:34px!important}
+  .main-panel{padding:7px!important;border-radius:19px!important}
+  .home-hero{padding:12px!important;gap:10px!important;border-radius:18px!important}
+  .brand-mark{font-size:29px!important;margin:3px 0 14px!important}
+  .brand-emblem.large{width:56px!important;height:56px!important;flex-basis:56px!important}
+  .hero-copy h1{font-size:28px!important;margin:14px 0 7px!important}
+  .hero-copy p{font-size:13px!important;line-height:1.45!important}
+  .gold-tag{font-size:9px!important;padding:8px 11px!important}
+  .hero-actions{gap:8px!important;margin:13px 0!important}
+  .primary-action,.secondary-action{min-height:46px!important;padding:9px 12px!important;font-size:13px!important}
+  .hero-progress{padding:9px!important;min-height:40px!important}
+  .home-world-map{padding:9px!important;border-radius:16px!important}
+  .map-scene-heading{padding:3px 4px 8px!important}
+  .map-scene-heading span{font-size:14px!important}
+  .map-scene-heading small{font-size:9px!important}
+  .home-world-map .atlas-sky{height:235px!important;min-height:235px!important}
+  .map-pin{min-width:50px!important;padding:4px 6px!important;border-radius:12px!important}
+  .map-pin span{font-size:14px!important}
+  .map-pin small{font-size:8px!important}
+  .map-pin b{font-size:7px!important}
+  .quick-grid{gap:8px!important;margin:12px 0 16px!important}
+  .quick-grid button{min-height:72px!important;padding:8px!important;grid-template-columns:40px 1fr!important;border-radius:14px!important}
+  .quick-grid button>span{width:38px!important;height:38px!important;font-size:20px!important}
+  .quick-grid button b{font-size:12px!important}
+  .quick-grid button small{font-size:9px!important}
+  .bottom-nav{width:100%!important;margin:16px auto 0!important;padding:5px!important}
+  .bottom-nav button{min-height:54px!important;padding:5px 1px!important;font-size:9px!important}
+  .bottom-nav button svg{width:21px!important;height:21px!important}
+}
