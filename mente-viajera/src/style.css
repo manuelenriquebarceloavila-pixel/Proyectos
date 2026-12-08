@@ -172,3 +172,285 @@ footer{font-size:7px;flex-direction:column;align-items:center}
 }
 @media(min-width:1100px){.app-shell{padding-left:34px;padding-right:34px}.home-hero{min-height:500px}.hero-map .map-art{height:370px}.main-panel{padding:28px}.quick-grid button{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* MENTE VIAJERA — rediseño visual unificado y tipografía nítida */
+:root{
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+  color:#28104f;
+  background:#160735;
+  font-synthesis:none;
+  text-rendering:geometricPrecision;
+}
+html{background:#160735}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,#6535b5 0%,transparent 48%),
+    linear-gradient(180deg,#21104d 0%,#12052d 100%);
+  -webkit-font-smoothing:auto;
+  font-smooth:never;
+}
+*,*::before,*::after{text-shadow:none!important}
+button{font-family:inherit;font-weight:900;letter-spacing:.05px}
+.app-shell{max-width:1180px;padding:18px 20px 30px}
+.topbar{
+  min-height:88px;padding:12px 20px;
+  background:linear-gradient(180deg,#783bd0 0%,#501b9d 54%,#35106e 100%);
+  border:3px solid #d8a9ff;border-radius:25px;
+  box-shadow:inset 0 3px 0 #ffffff70,0 7px 0 #100323,0 12px 24px #09021d80;
+}
+.brand-emblem{background:linear-gradient(145deg,#fff18b,#ffb52a 65%,#d87812);border:3px solid #fff;box-shadow:0 4px 0 #8e4a16}
+.brand-copy b{font-size:25px;font-weight:1000;letter-spacing:-.7px}
+.resources{gap:10px}
+.resource{border:2px solid #fff;background:linear-gradient(180deg,#fff 0%,#e8e2ff 100%);box-shadow:inset 0 2px 0 #fff,0 4px 0 #23094f}
+.resource b{font-size:14px;font-weight:1000}
+.settings-shortcut{border:3px solid #fff;box-shadow:0 4px 0 #164c87, inset 0 2px 0 #fff8}
+.app-frame{
+  margin-top:17px;padding:8px;border:4px solid #c18bf4;border-radius:30px;
+  background:linear-gradient(145deg,#fff 0%,#e8d6ff 45%,#a9eaff 100%);
+  box-shadow:0 8px 0 #100323,0 15px 28px #09021d88;
+}
+.main-panel{
+  min-height:720px;padding:24px;border-radius:22px;
+  background:
+    radial-gradient(ellipse at 12% 4%,#66dcff 0%,transparent 30%),
+    radial-gradient(ellipse at 90% 80%,#235ed2 0%,transparent 42%),
+    linear-gradient(155deg,#087fc9 0%,#16a9df 38%,#1267b8 100%);
+  border:2px solid #fff;overflow:hidden;
+}
+.home-hero{
+  position:relative;isolation:isolate;grid-template-columns:minmax(285px,.82fr) minmax(0,1.18fr);
+  gap:20px;padding:22px;border:4px solid #fff;border-radius:27px;
+  background:
+    radial-gradient(circle at 88% 15%,#ffffff55 0 3px,transparent 4px),
+    radial-gradient(circle at 8% 80%,#ffffff35 0 4px,transparent 5px),
+    linear-gradient(145deg,#29c5f0 0%,#078ed4 56%,#0868b7 100%);
+  box-shadow:inset 0 0 0 3px #9beeff,0 7px 0 #4b1b91,0 12px 18px #062c6570;
+}
+.home-hero:after{
+  content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:-38px;height:105px;
+  background:linear-gradient(180deg,#a9ec54,#4dbd38);
+  border-top:10px solid #d7ff79;border-radius:50% 50% 0 0;
+  opacity:.9;
+}
+.hero-copy{padding:10px 8px;align-self:center}
+.hero-logo{gap:15px;margin-bottom:17px}
+.brand-emblem.large{width:88px;height:88px;border-radius:22px;box-shadow:0 5px 0 #874c17,0 0 0 3px #fff8}
+.hero-logo>div>b{font-size:clamp(34px,3.6vw,52px);line-height:.94;letter-spacing:-1.1px;color:#fff;font-weight:1000}
+.hero-logo>div>small{
+  margin-top:12px;padding:8px 13px;border:3px solid #fff;border-radius:24px;
+  background:linear-gradient(#fff18b,#ffb62b);color:#63340b;font-size:10px;font-weight:1000;
+}
+.gold-tag{border:2px solid #fff;background:linear-gradient(#fff18b,#ffb62b);color:#63340b}
+.hero-copy h1{font-size:clamp(30px,3vw,43px);font-weight:1000;color:#fff;letter-spacing:-.5px;margin:17px 0 8px}
+.hero-copy>p{color:#f3fcff;font-size:15px;line-height:1.55;font-weight:800}
+.hero-actions{gap:12px;margin:21px 0}
+.hero-actions button,.primary-action,.secondary-action{
+  min-height:59px;padding:13px 20px;border:3px solid #fff;border-radius:20px;
+  font-size:17px;font-weight:1000;letter-spacing:.1px;
+}
+.primary-action{
+  color:#154d0c;background:linear-gradient(180deg,#a8ff4d 0%,#68e529 48%,#31b80d 100%);
+  box-shadow:inset 0 3px 0 #ffffffb0,0 6px 0 #247b0c,0 9px 13px #063c2670;
+}
+.secondary-action{
+  color:#542087;background:linear-gradient(180deg,#fff 0%,#eee2ff 100%);
+  box-shadow:inset 0 3px 0 #fff,0 6px 0 #6935a1,0 9px 13px #092c5960;
+}
+.hero-progress,.chapter-progress{
+  border:3px solid #fff;border-radius:19px;background:linear-gradient(#fff,#e7f4ff);
+  box-shadow:0 5px 0 #7441a8;color:#51217f;padding:13px 15px;font-size:13px;
+}
+.hero-progress .progress-track,.chapter-progress .progress-track{
+  height:15px;border:2px solid #fff;background:#d9c8ed;box-shadow:inset 0 2px 3px #4d2d6b33;
+}
+.progress-track i{background:linear-gradient(90deg,#fff06a,#ffb21d);box-shadow:inset 0 2px 0 #ffffffa0}
+.hero-map .world-map,.world-map{
+  padding:15px;border:4px solid #fff;border-radius:25px;
+  background:linear-gradient(145deg,#53d9fa 0%,#13a4dc 48%,#0875bf 100%);
+  box-shadow:inset 0 0 0 3px #b5f3ff,0 7px 0 #4b1b91,0 12px 17px #06306470;
+}
+.map-title h2{font-size:clamp(19px,2.2vw,27px);font-weight:1000;color:#fff}
+.map-title p{font-size:11px;color:#f3fcff;font-weight:900}
+.map-art{
+  height:clamp(270px,30vw,390px);border:4px solid #fff;border-radius:20px;
+  background:linear-gradient(180deg,#28c9f1,#0877bd);
+  box-shadow:inset 0 0 0 3px #a7f1ff,0 5px 0 #07528f;
+}
+.map-pin{
+  border:3px solid #fff;border-radius:16px;padding:7px 10px;min-width:70px;
+  background:linear-gradient(#fff,#eee4ff);color:#3d176e;
+  box-shadow:0 4px 0 #603092,0 7px 12px #06315d55;
+}
+.map-pin b{font-size:11px;font-weight:1000}
+.map-pin small{font-size:9px;font-weight:900}
+.map-pin.selected{background:linear-gradient(#fff38e,#ffba28);color:#633309;box-shadow:0 0 0 3px #ffdf61,0 5px 0 #a35d17}
+.map-legend{font-size:11px;font-weight:900}
+.quick-grid{gap:15px;margin:22px 0}
+.quick-grid button{
+  min-height:88px;grid-template-columns:58px 1fr;column-gap:12px;padding:14px;
+  border:3px solid #fff;border-radius:20px;
+  background:linear-gradient(145deg,#fff 0%,#f1e7ff 100%);
+  box-shadow:inset 0 2px 0 #fff,0 6px 0 #69349b,0 9px 13px #062e6650;
+  color:#4a1d7b;
+}
+.quick-grid button>span{
+  width:55px;height:55px;border:3px solid #fff;border-radius:16px;
+  background:linear-gradient(#fff18a,#ffb52a);box-shadow:0 4px 0 #b8751e;
+  font-size:28px;
+}
+.quick-grid b{font-size:14px;font-weight:1000}
+.quick-grid small{font-size:11px;color:#765c94;font-weight:800}
+.section-heading{color:#fff;align-items:center}
+.section-heading h2{font-size:23px;color:#fff;font-weight:1000}
+.section-heading .eyebrow,.eyebrow{color:#fff3a5;font-size:10px;font-weight:1000;letter-spacing:1.3px}
+.section-heading>button{color:#fff;font-size:13px;font-weight:1000}
+.destination-cards{gap:14px}
+.destination-cards>button{
+  padding:10px;border:3px solid #fff;border-radius:19px;
+  background:linear-gradient(180deg,#fff 0%,#e9ddff 100%);
+  box-shadow:0 6px 0 #69359d,0 9px 13px #062e6650;color:#4b207a;
+}
+.destination-art{height:125px;border:3px solid #fff;border-radius:14px;font-size:56px}
+.destination-cards strong{font-size:14px;font-weight:1000}
+.destination-cards small{font-size:11px;color:#755d91}
+.destination-cards em{font-size:10px}
+.benefit-strip{
+  border:3px solid #fff;border-radius:20px;
+  background:linear-gradient(90deg,#fff1a1,#fff 45%,#d7f4ff);
+  box-shadow:0 6px 0 #63349a;color:#492078;font-size:12px;font-weight:1000;
+}
+.bottom-nav{
+  position:sticky;bottom:8px;z-index:30;max-width:900px;
+  padding:9px;border:4px solid #fff;border-radius:25px;
+  background:linear-gradient(180deg,#7738c8 0%,#4a168f 65%,#310d68 100%);
+  box-shadow:inset 0 3px 0 #ffffff65,0 7px 0 #110326,0 12px 22px #07021d88;
+}
+.bottom-nav button{min-height:72px;color:#fff;border-radius:17px}
+.bottom-nav button svg{width:27px;height:27px;stroke-width:2.7}
+.bottom-nav button b{font-size:12px;font-weight:1000}
+.bottom-nav button.active{
+  color:#60310a;background:linear-gradient(#fff18b,#ffb92d);
+  box-shadow:inset 0 3px 0 #fff,0 5px 0 #a96c18;
+}
+.page-heading h1,.game-topline h1{color:#fff;font-weight:1000}
+.page-heading p,.game-topline p{color:#effaff}
+.back-button{
+  border:3px solid #fff;border-radius:15px;background:linear-gradient(#fff,#eee1ff);
+  box-shadow:0 4px 0 #65349a;color:#4e207e;font-weight:1000;
+}
+.country-hero,.puzzle-card,.word-list,.profile-tabs button,.collection-tabs button,
+.monument-row>div,.collect-card,.achievement-row,.event-card,.daily-list>div,
+.settings-group,.roulette-panel,.secret-grid button{
+  border:3px solid #fff;box-shadow:0 6px 0 #603095,0 9px 14px #092b6040;
+}
+.country-hero{background:linear-gradient(135deg,#fff,#e9ddff)}
+.country-info h1{font-weight:1000}
+.level-grid button{border:3px solid #fff;border-radius:20px;box-shadow:0 6px 0 #237b0e,0 9px 13px #063e3350}
+.level-grid button b{font-weight:1000;text-shadow:none}
+.level-grid button.locked{box-shadow:0 6px 0 #63728f}
+.puzzle-card{background:linear-gradient(145deg,#fff4c7,#f0e3ff)}
+.letter{font-family:Arial,sans-serif;font-weight:900;color:#271344;text-shadow:none!important;box-shadow:0 2px 0 #d0ad6c}
+.word-list{background:linear-gradient(#fff,#eee3ff)}
+.profile-hero{border:4px solid #fff;box-shadow:0 7px 0 #18063d}
+.profile-tabs button.active,.collection-tabs button.active{background:linear-gradient(#fff18b,#ffbc30);color:#63330b}
+.toast{filter:none!important}
+button:focus-visible{outline:4px solid #ffe56b;outline-offset:3px}
+@media(max-width:900px){
+  .app-shell{padding:12px 10px 24px}
+  .home-hero{grid-template-columns:1fr}
+  .hero-map .map-art{height:330px}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .main-panel{padding:16px}
+}
+@media(max-width:620px){
+  .app-shell{padding:8px 6px 22px}
+  .topbar{min-height:76px;padding:8px 9px;gap:5px;border-radius:19px}
+  .brand{gap:7px}.brand-emblem{width:42px;height:42px}
+  .brand-copy b{font-size:16px}.brand-copy small{font-size:7px}
+  .resources{gap:4px}.resource{min-height:35px;padding:4px 5px;gap:3px}
+  .resource b{font-size:9px}.resource>svg{width:13px;height:13px}
+  .resource button{width:17px;height:17px}.settings-shortcut{width:33px;height:33px}
+  .app-frame{margin-top:11px;padding:5px;border-width:3px;border-radius:22px}
+  .main-panel{padding:9px;border-radius:16px;min-height:650px}
+  .home-hero{padding:12px;gap:13px;border-width:3px;border-radius:19px}
+  .hero-copy{padding:2px}
+  .hero-logo{gap:10px;margin-bottom:12px}
+  .brand-emblem.large{width:60px;height:60px;border-radius:15px}
+  .brand-emblem.large svg:first-child{width:38px;height:38px}
+  .hero-logo>div>b{font-size:31px;line-height:.95}
+  .hero-logo>div>small{font-size:7px;letter-spacing:.35px;padding:6px 8px;margin-top:8px;border-width:2px}
+  .gold-tag{font-size:8px;padding:7px 9px}
+  .hero-copy h1{font-size:27px;margin:12px 0 6px}
+  .hero-copy>p{font-size:12px;line-height:1.5}
+  .hero-actions{gap:8px;margin:13px 0}
+  .hero-actions button,.primary-action,.secondary-action{min-height:48px;padding:9px 12px;border-width:2px;border-radius:14px;font-size:13px}
+  .hero-progress{gap:6px;padding:8px;font-size:9px;border-radius:13px}
+  .hero-progress .progress-track{height:10px}.hero-progress>b{font-size:9px}
+  .hero-map .world-map,.world-map{padding:8px;border-width:2px;border-radius:15px}
+  .map-title{gap:7px;margin-bottom:7px}.map-title>span{width:29px;height:29px;font-size:17px}
+  .map-title h2{font-size:15px}.map-title p{font-size:8px}
+  .map-art{height:245px;border-width:2px;border-radius:12px}
+  .map-pin{min-width:48px;padding:4px 5px;border-width:2px;border-radius:9px}
+  .map-pin span{min-height:16px;font-size:13px}.map-pin b{font-size:7px}.map-pin small{font-size:6px}
+  .map-legend{font-size:7px;gap:5px;padding-top:7px}
+  .quick-grid{gap:8px;margin:12px 0}
+  .quick-grid button{min-height:66px;grid-template-columns:38px 1fr;column-gap:7px;padding:8px;border-width:2px;border-radius:13px}
+  .quick-grid button>span{width:36px;height:36px;border-radius:10px;font-size:19px;border-width:2px}
+  .quick-grid b{font-size:9px}.quick-grid small{font-size:7px;margin-top:3px}
+  .section-heading{margin:15px 2px 8px}.section-heading h2{font-size:16px}
+  .section-heading .eyebrow{font-size:8px}.section-heading>button{font-size:9px}
+  .destination-cards{gap:7px}.destination-cards>button{padding:6px;border-width:2px;border-radius:12px}
+  .destination-art{height:72px;font-size:32px}.destination-art b{font-size:17px}
+  .destination-cards strong{font-size:9px}.destination-cards small,.destination-cards em{font-size:7px}
+  .benefit-strip{gap:7px;padding:8px;font-size:8px;border-radius:13px}
+  .bottom-nav{bottom:4px;margin-top:12px;padding:5px;border-width:2px;border-radius:17px;gap:3px}
+  .bottom-nav button{min-height:53px;border-radius:11px;gap:3px}
+  .bottom-nav button svg{width:19px;height:19px}.bottom-nav button b{font-size:9px}
+  .page-heading{margin-bottom:11px}.page-heading h1,.game-topline h1{font-size:22px}
+  .page-heading p{font-size:10px}.back-button{font-size:9px;padding:7px 8px}
+  .app-frame .main-panel>.world-map{padding:8px}.app-frame .main-panel>.world-map .map-art{height:260px}
+  .selected-destination{gap:8px;padding:8px}.destination-flag{width:39px;height:39px;font-size:24px}
+  .selected-destination h2{font-size:14px}.selected-destination p{font-size:9px}
+  .selected-destination small{font-size:7px}.primary-action.compact{font-size:9px;padding:7px}
+  .country-hero{grid-template-columns:.8fr 1.2fr;gap:8px;padding:8px;border-radius:14px}
+  .country-art{min-height:135px;font-size:42px}.country-art small{font-size:8px}
+  .country-info h1{font-size:21px}.country-info p{font-size:9px;line-height:1.4}
+  .country-info .eyebrow{font-size:7px}.chapter-count{font-size:9px;padding:6px 7px}
+  .section-heading>span{font-size:8px}.level-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+  .level-grid button{border-radius:12px}.level-grid button b{font-size:22px}.level-grid button span{font-size:12px}
+  .chapter-progress{font-size:8px;padding:8px;gap:6px}
+  .game-topline{margin-bottom:9px}.game-topline p{font-size:10px}.game-count{font-size:11px;padding:8px 10px}
+  .game-layout{grid-template-columns:1fr;gap:9px}.puzzle-card{padding:8px;border-radius:12px}
+  .puzzle-caption{font-size:10px;margin-bottom:8px}.puzzle-grid{gap:2px}
+  .letter{font-size:clamp(9px,2.8vw,14px);border-radius:4px}
+  .word-list{padding:10px;border-radius:12px}.word-list h3{font-size:12px;margin-bottom:8px}
+  .word-chips{gap:5px}.word-chips span{font-size:8px;padding:5px}
+  .game-tools{grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+  .game-tools button{font-size:9px;padding:8px}.word-list p{font-size:8px;margin:8px 0}
+  .profile-hero{gap:8px;padding:10px;border-radius:14px}
+  .profile-avatar{width:64px;height:64px;font-size:35px;border-width:3px}
+  .profile-main h1{font-size:19px}.profile-main p,.profile-main>small{font-size:8px}
+  .profile-tabs,.collection-tabs{gap:5px;margin:10px 0}
+  .profile-tabs button,.collection-tabs button{font-size:8px;padding:7px 3px}
+  .subsection-title{font-size:11px}.monument-row,.stamp-row{gap:5px}
+  .monument-row>div{font-size:21px;padding:7px 2px}
+  .monument-row small,.stamp-row b{font-size:6px}.stamp-row>div{padding:7px 2px}
+  .stamp-row span{font-size:18px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:7px}
+  .stats-grid>div{padding:9px;font-size:17px}.stats-grid b{font-size:15px}.stats-grid small{font-size:8px}
+  .collection-grid{grid-template-columns:repeat(2,1fr);gap:7px}
+  .collect-card{padding:9px 5px}.collect-card>span{font-size:29px}
+  .collect-card b{font-size:9px}.collect-card small{font-size:7px}
+  .achievement-row{gap:6px;padding:8px}.achievement-row>span{font-size:21px}
+  .achievement-row b{font-size:9px}.achievement-row small{font-size:7px}.achievement-row strong{font-size:8px}
+  .event-card{padding:9px;gap:7px}.event-card>span{font-size:28px}
+  .event-card h2{font-size:12px}.event-card p{font-size:8px}.event-card button{font-size:8px}
+  .daily-list>div,.daily-reward{padding:8px;gap:6px;font-size:17px}
+  .daily-list b,.daily-reward b{font-size:9px}.daily-list small,.daily-reward small{font-size:7px}
+  .daily-list strong{font-size:8px}.settings-group{padding:8px}
+  .settings-group button{font-size:9px;padding:8px 3px}.settings-group h3{font-size:7px}
+  .roulette-wheel{width:140px;height:140px;font-size:17px}
+  .secret-grid{grid-template-columns:repeat(2,1fr);gap:6px}
+  .secret-grid button{padding:10px}.secret-grid span{font-size:24px}
+  footer{font-size:7px;flex-direction:column;align-items:center}
+}
