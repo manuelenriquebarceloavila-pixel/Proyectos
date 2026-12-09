@@ -31,7 +31,7 @@ backtestRouter.get("/",async(req,res)=>{
   const scored:Array<{fixtureId:string;kickoffAt:string;actual:MatchOutcome;probabilities:{homeWin:number;draw:number;awayWin:number};brier:number;logLoss:number}>=[];
   let skipped=0;
   for(const match of rows.rows){
-   const date=String(match.kickoff_at);
+   const date=new Date(match.kickoff_at).toISOString();
    if(date.slice(0,10)>=from&&date.slice(0,10)<=to){
     const home=history.get(match.home_team_id)??[];
     const away=history.get(match.away_team_id)??[];

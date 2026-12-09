@@ -1,11 +1,11 @@
 "use client";
 import {useEffect,useState} from "react";
 type Fixture={id:string;kickoff_at:string;status:string;home_score:number|null;away_score:number|null;home_team:string;away_team:string;competition:string|null};
-type Prediction={ready:boolean;reason?:string;fixture?:Fixture;expectedGoals?:{home:number;away:number};probabilities?:{homeWin:number;draw:number;awayWin:number;over25:number;btts:number;mostLikelyScore:{home:number;away:number}};samples?:{home:number;away:number};warning?:string};
+type Prediction={ready:boolean;reason?:string;homeSample?:number;awaySample?:number;fixture?:Fixture;expectedGoals?:{home:number;away:number};probabilities?:{homeWin:number;draw:number;awayWin:number;over25:number;btts:number;mostLikelyScore:{home:number;away:number}};samples?:{home:number;away:number};warning?:string};
 const API=process.env.NEXT_PUBLIC_API_URL??"http://localhost:4000";
 const pct=(n:number)=>`${(n*100).toFixed(1)}%`;
 export default function AnalysisPage(){
- const [date,setDate]=useState(new Date().toISOString().slice(0,10));
+ const [date,setDate]=useState(new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10));
  const [fixtures,setFixtures]=useState<Fixture[]>([]);
  const [selected,setSelected]=useState("");
  const [prediction,setPrediction]=useState<Prediction|null>(null);

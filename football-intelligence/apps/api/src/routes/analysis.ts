@@ -60,7 +60,7 @@ analysisRouter.get("/fixtures/:id/prediction",async(req,res)=>{
     LEFT JOIN competitions c ON c.id=f.competition_id WHERE f.id=$1`,[req.params.id]);
   if(!fixtureResult.rowCount){res.status(404).json({error:"FIXTURE_NOT_FOUND"});return;}
   const fixture=fixtureResult.rows[0];
-  const [homeMatches,awayMatches]=await Promise.all([findRecentTeamMatches(fixture.home_team_id,windowSize),findRecentTeamMatches(fixture.away_team_id,windowSize)]);
+  const [homeMatches,awayMatches]=await Promise.all([findRecentTeamMatches(fixture.home_team_id,windowSize,fixture.kickoff_at??new Date().toISOString()),findRecentTeamMatches(fixture.away_team_id,windowSize,fixture.kickoff_at??new Date().toISOString())]);
   if(homeMatches.length<5||awayMatches.length<5){res.status(200).json({fixture,ready:false,reason:"INSUFFICIENT_HISTORY",minimumMatches:5,homeSample:homeMatches.length,awaySample:awayMatches.length});return;}
   const homeHome=homeMatches.filter((m:any)=>m.was_home),awayAway=awayMatches.filter((m:any)=>!m.was_home);
   const homeScored=homeMatches.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/homeMatches.length;

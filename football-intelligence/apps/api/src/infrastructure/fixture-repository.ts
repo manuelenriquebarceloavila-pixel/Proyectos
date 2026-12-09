@@ -88,7 +88,7 @@ export async function persistFixtures(fixtures: NormalizedFixture[]): Promise<Pe
   }
 }
 
-export async function findRecentTeamMatches(teamId: string, limit: number) {
+export async function findRecentTeamMatches(teamId: string, limit: number, before: string | null = null) {
   if (!databasePool) throw new Error("DATABASE_NOT_CONFIGURED");
   const result = await databasePool.query(
     `SELECT f.id, f.kickoff_at, f.status, f.home_score, f.away_score,
