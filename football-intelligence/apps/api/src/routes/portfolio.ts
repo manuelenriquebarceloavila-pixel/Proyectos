@@ -100,9 +100,10 @@ portfolioRouter.post("/bets",async(req,res)=>{
   if(!settings.rowCount||Number(settings.rows[0].bankroll)<=0){await client.query("ROLLBACK");res.status(422).json({error:"BANKROLL_NOT_CONFIGURED"});return;}
   if(settings.rowCount){
    const bankroll=Number(settings.rows[0].bankroll),perBet=Number(settings.rows[0].risk_per_bet_pct),daily=Number(settings.rows[0].max_daily_exposure_pct);
-   const todays=await client.query("SELECT COALESCE(SUM(stake),0) AS exposure FROM personal_bets WHERE placed_at >= (date_trunc('day',NOW() AT TIME ZONE $1) AT TIME ZONE $1)",[process.env.APP_TIMEZONE??'America/Bogota']);
+   const todays=await client.query("SELECT COALESCE(SUM(stake) FILTER (WHERE placed_at >= (date_trunc('day',NOW() AT TIME ZONE $1) AT TIME ZONE $1)),0) AS daily_exposure, COALESCE(SUM(stake) FILTER (WHERE status='pending'),0) AS open_exposure FROM personal_bets",[process.env.APP_TIMEZONE??'America/Bogota']);
    if(bankroll>0&&Number(stake)>bankroll*perBet/100){await client.query("ROLLBACK");res.status(422).json({error:"STAKE_EXCEEDS_PER_BET_LIMIT",maxStake:bankroll*perBet/100});return;}
-   if(bankroll>0&&Number(todays.rows[0].exposure)+Number(stake)>bankroll*daily/100){await client.query("ROLLBACK");res.status(422).json({error:"DAILY_EXPOSURE_LIMIT_REACHED",dailyLimit:bankroll*daily/100});return;}
+   if(bankroll>0&&Number(todays.rows[0].daily_exposure)+Number(stake)>bankroll*daily/100){await client.query("ROLLBACK");res.status(422).json({error:"DAILY_EXPOSURE_LIMIT_REACHED",dailyLimit:bankroll*daily/100});return;}
+   if(bankroll>0&&Number(todays.rows[0].open_exposure)+Number(stake)>bankroll*daily/100){await client.query("ROLLBACK");res.status(422).json({error:"OPEN_EXPOSURE_LIMIT_REACHED",openExposureLimit:bankroll*daily/100});return;}
   }
   const result=await client.query(`INSERT INTO personal_bets(fixture_label,market,selection,bookmaker,decimal_odds,stake,model_probability,notes)
   VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING id,fixture_label,market,selection,bookmaker,decimal_odds,stake,model_probability,status,placed_at,notes`,
