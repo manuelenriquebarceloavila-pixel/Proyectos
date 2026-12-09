@@ -91,33 +91,35 @@ export async function persistFixtures(fixtures: NormalizedFixture[]): Promise<Pe
         let previousAway = 0;
         for (let index = 0; index < fixture.goals.length; index++) {
           const goal = fixture.goals[index];
-          if (!goal.playerName?.trim()) continue;
-          const mappedPlayer = goal.providerPlayerId
-            ? await client.query<{internal_id:string}>("SELECT internal_id FROM provider_entities WHERE provider_id=$1 AND entity_type='player' AND external_id=$2",[provider,goal.providerPlayerId])
-            : { rows: [] as Array<{internal_id:string}> };
-          let playerId = mappedPlayer.rows[0]?.internal_id;
-          if (!playerId) {
-            const created = await client.query<{id:string}>("INSERT INTO players(name) VALUES($1) RETURNING id",[goal.playerName.trim()]);
-            playerId = created.rows[0].id;
-            if (goal.providerPlayerId) {
-              await client.query(
-                "INSERT INTO provider_entities(provider_id,entity_type,external_id,internal_id,synced_at) VALUES($1,'player',$2,$3,NOW()) ON CONFLICT(provider_id,entity_type,external_id) DO UPDATE SET internal_id=EXCLUDED.internal_id,synced_at=NOW()",
-                [provider,goal.providerPlayerId,playerId]
-              );
-            }
-          }
           const rawGoal = goal.raw as {scoreTeam1?:number;scoreTeam2?:number};
           const nextHome = Number.isInteger(rawGoal?.scoreTeam1) ? Number(rawGoal.scoreTeam1) : previousHome;
           const nextAway = Number.isInteger(rawGoal?.scoreTeam2) ? Number(rawGoal.scoreTeam2) : previousAway;
           const scoringTeamId = nextHome > previousHome ? homeId : nextAway > previousAway ? awayId : null;
           previousHome = nextHome;
           previousAway = nextAway;
+          let playerId: string | null = null;
+          if (goal.playerName?.trim()) {
+            const mappedPlayer = goal.providerPlayerId
+              ? await client.query<{internal_id:string}>("SELECT internal_id FROM provider_entities WHERE provider_id=$1 AND entity_type='player' AND external_id=$2",[provider,goal.providerPlayerId])
+              : { rows: [] as Array<{internal_id:string}> };
+            playerId = mappedPlayer.rows[0]?.internal_id ?? null;
+            if (!playerId) {
+              const created = await client.query<{id:string}>("INSERT INTO players(name) VALUES($1) RETURNING id",[goal.playerName.trim()]);
+              playerId = created.rows[0].id;
+              if (goal.providerPlayerId) {
+                await client.query(
+                  "INSERT INTO provider_entities(provider_id,entity_type,external_id,internal_id,synced_at) VALUES($1,'player',$2,$3,NOW()) ON CONFLICT(provider_id,entity_type,external_id) DO UPDATE SET internal_id=EXCLUDED.internal_id,synced_at=NOW()",
+                  [provider,goal.providerPlayerId,playerId]
+                );
+              }
+            }
+          }
           const externalEventId = goal.providerGoalId ?? `${fixture.providerFixtureId}:goal:${index}`;
           await client.query(
             `INSERT INTO fixture_events(fixture_id,team_id,player_id,event_type,detail,elapsed_minute,provider_payload,source_provider_id,external_event_id)
              VALUES($1,$2,$3,$4,$5,$6,$7::jsonb,$8,$9)
              ON CONFLICT(source_provider_id,external_event_id) DO NOTHING`,
-            [fixtureId,scoringTeamId,playerId,goal.isOwnGoal?"OWN_GOAL":"GOAL",goal.isPenalty?"Penalty":goal.isOwnGoal?"Own goal":null,goal.minute,JSON.stringify(goal.raw??{}),provider,externalEventId]
+            [fixtureId,scoringTeamId,playerId,goal.isOwnGoal?"OWN_GOAL":"GOAL",goal.isPenalty?"Penalty":goal.isOwnGoal?"Own goal":null,goal.minute!=null&&goal.minute>=0&&goal.minute<=150?goal.minute:null,JSON.stringify(goal.raw??{}),provider,externalEventId]
           );
         }
       }

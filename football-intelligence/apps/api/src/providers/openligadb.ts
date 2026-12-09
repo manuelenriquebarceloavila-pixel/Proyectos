@@ -64,7 +64,7 @@ export class OpenLigaDbProvider implements FootballProvider{
     homeTeam:home,awayTeam:away,kickoffAt:new Date(kickoff).toISOString(),
     status:match.matchIsFinished?"FINISHED":"SCHEDULED",
     homeScore:match.matchIsFinished?scores.home:null,awayScore:match.matchIsFinished?scores.away:null,
-    goals:(match.goals??[]).map(goal=>({providerGoalId:goal.goalID==null?null:String(goal.goalID),providerPlayerId:goal.goalGetterID==null?null:String(goal.goalGetterID),playerName:goal.goalGetterName??null,minute:Number.isInteger(goal.matchMinute)?Number(goal.matchMinute):null,isPenalty:Boolean(goal.isPenalty),isOwnGoal:Boolean(goal.isOwnGoal),raw:goal})),
+    goals:(match.goals??[]).map(goal=>({providerGoalId:goal.goalID==null?null:String(goal.goalID),providerPlayerId:goal.goalGetterID==null?null:String(goal.goalGetterID),playerName:goal.goalGetterName??null,minute:Number.isInteger(goal.matchMinute)&&Number(goal.matchMinute)>=0&&Number(goal.matchMinute)<=150?Number(goal.matchMinute):null,isPenalty:Boolean(goal.isPenalty),isOwnGoal:Boolean(goal.isOwnGoal),raw:goal})),
     venue:null,raw:match
    }];
   });
