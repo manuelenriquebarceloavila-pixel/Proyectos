@@ -1,24 +1,25 @@
 # Fuentes de datos y cobertura
 
-## Adaptadores disponibles
-Los adaptadores iniciales consultan fixtures por fecha y normalizan una parte del esquema común:
-- API-Football: endpoint de fixtures; autenticación mediante `API_FOOTBALL_KEY`.
-- Football-Data.org: endpoint v4 de matches; autenticación mediante `FOOTBALL_DATA_TOKEN`.
-- TheSportsDB: endpoint eventsday por fecha; autenticación mediante `THESPORTSDB_API_KEY`.
+## Adaptadores
+- API-Football: fixtures por fecha, clave `API_FOOTBALL_KEY`.
+- Football-Data.org: partidos v4, token `FOOTBALL_DATA_TOKEN`.
+- TheSportsDB: eventos diarios, clave `THESPORTSDB_API_KEY`.
 
-## Configuración
-Copiar las variables desde `.env.example`. No guardar claves en GitHub. Un proveedor sin clave no se registra en `configuredProviders()`.
+## Sincronización y persistencia
+`GET /api/fixtures?dateFrom=YYYY-MM-DD&dateTo=YYYY-MM-DD` consulta proveedores configurados, limita el rango a 31 días y persiste los resultados cuando PostgreSQL está disponible y las migraciones se aplicaron. TheSportsDB procesa internamente ventanas de hasta siete días. La persistencia registra IDs externos por proveedor y resuelve entidades comunes por nombre normalizado; la coincidencia de nombres no es una identidad oficial y requiere revisión cuando hay homónimos.
 
-## Cobertura y límites
-Los campos disponibles varían por proveedor, competición, temporada y plan contratado. Un valor ausente se conserva como `null`; no se inventan xG, lesiones, árbitros, alineaciones, cuotas ni eventos.
+## Históricos y análisis
+`GET /api/analysis/teams?q=...` busca equipos persistidos.
+`GET /api/analysis/teams/:id/form?window=5|10|20` devuelve forma reciente de partidos finalizados.
+`GET /api/analysis/fixtures/:id/prediction?window=5|10|20` calcula una línea base Poisson cuando existen al menos cinco partidos históricos por equipo.
 
-El endpoint de TheSportsDB se consulta por día y el adaptador limita el rango a siete días por llamada. Para sincronizaciones amplias, ejecutar lotes pequeños y aplicar rate limiting.
+El modelo actual usa goles observados y un ajuste simple de localía. No es xG, no controla la fuerza de los rivales, la calidad de las competiciones, las plantillas, lesiones, suspensiones ni alineaciones. Se marca como no calibrado y no se debe usar como señal autónoma para apostar.
 
-## Fechas
-Las consultas reciben fechas ISO `YYYY-MM-DD`. Los timestamps del dominio se almacenan en UTC. La presentación debe convertirlos a la zona horaria solicitada por el usuario.
+## Límites
+Los campos disponibles dependen del proveedor, competición, temporada y cuota gratuita. Los valores ausentes permanecen nulos. No se inventan xG, lesiones, alineaciones, cuotas ni estadísticas. Las claves nunca se guardan en el frontend ni en Git.
 
-## Próximo trabajo
-- Persistir el payload original y el mapeo de IDs externos.
-- Resolver duplicados de equipos y competiciones entre proveedores.
-- Implementar rate limits, reintentos con backoff y sincronización incremental.
-- Añadir fixtures de contrato con respuestas anonimizadas de cada proveedor.
+## Próximas mejoras
+- Resolver entidades mediante IDs oficiales/alias revisados.
+- Sincronización incremental con rate limits, reintentos y backoff.
+- Importar temporadas históricas desde endpoints y licencias permitidas.
+- Calibración temporal, Brier score, log loss y backtesting antes de exponer value bets.
