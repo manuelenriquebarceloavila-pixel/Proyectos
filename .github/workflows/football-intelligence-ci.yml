@@ -31,3 +31,14 @@ jobs:
       - run: npm run setup
       - run: docker compose config --quiet
       - run: docker compose build
+      - run: docker compose up -d postgres
+      - run: docker compose run --rm migrate
+      - run: docker compose up -d api web
+      - run: |
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:4000/ready; then break; fi
+            sleep 2
+          done
+          curl -fsS http://localhost:3000 >/dev/null
+      - if: always()
+        run: docker compose down -v
