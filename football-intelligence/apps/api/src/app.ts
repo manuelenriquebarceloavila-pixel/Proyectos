@@ -20,8 +20,8 @@ app.get("/ready",async(_request,response)=>{
   response.status(200).json({status:"ready",dependencies:{postgresql:"ok"}});}
   catch{response.status(503).json({status:"not_ready",dependency:"postgresql"});}
 });
-app.use("/api/fixtures",fixturesRouter);
-app.use("/api/analysis",analysisRouter);
-app.use("/api/backtest",backtestRouter);
+app.use("/api/fixtures",requirePrivateAccess,fixturesRouter);
+app.use("/api/analysis",requirePrivateAccess,analysisRouter);
+app.use("/api/backtest",requirePrivateAccess,backtestRouter);
 app.use("/api/private",requirePrivateAccess,portfolioRouter);
 app.use((_request,response)=>response.status(404).json({error:"NOT_FOUND"}));
