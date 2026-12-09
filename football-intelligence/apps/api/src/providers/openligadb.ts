@@ -51,7 +51,7 @@ export class OpenLigaDbProvider implements FootballProvider{
   return [...deduped.values()].flatMap(match=>{
    const home=match.team1?.teamName,away=match.team2?.teamName;
    const kickoff=match.matchDateTimeUTC??match.matchDateTime??null;
-   if(!match.matchID||!home||!away||!kickoff||Date.parse(kickoff)<from||Date.parse(kickoff)>to)return [];
+   if(!match.matchID||!home||!away||!kickoff||!Number.isFinite(Date.parse(kickoff))||Date.parse(kickoff)<from||Date.parse(kickoff)>to)return [];
    const scores=finalScore(match);
    return [{
     provider:this.name,providerFixtureId:String(match.matchID),
