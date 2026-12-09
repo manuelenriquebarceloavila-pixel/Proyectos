@@ -1,8 +1,12 @@
 name: Football Intelligence CI
 
+concurrency:
+  group: football-intelligence-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
-    branches: [main, "feature/football-intelligence-*"]
+    branches: [main]
     paths:
       - "football-intelligence/**"
       - ".github/workflows/football-intelligence-ci.yml"
@@ -18,8 +22,8 @@ jobs:
       run:
         working-directory: football-intelligence
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
