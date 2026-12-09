@@ -66,8 +66,14 @@ export async function persistFixtures(fixtures: NormalizedFixture[]): Promise<Pe
       if (fixtureId) {
         await client.query(
           `UPDATE fixtures SET competition_id=COALESCE($2,competition_id), home_team_id=$3, away_team_id=$4,
-           venue_id=COALESCE($5,venue_id), kickoff_at=COALESCE($6,kickoff_at), status=$7,
-           home_score=COALESCE($8,home_score), away_score=COALESCE($9,away_score), updated_at=NOW()
+           venue_id=COALESCE($5,venue_id), kickoff_at=COALESCE($6,kickoff_at),
+           status=CASE
+             WHEN fixtures.status='FINISHED' AND $7<>'FINISHED' THEN fixtures.status
+             WHEN fixtures.status='CANCELLED' AND $7 NOT IN ('CANCELLED','FINISHED') THEN fixtures.status
+             ELSE $7 END,
+           home_score=CASE WHEN $7='FINISHED' THEN COALESCE($8,fixtures.home_score) ELSE fixtures.home_score END,
+           away_score=CASE WHEN $7='FINISHED' THEN COALESCE($9,fixtures.away_score) ELSE fixtures.away_score END,
+           updated_at=NOW()
            WHERE id=$1`,
           [fixtureId, competitionId, homeId, awayId, venueId, kickoff, fixture.status, fixture.homeScore, fixture.awayScore]
         );
