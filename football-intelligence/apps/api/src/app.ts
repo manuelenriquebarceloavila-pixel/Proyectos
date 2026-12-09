@@ -3,6 +3,8 @@ import express from "express";
 import helmet from "helmet";
 import { checkDatabase } from "./infrastructure/database";
 import { fixturesRouter } from "./routes/fixtures";
+import { portfolioRouter } from "./routes/portfolio";
+import { requirePrivateAccess } from "./middleware/private-access";
 
 export const app = express();
 
@@ -33,6 +35,7 @@ app.get("/ready", async (_request, response) => {
 });
 
 app.use("/api/fixtures", fixturesRouter);
+app.use("/api/private", requirePrivateAccess, portfolioRouter);
 
 app.use((_request, response) => {
   response.status(404).json({ error: "NOT_FOUND" });
