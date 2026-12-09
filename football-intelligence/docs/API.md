@@ -36,6 +36,7 @@ Base local: `http://localhost:4000`. Todas las rutas de datos requieren `x-app-a
 - `POST /api/private/bets`: registrar apuesta; valida límite por apuesta y exposición diaria.
 - `PATCH /api/private/bets/:id/settle`: liquidar como won/lost/void.
 - `GET /api/private/performance`: rendimiento agregado.
+- El bankroll se actualiza al liquidar: ganancia neta al ganar, stake descontado al perder y sin cambio al anular. El registro bloquea stakes si no hay bankroll configurado y aplica límites por apuesta y exposición diaria.
 - `POST /api/private/evaluate`: EV, probabilidad implícita, overround y Kelly fraccional ilustrativo.
 
 Las probabilidades del baseline no están calibradas. El EV positivo no es evidencia suficiente de ventaja real. No existe recomendación automática de apuesta.
