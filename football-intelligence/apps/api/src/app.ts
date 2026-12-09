@@ -1,6 +1,7 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import { fixturesRouter } from "./routes/fixtures";
 
 export const app = express();
 
@@ -16,6 +17,8 @@ app.get("/health", (_request, response) => {
     timestamp: new Date().toISOString()
   });
 });
+
+app.use("/api/fixtures", fixturesRouter);
 
 app.use((_request, response) => {
   response.status(404).json({ error: "NOT_FOUND" });
