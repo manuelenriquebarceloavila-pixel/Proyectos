@@ -90,15 +90,17 @@ portfolioRouter.post("/evaluate",async(req,res)=>{
  }catch{res.status(400).json({error:"INVALID_MARKET_ODDS"});}
 });
 portfolioRouter.post("/bets",async(req,res)=>{
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
  const {fixtureLabel,market,selection,bookmaker=null,decimalOdds,stake,modelProbability=null,notes=null}=req.body??{};
  if(![fixtureLabel,market,selection].every(v=>typeof v==="string"&&v.trim().length>0&&v.length<=160)||!Number.isFinite(Number(decimalOdds))||Number(decimalOdds)<=1||!Number.isFinite(Number(stake))||Number(stake)<=0||(modelProbability!==null&&(!Number.isFinite(Number(modelProbability))||Number(modelProbability)<0||Number(modelProbability)>1))){res.status(400).json({error:"INVALID_BET"});return;}
  const client=await db().connect();
  try{
   await client.query("BEGIN");
   const settings=await client.query("SELECT bankroll,risk_per_bet_pct,max_daily_exposure_pct FROM personal_settings WHERE id=1 FOR UPDATE");
+  if(!settings.rowCount||Number(settings.rows[0].bankroll)<=0){await client.query("ROLLBACK");res.status(422).json({error:"BANKROLL_NOT_CONFIGURED"});return;}
   if(settings.rowCount){
    const bankroll=Number(settings.rows[0].bankroll),perBet=Number(settings.rows[0].risk_per_bet_pct),daily=Number(settings.rows[0].max_daily_exposure_pct);
-   const todays=await client.query("SELECT COALESCE(SUM(stake),0) AS exposure FROM personal_bets WHERE placed_at >= date_trunc('day',NOW()) AND status='pending'");
+   const todays=await client.query("SELECT COALESCE(SUM(stake),0) AS exposure FROM personal_bets WHERE placed_at >= (date_trunc('day',NOW() AT TIME ZONE $1) AT TIME ZONE $1)",[process.env.APP_TIMEZONE??'America/Bogota']);
    if(bankroll>0&&Number(stake)>bankroll*perBet/100){await client.query("ROLLBACK");res.status(422).json({error:"STAKE_EXCEEDS_PER_BET_LIMIT",maxStake:bankroll*perBet/100});return;}
    if(bankroll>0&&Number(todays.rows[0].exposure)+Number(stake)>bankroll*daily/100){await client.query("ROLLBACK");res.status(422).json({error:"DAILY_EXPOSURE_LIMIT_REACHED",dailyLimit:bankroll*daily/100});return;}
   }
@@ -112,6 +114,18 @@ portfolioRouter.post("/bets",async(req,res)=>{
 portfolioRouter.patch("/bets/:id/settle",async(req,res)=>{
  const {status}=req.body??{};
  if(!["won","lost","void"].includes(status)||! /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(req.params.id)){res.status(400).json({error:"INVALID_SETTLEMENT"});return;}
- try{const result=await db().query("UPDATE personal_bets SET status=$1,settled_at=NOW() WHERE id=$2 AND status='pending' RETURNING id,status,settled_at",[status,req.params.id]);if(!result.rowCount){res.status(404).json({error:"PENDING_BET_NOT_FOUND"});return;}res.json(result.rows[0]);}
- catch{res.status(503).json({error:"BET_COULD_NOT_BE_SETTLED"});}
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
+ const client=await databasePool.connect();
+ try{
+  await client.query("BEGIN");
+  const bet=await client.query("SELECT id,stake,decimal_odds,status FROM personal_bets WHERE id=$1 FOR UPDATE",[req.params.id]);
+  if(!bet.rowCount||bet.rows[0].status!=="pending"){await client.query("ROLLBACK");res.status(404).json({error:"PENDING_BET_NOT_FOUND"});return;}
+  const stake=Number(bet.rows[0].stake),odds=Number(bet.rows[0].decimal_odds);
+  const net=status==="won"?stake*(odds-1):status==="lost"?-stake:0;
+  const settled=await client.query("UPDATE personal_bets SET status=$1,settled_at=NOW() WHERE id=$2 RETURNING id,status,settled_at",[status,req.params.id]);
+  if(net!==0)await client.query("UPDATE personal_settings SET bankroll=GREATEST(0,bankroll+$1),updated_at=NOW() WHERE id=1",[net]);
+  await client.query("COMMIT");
+  res.json({...settled.rows[0],netProfit:net});
+ }catch{await client.query("ROLLBACK");res.status(503).json({error:"BET_COULD_NOT_BE_SETTLED"});}
+ finally{client.release();}
 });

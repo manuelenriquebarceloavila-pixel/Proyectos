@@ -26,8 +26,8 @@
 
 ## Workspace de apuestas
 - [x] Bankroll y moneda COP.
-- [x] Límites por apuesta y exposición diaria.
-- [x] Registro y liquidación de apuestas.
+- [x] Límites por apuesta y exposición diaria (con bloqueo cuando no se configura bankroll).
+- [x] Registro y liquidación de apuestas con actualización automática del bankroll por resultado.
 - [x] Yield, ROI y métricas agregadas iniciales.
 - [x] Evaluador manual de cuotas, overround, EV y Kelly fraccional ilustrativo.
 - [ ] Curva de bankroll, drawdown, CLV y segmentación por liga/mercado.

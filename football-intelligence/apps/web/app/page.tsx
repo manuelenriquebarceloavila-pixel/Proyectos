@@ -62,14 +62,14 @@ export default function HomePage() {
   useEffect(() => { if (accessKey) void load(); }, [accessKey, load]);
 
   const stats = useMemo(() => {
-    const settled = bets.filter(b => b.status !== "pending");
+    const settled = bets.filter(b => b.status === "won" || b.status === "lost");
     const won = settled.filter(b => b.status === "won");
     const lost = settled.filter(b => b.status === "lost");
     const staked = settled.reduce((s,b) => s + Number(b.stake), 0);
     const profit = won.reduce((s,b) => s + Number(b.stake) * (Number(b.decimal_odds)-1), 0)
       - lost.reduce((s,b) => s + Number(b.stake), 0);
     const pending = bets.filter(b => b.status === "pending");
-    return { settled: settled.length, won: won.length, pending: pending.length, staked, profit, yield: staked ? profit/staked*100 : 0 };
+    return { settled: settled.length, won: won.length, pending: pending.length, voided: bets.filter(b=>b.status==="void").length, staked, profit, yield: staked ? profit/staked*100 : 0 };
   }, [bets]);
 
   const saveSettings = async (event: FormEvent) => {
@@ -138,7 +138,7 @@ export default function HomePage() {
         <article className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-xs text-slate-400">Bankroll registrado</p><p className="mt-3 text-2xl font-black">{money(Number(settings.bankroll),settings.currency)}</p><p className="mt-2 text-xs text-slate-500">Saldo inicial/configurado manualmente</p></article>
         <article className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-xs text-slate-400">Resultado liquidado</p><p className={`mt-3 text-2xl font-black ${stats.profit>=0?"text-emerald-400":"text-rose-400"}`}>{money(stats.profit,settings.currency)}</p><p className="mt-2 text-xs text-slate-500">Ganancias netas registradas</p></article>
         <article className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-xs text-slate-400">Yield / ROI sobre stake</p><p className="mt-3 text-2xl font-black">{stats.yield.toFixed(2)}%</p><p className="mt-2 text-xs text-slate-500">{stats.settled} apuestas liquidadas</p></article>
-        <article className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-xs text-slate-400">En curso</p><p className="mt-3 text-2xl font-black text-amber-300">{stats.pending}</p><p className="mt-2 text-xs text-slate-500">{stats.won} ganadas · {stats.settled-stats.won} no ganadoras/liquidadas</p></article>
+        <article className="rounded-2xl border border-white/10 bg-slate-900 p-5"><p className="text-xs text-slate-400">En curso</p><p className="mt-3 text-2xl font-black text-amber-300">{stats.pending}</p><p className="mt-2 text-xs text-slate-500">{stats.won} ganadas · {stats.settled-stats.won} perdidas · {stats.voided} anuladas</p></article>
       </section>
       <div className="grid gap-6 lg:grid-cols-[1.1fr_.9fr]">
         <section className="rounded-2xl border border-white/10 bg-slate-900 p-6">
