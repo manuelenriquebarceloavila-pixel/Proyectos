@@ -1,23 +1,24 @@
 # Ficha de modelo: Poisson independiente (baseline)
 
 ## Propósito
-Baseline probabilístico para derivar distribuciones de goles y mercados básicos a partir de expectativas de gol ya estimadas.
+Estimar mercados básicos a partir de expectativas de gol construidas con resultados históricos observados.
 
 ## Entradas
-- Expectativa de goles local (`lambda_home`).
-- Expectativa de goles visitante (`lambda_away`).
+- Ventana reciente seleccionable: 5, 10 o 20 partidos finalizados por equipo.
+- Promedio de goles anotados y recibidos.
+- Promedio ofensivo en condición local para el anfitrión y visitante para el rival cuando hay muestra; si no existe, usa el promedio general.
 
-Estas expectativas todavía no se estiman automáticamente a partir de históricos en esta fase.
+Las expectativas se forman como promedio simple entre ataque reciente y goles concedidos por el rival. Se limitan a un rango técnico de 0.15 a 4 goles. Se exige un mínimo de cinco partidos por equipo.
 
 ## Salidas
-Probabilidades 1X2, over 0.5/1.5/2.5/3.5, ambos anotan y marcador modal.
+Probabilidades 1X2, over 0.5/1.5/2.5/3.5, ambos anotan y marcador modal. El panel muestra goles esperados, muestra histórica y forma.
 
 ## Supuestos y limitaciones
 - Los goles de ambos equipos se modelan como variables Poisson independientes.
-- No modela directamente dependencia entre marcadores, sobredispersión, estado del partido ni cambios tácticos.
-- La independencia puede ser inadecuada en ciertos mercados y partidos.
-- El truncamiento de la matriz de marcadores se normaliza sobre el rango calculado.
-- No debe usarse como consejo de apuestas ni presentarse como certeza.
+- Los goles observados no son xG.
+- No ajusta por fuerza de rivales, promedio de la liga, calidad de plantilla, alineaciones, lesiones, sanciones, clima ni calendario.
+- No modela dependencia entre marcadores, sobredispersión ni cambios tácticos.
+- Las probabilidades todavía no están calibradas; el backtest es una herramienta de evaluación, no una prueba de rentabilidad.
 
-## Validación necesaria antes de producción
-Backtesting temporal, Brier score, log loss, curvas de calibración, comparación con baselines y análisis por liga/temporada. Versionar datos, parámetros y código.
+## Validación necesaria
+Backtesting walk-forward, Brier score, log loss, curvas de calibración, comparación con baselines y mercado por liga/temporada. Versionar datos, parámetros y código. No habilitar picks automáticos hasta lograr una muestra y calibración suficientes.

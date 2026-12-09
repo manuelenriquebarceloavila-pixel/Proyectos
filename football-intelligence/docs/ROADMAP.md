@@ -3,10 +3,11 @@
 ## Base técnica y espacio privado
 - [x] Monorepo Next.js, Express, TypeScript y PostgreSQL.
 - [x] CI de typecheck, pruebas y build.
-- [x] Tres adaptadores de fixtures y respuesta normalizada.
+- [x] Cuatro adaptadores de fixtures, incluido OpenLigaDB sin clave.
 - [x] Migraciones versionadas con transacción y advisory lock.
 - [x] Acceso privado de un solo usuario mediante clave larga.
 - [x] Docker Compose con PostgreSQL, migración automática, API y web.
+- [x] CI valida compilación de contenedores, migraciones y smoke tests de API/web.
 
 ## Datos y análisis
 - [x] Persistir fixtures y mapear IDs externos por proveedor.
@@ -14,6 +15,7 @@
 - [x] Eventos de gol con trazabilidad del proveedor y tabla de goleadores cuando la fuente los entrega.
 - [x] Forma reciente, goles a favor/en contra y localía.
 - [x] Baseline Poisson para 1X2, totales, BTTS y marcador modal.
+- [x] Elo histórico como indicador complementario de fuerza.
 - [x] Backtesting walk-forward sin leakage entre partidos con mismo kickoff.
 - [x] Brier score, log loss, accuracy y bins de calibración.
 - [ ] Reconciliación de alias/homónimos y control de calidad de cobertura.
