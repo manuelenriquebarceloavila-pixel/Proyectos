@@ -1,25 +1,17 @@
 # Fuentes de datos y cobertura
 
-## Adaptadores
+## OpenLigaDB (sin clave)
+Se consulta por temporada y se filtra por fechas. No requiere autenticación ni API key y ofrece calendarios/resultados de ligas alemanas y otras competiciones disponibles. Configura las competiciones en `OPENLIGADB_LEAGUES` (por defecto `bl1,bl2,bl3,dfb`). La API publica un límite operativo de 60 solicitudes por minuto y solicita un uso moderado; el proyecto agrupa consultas por liga/temporada y evita polling automático continuo. Fuentes: [documentación API](https://api.openligadb.de/index.html) y [términos de uso](https://www.openligadb.de/en/terms-of-use).
+
+## Adaptadores con claves gratuitas
 - API-Football: fixtures por fecha, clave `API_FOOTBALL_KEY`.
 - Football-Data.org: partidos v4, token `FOOTBALL_DATA_TOKEN`.
 - TheSportsDB: eventos diarios, clave `THESPORTSDB_API_KEY`.
 
-## Sincronización y persistencia
-`GET /api/fixtures?dateFrom=YYYY-MM-DD&dateTo=YYYY-MM-DD` consulta proveedores configurados, limita el rango a 31 días y persiste los resultados cuando PostgreSQL está disponible y las migraciones se aplicaron. TheSportsDB procesa internamente ventanas de hasta siete días. La persistencia registra IDs externos por proveedor y resuelve entidades comunes por nombre normalizado; la coincidencia de nombres no es una identidad oficial y requiere revisión cuando hay homónimos.
+## Sincronización
+`POST /api/private/sync` sincroniza los proveedores configurados y persiste resultados. Rango máximo 31 días; TheSportsDB se divide en ventanas de siete días. OpenLigaDB descarga las temporadas pertinentes y filtra el rango solicitado. Los límites de proveedores pueden cambiar.
 
-## Históricos y análisis
-`GET /api/analysis/teams?q=...` busca equipos persistidos.
-`GET /api/analysis/teams/:id/form?window=5|10|20` devuelve forma reciente de partidos finalizados.
-`GET /api/analysis/fixtures/:id/prediction?window=5|10|20` calcula una línea base Poisson cuando existen al menos cinco partidos históricos por equipo.
+## Cobertura y rigor
+Los campos disponibles dependen de proveedor, competición, temporada y cuota. Los valores ausentes permanecen nulos. No se inventan xG, lesiones, alineaciones, cuotas ni estadísticas. OpenLigaDB cubre principalmente fútbol alemán; para otras ligas se pueden añadir proveedores con planes gratuitos y credenciales propias.
 
-El modelo actual usa goles observados y un ajuste simple de localía. No es xG, no controla la fuerza de los rivales, la calidad de las competiciones, las plantillas, lesiones, suspensiones ni alineaciones. Se marca como no calibrado y no se debe usar como señal autónoma para apostar.
-
-## Límites
-Los campos disponibles dependen del proveedor, competición, temporada y cuota gratuita. Los valores ausentes permanecen nulos. No se inventan xG, lesiones, alineaciones, cuotas ni estadísticas. Las claves nunca se guardan en el frontend ni en Git.
-
-## Próximas mejoras
-- Resolver entidades mediante IDs oficiales/alias revisados.
-- Sincronización incremental con rate limits, reintentos y backoff.
-- Importar temporadas históricas desde endpoints y licencias permitidas.
-- Calibración temporal, Brier score, log loss y backtesting antes de exponer value bets.
+La identidad cruzada se resuelve inicialmente por nombre normalizado y se conservan IDs externos por proveedor. Alias y homónimos pueden requerir reconciliación. El modelo de predicción usa goles históricos observados, no xG, y sigue sin calibración demostrada.
