@@ -35,10 +35,14 @@ jobs:
       - run: docker compose run --rm migrate
       - run: docker compose up -d api web
       - run: |
+          ready=0
           for attempt in $(seq 1 30); do
-            if curl -fsS http://localhost:4000/ready; then break; fi
+            if curl -fsS http://localhost:4000/ready; then ready=1; break; fi
             sleep 2
           done
+          test "$ready" -eq 1
+          APP_KEY=$(grep '^APP_ACCESS_KEY=' .env | cut -d= -f2-)
+          curl -fsS -H "x-app-access-key: $APP_KEY" "http://localhost:4000/api/analysis/fixtures?date=2026-12-09"
           curl -fsS http://localhost:3000 >/dev/null
       - if: always()
         run: docker compose down -v
