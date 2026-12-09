@@ -1,41 +1,41 @@
 # Roadmap
 
-## Base técnica
-- [x] Crear espacio de proyecto aislado dentro del repositorio Proyectos.
-- [x] Crear rama de trabajo independiente.
-- [x] Crear monorepo inicial y documentación arquitectónica.
-- [x] Crear API Express, interfaz Next.js, PostgreSQL y CI.
-- [x] Crear adaptadores de fixtures para tres proveedores.
-- [x] Crear endpoint normalizado de consulta de fixtures.
-- [x] Crear baselines Poisson, Elo y cálculo EV con pruebas.
-- [x] Añadir migración inicial del dominio futbolístico.
+## Base técnica y espacio privado
+- [x] Monorepo Next.js, Express, TypeScript y PostgreSQL.
+- [x] CI de typecheck, pruebas y build.
+- [x] Tres adaptadores de fixtures y respuesta normalizada.
+- [x] Migraciones versionadas con transacción y advisory lock.
+- [x] Acceso privado de un solo usuario mediante clave larga.
+- [x] Docker Compose con PostgreSQL, migración automática, API y web.
 
-## Uso personal de apuestas
-- [x] Definir instancia privada de un solo usuario.
-- [x] Añadir control de acceso por clave privada para rutas personales.
-- [x] Añadir esquema de bankroll, límites de riesgo e historial de apuestas.
-- [x] Añadir API de configuración, registro y liquidación de apuestas.
-- [x] Documentar protección de datos y metodología EV.
-- [ ] Completar pruebas de integración con PostgreSQL y migraciones.
-- [ ] Conectar interfaz personal con API protegida.
-- [ ] Añadir cálculo de rendimiento, yield, ROI y drawdown con liquidaciones reales.
+## Datos y análisis
+- [x] Persistir fixtures y mapear IDs externos por proveedor.
+- [x] Históricos por equipo con ventanas 5, 10 y 20 partidos.
+- [x] Forma reciente, goles a favor/en contra y localía.
+- [x] Baseline Poisson para 1X2, totales, BTTS y marcador modal.
+- [x] Backtesting walk-forward sin leakage entre partidos con mismo kickoff.
+- [x] Brier score, log loss, accuracy y bins de calibración.
+- [ ] Reconciliación de alias/homónimos y control de calidad de cobertura.
+- [ ] Sincronización incremental con rate limits, retries y backoff.
+- [ ] xG, alineaciones, lesiones y suspensiones con fuentes verificables.
+- [ ] Feed de cuotas en vivo e histórico con timestamp y casa.
+- [ ] Calibración y validación por liga/mercado/temporada antes de habilitar value bets.
+- [ ] Mercados de hándicap y props con datos suficientes.
+- [ ] Modelado de correlación para combinadas.
 
-## Inteligencia deportiva
-- [ ] Persistir fixtures y resolver IDs externos sin duplicados.
-- [ ] Añadir rate limits, reintentos, backoff y sincronización incremental.
-- [ ] Construir históricos por equipo/competición (5, 10 y 20 partidos).
-- [ ] Estimar goles esperados desde datos históricos verificables.
-- [ ] Incorporar xG, alineaciones, lesiones y sanciones solo con cobertura documentada.
-- [ ] Añadir cuotas reales con fuente, casa y timestamp.
-- [ ] Implementar comparación de cuotas, eliminación de margen y EV.
-- [ ] Construir mercados 1X2, totales, BTTS, hándicaps y props cuando haya datos suficientes.
-- [ ] Modelar dependencia entre selecciones antes de sugerir combinadas.
-- [ ] Backtesting temporal, Brier, log loss, calibración y comparación contra mercado.
-- [ ] Implementar alertas y eventos en vivo según cuotas gratuitas disponibles.
+## Workspace de apuestas
+- [x] Bankroll y moneda COP.
+- [x] Límites por apuesta y exposición diaria.
+- [x] Registro y liquidación de apuestas.
+- [x] Yield, ROI y métricas agregadas iniciales.
+- [x] Evaluador manual de cuotas, overround, EV y Kelly fraccional ilustrativo.
+- [ ] Curva de bankroll, drawdown, CLV y segmentación por liga/mercado.
+- [ ] Importación de cuotas y apuestas desde CSV.
 
 ## Operación
-- [ ] Añadir backups, restauración probada, logs y monitorización.
-- [ ] Verificar CI completo y despliegue privado sin servicios de pago.
-- [ ] No activar ningún servicio de pago sin aprobación explícita.
+- [ ] Backups y restauración probada.
+- [ ] Observabilidad y alertas.
+- [ ] Despliegue privado y validación de secretos/HTTPS.
+- [ ] Evaluación de seguridad de dependencias y actualización de paquetes.
 
-Cada módulo requiere pruebas y cobertura de datos verificada. Los pronósticos son estimaciones, nunca garantías.
+No se habilitarán recomendaciones automáticas mientras el modelo no esté validado fuera de muestra. Las predicciones son estimaciones, nunca garantías.

@@ -1,17 +1,20 @@
 # PostgreSQL y migraciones
 
 ## Esquema
-La migración inicial crea catálogos de proveedores, competiciones, equipos, jugadores, estadios, temporadas, partidos, eventos, estadísticas, cuotas, predicciones y registros de sincronización.
+- `001_initial_schema.sql`: proveedores, competiciones, equipos, jugadores, estadios, temporadas, partidos, eventos, estadísticas, cuotas, predicciones y sincronizaciones.
+- `002_personal_betting_workspace.sql`: settings privados, bankroll e historial personal.
+- `003_fixture_identity_and_analysis.sql`: índices de identidad, ratings Elo y métricas de evaluación.
 
-## Aplicar migración
+## Aplicar migraciones
 Desde `football-intelligence/`:
-1. Configurar `DATABASE_URL`.
-2. Instalar dependencias con `npm install`.
-3. Ejecutar `npm run db:migrate --workspace @football-intelligence/api`.
+```bash
+npm install
+npm run db:migrate --workspace @football-intelligence/api
+```
+El runner registra versiones aplicadas en `schema_migrations`, usa transacciones y un advisory lock para evitar ejecuciones concurrentes. Docker Compose ejecuta el servicio `migrate` antes de iniciar la API.
 
-El runner aplica el SQL inicial en una transacción. La migración usa `IF NOT EXISTS` y puede repetirse en el entorno inicial. Antes de producción se añadirá un registro de versiones de migración y un mecanismo de bloqueo para despliegues concurrentes.
+## Persistencia
+Los equipos, competiciones y estadios se normalizan por nombre en minúsculas y se almacenan IDs externos por proveedor en `provider_entities`. Las coincidencias por nombre no son una identidad oficial: los homónimos y diferencias de alias pueden requerir reconciliación manual. Los fixtures se deduplican por equipos local/visitante y kickoff cuando ese dato está disponible.
 
 ## Conexiones
-La API usa un pool con límite configurable por `DB_POOL_MAX`. En producción, usar credenciales gestionadas por el proveedor, rotación de secretos, TLS según la configuración de PostgreSQL y backups automáticos verificados.
-
-No usar las credenciales de ejemplo de Docker en un entorno público.
+La API usa un pool configurable con `DB_POOL_MAX`. En despliegue, usar credenciales privadas, TLS, rotación de secretos y backups verificados. No usar credenciales Docker de ejemplo en un entorno público.
