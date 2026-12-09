@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { predictFromPoisson } from "../domain/predictions";
+import { calculateEloHistory } from "../domain/elo-history";
 import { databasePool } from "../infrastructure/database";
 import { findRecentTeamMatches } from "../infrastructure/fixture-repository";
 
@@ -72,7 +73,13 @@ analysisRouter.get("/fixtures/:id/prediction",async(req,res)=>{
   const expectedHome=Math.max(.15,Math.min(4,(homeVenueAttack+awayConceded)/2));
   const expectedAway=Math.max(.15,Math.min(4,(awayVenueAttack+homeConceded)/2));
   const prediction=predictFromPoisson({home:expectedHome,away:expectedAway});
-  res.json({fixture,ready:true,model:"poisson-form-baseline-v1",window:windowSize,expectedGoals:{home:Number(expectedHome.toFixed(3)),away:Number(expectedAway.toFixed(3))},probabilities:{homeWin:prediction.homeWin,draw:prediction.draw,awayWin:prediction.awayWin,over25:prediction.over25,btts:prediction.bothTeamsToScore,mostLikelyScore:prediction.mostLikelyScore},samples:{home:homeMatches.length,away:awayMatches.length,homeAtHome:homeHome.length,awayAway:awayAway.length},form:{home:summarize(homeMatches),away:summarize(awayMatches)},methodology:{description:"Estimación Poisson simple basada en promedios de goles recientes; no es xG y no ajusta por fuerza de rivales, competición, alineaciones ni lesiones.",calibrated:false},warning:"Probabilidades experimentales sin calibración histórica. No constituyen garantía ni recomendación automática de apuesta."});
+  const cutoff=fixture.kickoff_at?new Date(fixture.kickoff_at).toISOString():new Date().toISOString();
+  const eloMatches=await databasePool.query<{home_team_id:string;away_team_id:string;home_score:number;away_score:number}>(
+   `SELECT home_team_id,away_team_id,home_score,away_score FROM fixtures
+    WHERE status='FINISHED' AND home_score IS NOT NULL AND away_score IS NOT NULL AND kickoff_at<$1
+    ORDER BY kickoff_at ASC LIMIT 10000`,[cutoff]);
+  const elo=calculateEloHistory(eloMatches.rows,fixture.home_team_id,fixture.away_team_id);
+  res.json({fixture,ready:true,model:"poisson-form-baseline-v1",window:windowSize,expectedGoals:{home:Number(expectedHome.toFixed(3)),away:Number(expectedAway.toFixed(3))},probabilities:{homeWin:prediction.homeWin,draw:prediction.draw,awayWin:prediction.awayWin,over25:prediction.over25,btts:prediction.bothTeamsToScore,mostLikelyScore:prediction.mostLikelyScore},samples:{home:homeMatches.length,away:awayMatches.length,homeAtHome:homeHome.length,awayAway:awayAway.length},elo:{homeRating:Number((elo.ratings.get(fixture.home_team_id)??1500).toFixed(1)),awayRating:Number((elo.ratings.get(fixture.away_team_id)??1500).toFixed(1)),homeExpectedScore:elo.homeExpectedScore,matchesProcessed:elo.matchesProcessed,homeAdvantage:60},form:{home:summarize(homeMatches),away:summarize(awayMatches)},methodology:{description:"Estimación Poisson simple basada en promedios de goles recientes; no es xG y no ajusta por fuerza de rivales, competición, alineaciones ni lesiones.",calibrated:false},warning:"Probabilidades experimentales sin calibración histórica. No constituyen garantía ni recomendación automática de apuesta."});
  }catch{res.status(503).json({error:"PREDICTION_UNAVAILABLE"});}
 });
 
