@@ -11,6 +11,7 @@
 ## Datos y análisis
 - [x] Persistir fixtures y mapear IDs externos por proveedor.
 - [x] Históricos por equipo con ventanas 5, 10 y 20 partidos.
+- [x] Eventos de gol con trazabilidad del proveedor y tabla de goleadores cuando la fuente los entrega.
 - [x] Forma reciente, goles a favor/en contra y localía.
 - [x] Baseline Poisson para 1X2, totales, BTTS y marcador modal.
 - [x] Backtesting walk-forward sin leakage entre partidos con mismo kickoff.

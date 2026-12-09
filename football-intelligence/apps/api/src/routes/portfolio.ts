@@ -15,23 +15,37 @@ portfolioRouter.post("/sync",async(req,res)=>{
  if(!valid(dateFrom)||!valid(dateTo)||dateFrom>dateTo){res.status(400).json({error:"INVALID_DATE_RANGE"});return;}
  const days=(Date.parse(dateTo)-Date.parse(dateFrom))/86400000+1;
  if(days>31){res.status(400).json({error:"MAXIMUM_SYNC_RANGE_31_DAYS"});return;}
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
  const providers=configuredProviders();
  if(!providers.length){res.status(503).json({error:"NO_PROVIDERS_CONFIGURED"});return;}
  const results=await Promise.allSettled(providers.map(async provider=>{
-  const all:NormalizedFixture[]=[];
-  if(provider.name==="thesportsdb"){
-   for(let offset=0;offset<days;offset+=7){
-    const start=new Date(Date.parse(dateFrom)+offset*86400000).toISOString().slice(0,10);
-    const end=new Date(Math.min(Date.parse(dateTo),Date.parse(start)+6*86400000)).toISOString().slice(0,10);
-    all.push(...await provider.getFixtures({dateFrom:start,dateTo:end}));
-   }
-  }else all.push(...await provider.getFixtures({dateFrom,dateTo}));
-  return {provider:provider.name,fixtures:all};
+  const providerRow=await db().query("SELECT id FROM providers WHERE code=$1 AND enabled=TRUE",[provider.name]);
+  const run=await db().query("INSERT INTO provider_sync_runs(provider_id,status) VALUES($1,'running') RETURNING id",[providerRow.rows[0]?.id??null]);
+  try{
+   const all:NormalizedFixture[]=[];
+   if(provider.name==="thesportsdb"){
+    for(let offset=0;offset<days;offset+=7){
+     const start=new Date(Date.parse(dateFrom)+offset*86400000).toISOString().slice(0,10);
+     const end=new Date(Math.min(Date.parse(dateTo),Date.parse(start)+6*86400000)).toISOString().slice(0,10);
+     all.push(...await provider.getFixtures({dateFrom:start,dateTo:end}));
+    }
+   }else all.push(...await provider.getFixtures({dateFrom,dateTo}));
+   await db().query("UPDATE provider_sync_runs SET finished_at=NOW(),status='success',records_read=$2 WHERE id=$1",[run.rows[0].id,all.length]);
+   return {provider:provider.name,fixtures:all,runId:run.rows[0].id};
+  }catch(error){
+   await db().query("UPDATE provider_sync_runs SET finished_at=NOW(),status='failed',error_message=$2 WHERE id=$1",[run.rows[0].id,"Provider request failed"]);
+   throw error;
+  }
  }));
- const fixtures=results.flatMap(r=>r.status==="fulfilled"?r.value.fixtures:[]);
+ const successes=results.flatMap(r=>r.status==="fulfilled"?[r.value]:[]);
+ const fixtures=successes.flatMap(r=>r.fixtures);
  const failures=results.flatMap((r,i)=>r.status==="rejected"?[providers[i].name]:[]);
  try{
   const persisted=fixtures.length?await persistFixtures(fixtures):{inserted:0,updated:0,skipped:0};
+  for(const result of successes){
+   const count=result.fixtures.length;
+   await db().query("UPDATE provider_sync_runs SET records_written=$2 WHERE id=$1",[result.runId,count]);
+  }
   res.json({period:{dateFrom,dateTo},providersQueried:providers.length,providersFailed:failures,fixturesReceived:fixtures.length,persisted,partial:failures.length>0});
  }catch{res.status(503).json({error:"SYNC_PERSISTENCE_FAILED",providersFailed:failures});}
 });

@@ -12,6 +12,6 @@ Se consulta por temporada y se filtra por fechas. No requiere autenticación ni 
 `POST /api/private/sync` sincroniza los proveedores configurados y persiste resultados. Rango máximo 31 días; TheSportsDB se divide en ventanas de siete días. OpenLigaDB descarga las temporadas pertinentes y filtra el rango solicitado. Los límites de proveedores pueden cambiar.
 
 ## Cobertura y rigor
-Los campos disponibles dependen de proveedor, competición, temporada y cuota. Los valores ausentes permanecen nulos. No se inventan xG, lesiones, alineaciones, cuotas ni estadísticas. OpenLigaDB cubre principalmente fútbol alemán; para otras ligas se pueden añadir proveedores con planes gratuitos y credenciales propias.
+Los campos disponibles dependen de proveedor, competición, temporada y cuota. Los valores ausentes permanecen nulos. No se inventan xG, lesiones, alineaciones, cuotas ni estadísticas. OpenLigaDB cubre principalmente fútbol alemán; para otras ligas se pueden añadir proveedores con planes gratuitos y credenciales propias. Sus eventos de gol incluyen goleadores cuando están disponibles; la cobertura puede ser incompleta.
 
 La identidad cruzada se resuelve inicialmente por nombre normalizado y se conservan IDs externos por proveedor. Alias y homónimos pueden requerir reconciliación. El modelo de predicción usa goles históricos observados, no xG, y sigue sin calibración demostrada.

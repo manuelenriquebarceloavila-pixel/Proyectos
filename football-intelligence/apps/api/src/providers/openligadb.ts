@@ -44,6 +44,7 @@ export class OpenLigaDbProvider implements FootballProvider{
    return requestJson<OpenLigaMatch[]>(this.name,url,{});
   }));
   const responses=await Promise.allSettled(requests);
+  if(responses.length&&responses.every(r=>r.status==="rejected"))throw new Error("All OpenLigaDB league requests failed");
   const matches=responses.flatMap(r=>r.status==="fulfilled"?r.value:[]);
   const from=Date.parse(`${query.dateFrom}T00:00:00.000Z`);
   const to=Date.parse(`${query.dateTo}T23:59:59.999Z`);
