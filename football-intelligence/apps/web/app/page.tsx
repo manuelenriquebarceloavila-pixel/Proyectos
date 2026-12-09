@@ -8,6 +8,7 @@ type Bet = {
   placed_at: string; settled_at: string | null;
 };
 type Settings = { currency: string; bankroll: string; risk_per_bet_pct: string; max_daily_exposure_pct: string };
+type Performance = { settled: number; won: number; lost: number; pending: number; voided: number; net_profit: string | number; yieldPct: number };
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 const money = (value: number, currency = "COP") => new Intl.NumberFormat("es-CO", {
@@ -20,6 +21,7 @@ export default function HomePage() {
   const [error, setError] = useState("");
   const [settings, setSettings] = useState<Settings>({ currency: "COP", bankroll: "0", risk_per_bet_pct: "1", max_daily_exposure_pct: "5" });
   const [bets, setBets] = useState<Bet[]>([]);
+  const [performance, setPerformance] = useState<Performance>({ settled: 0, won: 0, lost: 0, pending: 0, voided: 0, net_profit: 0, yieldPct: 0 });
   const [fixture, setFixture] = useState("");
   const [market, setMarket] = useState("1X2");
   const [selection, setSelection] = useState("");
@@ -44,9 +46,10 @@ export default function HomePage() {
 
   const load = useCallback(async () => {
     try {
-      const [s, b] = await Promise.all([api("/settings"), api("/bets")]);
+      const [s, b, p] = await Promise.all([api("/settings"), api("/bets"), api("/performance")]);
       setSettings(s);
       setBets(b.bets);
+      setPerformance(p);
       setConnected(true);
       setError("");
     } catch (e) {
@@ -61,18 +64,16 @@ export default function HomePage() {
   }, []);
   useEffect(() => { if (accessKey) void load(); }, [accessKey, load]);
 
-  const stats = useMemo(() => {
-    const settled = bets.filter(b => b.status === "won" || b.status === "lost");
-    const won = settled.filter(b => b.status === "won");
-    const lost = settled.filter(b => b.status === "lost");
-    const staked = settled.reduce((s,b) => s + Number(b.stake), 0);
-    const profit = won.reduce((s,b) => s + Number(b.stake) * (Number(b.decimal_odds)-1), 0)
-      - lost.reduce((s,b) => s + Number(b.stake), 0);
-    const pending = bets.filter(b => b.status === "pending");
-    return { settled: settled.length, won: won.length, pending: pending.length, voided: bets.filter(b=>b.status==="void").length, staked, profit, yield: staked ? profit/staked*100 : 0 };
-  }, [bets]);
+  const stats = useMemo(() => ({
+    settled: Number(performance.settled),
+    won: Number(performance.won),
+    pending: Number(performance.pending),
+    voided: Number(performance.voided),
+    profit: Number(performance.net_profit),
+    yield: Number(performance.yieldPct)
+  }), [performance]);
 
-  const saveSettings = async (event: FormEvent) => {
+    const saveSettings = async (event: FormEvent) => {
     event.preventDefault(); setBusy(true);
     try {
       const s = await api("/settings", { method: "PUT", body: JSON.stringify({
