@@ -103,8 +103,9 @@ export async function findRecentTeamMatches(teamId: string, limit: number, befor
      LEFT JOIN competitions c ON c.id=f.competition_id
      WHERE (f.home_team_id=$1 OR f.away_team_id=$1) AND f.status='FINISHED'
        AND f.home_score IS NOT NULL AND f.away_score IS NOT NULL
+       AND ($3::timestamptz IS NULL OR f.kickoff_at < $3::timestamptz)
      ORDER BY f.kickoff_at DESC NULLS LAST LIMIT $2`,
-    [teamId, limit]
+    [teamId, limit, before]
   );
   return result.rows;
 }

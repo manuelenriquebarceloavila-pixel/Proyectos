@@ -19,7 +19,7 @@ function summarize(matches: Array<{team_goals:number;opponent_goals:number;outco
 analysisRouter.get("/fixtures",async(req,res)=>{
  if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
  const date=typeof req.query.date==="string"?req.query.date:"";
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||Number.isNaN(Date.parse(date))){res.status(400).json({error:"INVALID_DATE"});return;}
+ if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)||Number.isNaN(Date.parse(date))){res.status(400).json({error:"INVALID_DATE"});return;}
  try{
   const result=await databasePool.query(
    `SELECT f.id,f.kickoff_at,f.status,f.home_score,f.away_score,ht.name AS home_team,at.name AS away_team,c.name AS competition

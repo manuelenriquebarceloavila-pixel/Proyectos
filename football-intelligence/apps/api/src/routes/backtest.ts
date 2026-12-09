@@ -19,7 +19,7 @@ backtestRouter.get("/",async(req,res)=>{
  const to=typeof req.query.to==="string"?req.query.to:"";
  const window=Number(req.query.window??10);
  const limit=Math.min(1000,Math.max(20,Number(req.query.limit??500)));
- const valid=(v:string)=>/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+ const valid=(v:string)=>/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
  if(!valid(from)||!valid(to)||from>to||![5,10,20].includes(window)){res.status(400).json({error:"INVALID_BACKTEST_PARAMETERS"});return;}
  try{
   const rows=await databasePool.query<HistoricalMatch>(
