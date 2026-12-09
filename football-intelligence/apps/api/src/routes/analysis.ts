@@ -16,70 +16,62 @@ function summarize(matches: Array<{team_goals:number;opponent_goals:number;outco
   return {sample:count,wins,draws,losses,goalsFor,goalsAgainst,goalsForPerGame:goalsFor/count,goalsAgainstPerGame:goalsAgainst/count,pointsPerGame:(wins*3+draws)/count,form:matches.map(m=>m.outcome).join(""),homeMatches:matches.filter(m=>m.was_home).length,awayMatches:matches.filter(m=>!m.was_home).length};
 }
 
+analysisRouter.get("/fixtures",async(req,res)=>{
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
+ const date=typeof req.query.date==="string"?req.query.date:"";
+ if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||Number.isNaN(Date.parse(date))){res.status(400).json({error:"INVALID_DATE"});return;}
+ try{
+  const result=await databasePool.query(
+   `SELECT f.id,f.kickoff_at,f.status,f.home_score,f.away_score,ht.name AS home_team,at.name AS away_team,c.name AS competition
+    FROM fixtures f JOIN teams ht ON ht.id=f.home_team_id JOIN teams at ON at.id=f.away_team_id
+    LEFT JOIN competitions c ON c.id=f.competition_id
+    WHERE f.kickoff_at >= $1::date AND f.kickoff_at < ($1::date + INTERVAL '1 day')
+    ORDER BY f.kickoff_at ASC`,
+   [date]
+  );
+  res.json({date,fixtures:result.rows});
+ }catch{res.status(503).json({error:"FIXTURE_LIST_UNAVAILABLE"});}
+});
+
 analysisRouter.get("/teams", async (req,res)=>{
   if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
   const query=typeof req.query.q==="string"?req.query.q.trim():"";
   if(query.length<2){res.status(400).json({error:"QUERY_TOO_SHORT"});return;}
-  try{
-    const result=await databasePool.query(
-      "SELECT id,name FROM teams WHERE name ILIKE $1 ORDER BY name LIMIT 20",
-      [`%${query}%`]
-    );
-    res.json({teams:result.rows});
-  }catch{res.status(503).json({error:"TEAM_SEARCH_UNAVAILABLE"});}
+  try{const result=await databasePool.query("SELECT id,name FROM teams WHERE name ILIKE $1 ORDER BY name LIMIT 20",[`%${query}%`]);res.json({teams:result.rows});}
+  catch{res.status(503).json({error:"TEAM_SEARCH_UNAVAILABLE"});}
 });
 
 analysisRouter.get("/teams/:id/form", async (req,res)=>{
   const windowSize=Number(req.query.window??10);
   if(![5,10,20].includes(windowSize)){res.status(400).json({error:"WINDOW_MUST_BE_5_10_OR_20"});return;}
-  try{
-    const matches=await findRecentTeamMatches(req.params.id,windowSize);
-    if(!matches.length){res.status(404).json({error:"NO_FINISHED_MATCHES"});return;}
-    res.json({teamId:req.params.id,window:windowSize,summary:summarize(matches),matches});
-  }catch{res.status(503).json({error:"TEAM_FORM_UNAVAILABLE"});}
+  try{const matches=await findRecentTeamMatches(req.params.id,windowSize);if(!matches.length){res.status(404).json({error:"NO_FINISHED_MATCHES"});return;}
+  res.json({teamId:req.params.id,window:windowSize,summary:summarize(matches),matches});}
+  catch{res.status(503).json({error:"TEAM_FORM_UNAVAILABLE"});}
 });
 
 analysisRouter.get("/fixtures/:id/prediction",async(req,res)=>{
-  if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
-  const windowSize=Number(req.query.window??10);
-  if(![5,10,20].includes(windowSize)){res.status(400).json({error:"WINDOW_MUST_BE_5_10_OR_20"});return;}
-  try{
-    const fixtureResult=await databasePool.query(
-      `SELECT f.id,f.kickoff_at,f.status,f.home_team_id,f.away_team_id,ht.name AS home_team,at.name AS away_team,c.name AS competition
-       FROM fixtures f JOIN teams ht ON ht.id=f.home_team_id JOIN teams at ON at.id=f.away_team_id
-       LEFT JOIN competitions c ON c.id=f.competition_id WHERE f.id=$1`,
-      [req.params.id]
-    );
-    if(!fixtureResult.rowCount){res.status(404).json({error:"FIXTURE_NOT_FOUND"});return;}
-    const fixture=fixtureResult.rows[0];
-    const [homeMatches,awayMatches]=await Promise.all([
-      findRecentTeamMatches(fixture.home_team_id,windowSize),
-      findRecentTeamMatches(fixture.away_team_id,windowSize)
-    ]);
-    if(homeMatches.length<5||awayMatches.length<5){
-      res.status(200).json({fixture,ready:false,reason:"INSUFFICIENT_HISTORY",minimumMatches:5,homeSample:homeMatches.length,awaySample:awayMatches.length});
-      return;
-    }
-    const homeHome=homeMatches.filter((m:any)=>m.was_home);
-    const awayAway=awayMatches.filter((m:any)=>!m.was_home);
-    const homeScored=homeMatches.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/homeMatches.length;
-    const homeConceded=homeMatches.reduce((s:number,m:any)=>s+Number(m.opponent_goals),0)/homeMatches.length;
-    const awayScored=awayMatches.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/awayMatches.length;
-    const awayConceded=awayMatches.reduce((s:number,m:any)=>s+Number(m.opponent_goals),0)/awayMatches.length;
-    const homeVenueAttack=homeHome.length?homeHome.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/homeHome.length:homeScored;
-    const awayVenueAttack=awayAway.length?awayAway.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/awayAway.length:awayScored;
-    const leagueAverage=1.35;
-    const expectedHome=Math.max(.15,Math.min(4,(homeVenueAttack+awayConceded)/2));
-    const expectedAway=Math.max(.15,Math.min(4,(awayVenueAttack+homeConceded)/2));
-    const prediction=predictFromPoisson({home:expectedHome,away:expectedAway});
-    res.json({
-      fixture,ready:true,model:"poisson-form-baseline-v1",window:windowSize,
-      expectedGoals:{home:Number(expectedHome.toFixed(3)),away:Number(expectedAway.toFixed(3))},
-      probabilities:{homeWin:prediction.homeWin,draw:prediction.draw,awayWin:prediction.awayWin,over25:prediction.over25,btts:prediction.bothTeamsToScore,mostLikelyScore:prediction.mostLikelyScore},
-      samples:{home:homeMatches.length,away:awayMatches.length,homeAtHome:homeHome.length,awayAway:awayAway.length},
-      form:{home:summarize(homeMatches),away:summarize(awayMatches)},
-      methodology:{description:"Estimación Poisson simple basada en promedios de goles recientes; no es xG y no ajusta por fuerza de rivales, competición, alineaciones ni lesiones.",leagueAverageUsed:leagueAverage,calibrated:false},
-      warning:"Probabilidades experimentales sin calibración histórica. No constituyen garantía ni recomendación automática de apuesta."
-    });
-  }catch{res.status(503).json({error:"PREDICTION_UNAVAILABLE"});}
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
+ const windowSize=Number(req.query.window??10);
+ if(![5,10,20].includes(windowSize)){res.status(400).json({error:"WINDOW_MUST_BE_5_10_OR_20"});return;}
+ try{
+  const fixtureResult=await databasePool.query(
+   `SELECT f.id,f.kickoff_at,f.status,f.home_team_id,f.away_team_id,ht.name AS home_team,at.name AS away_team,c.name AS competition
+    FROM fixtures f JOIN teams ht ON ht.id=f.home_team_id JOIN teams at ON at.id=f.away_team_id
+    LEFT JOIN competitions c ON c.id=f.competition_id WHERE f.id=$1`,[req.params.id]);
+  if(!fixtureResult.rowCount){res.status(404).json({error:"FIXTURE_NOT_FOUND"});return;}
+  const fixture=fixtureResult.rows[0];
+  const [homeMatches,awayMatches]=await Promise.all([findRecentTeamMatches(fixture.home_team_id,windowSize),findRecentTeamMatches(fixture.away_team_id,windowSize)]);
+  if(homeMatches.length<5||awayMatches.length<5){res.status(200).json({fixture,ready:false,reason:"INSUFFICIENT_HISTORY",minimumMatches:5,homeSample:homeMatches.length,awaySample:awayMatches.length});return;}
+  const homeHome=homeMatches.filter((m:any)=>m.was_home),awayAway=awayMatches.filter((m:any)=>!m.was_home);
+  const homeScored=homeMatches.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/homeMatches.length;
+  const homeConceded=homeMatches.reduce((s:number,m:any)=>s+Number(m.opponent_goals),0)/homeMatches.length;
+  const awayScored=awayMatches.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/awayMatches.length;
+  const awayConceded=awayMatches.reduce((s:number,m:any)=>s+Number(m.opponent_goals),0)/awayMatches.length;
+  const homeVenueAttack=homeHome.length?homeHome.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/homeHome.length:homeScored;
+  const awayVenueAttack=awayAway.length?awayAway.reduce((s:number,m:any)=>s+Number(m.team_goals),0)/awayAway.length:awayScored;
+  const expectedHome=Math.max(.15,Math.min(4,(homeVenueAttack+awayConceded)/2));
+  const expectedAway=Math.max(.15,Math.min(4,(awayVenueAttack+homeConceded)/2));
+  const prediction=predictFromPoisson({home:expectedHome,away:expectedAway});
+  res.json({fixture,ready:true,model:"poisson-form-baseline-v1",window:windowSize,expectedGoals:{home:Number(expectedHome.toFixed(3)),away:Number(expectedAway.toFixed(3))},probabilities:{homeWin:prediction.homeWin,draw:prediction.draw,awayWin:prediction.awayWin,over25:prediction.over25,btts:prediction.bothTeamsToScore,mostLikelyScore:prediction.mostLikelyScore},samples:{home:homeMatches.length,away:awayMatches.length,homeAtHome:homeHome.length,awayAway:awayAway.length},form:{home:summarize(homeMatches),away:summarize(awayMatches)},methodology:{description:"Estimación Poisson simple basada en promedios de goles recientes; no es xG y no ajusta por fuerza de rivales, competición, alineaciones ni lesiones.",calibrated:false},warning:"Probabilidades experimentales sin calibración histórica. No constituyen garantía ni recomendación automática de apuesta."});
+ }catch{res.status(503).json({error:"PREDICTION_UNAVAILABLE"});}
 });

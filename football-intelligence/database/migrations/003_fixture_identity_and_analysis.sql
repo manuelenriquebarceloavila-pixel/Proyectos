@@ -1,13 +1,11 @@
 CREATE UNIQUE INDEX IF NOT EXISTS uq_teams_normalized_name ON teams (LOWER(BTRIM(name)));
 CREATE UNIQUE INDEX IF NOT EXISTS uq_competitions_normalized_name ON competitions (LOWER(BTRIM(name)));
-CREATE UNIQUE INDEX IF NOT EXISTS uq_venues_normalized_name ON venues (LOWER(BTRIM(name))) WHERE name IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS uq_venues_normalized_name ON venues (LOWER(BTRIM(name)));
 CREATE UNIQUE INDEX IF NOT EXISTS uq_fixtures_identity_with_kickoff
   ON fixtures (home_team_id, away_team_id, kickoff_at)
   WHERE kickoff_at IS NOT NULL;
-CREATE INDEX IF NOT EXISTS idx_provider_entities_internal
-  ON provider_entities(entity_type, internal_id);
-CREATE INDEX IF NOT EXISTS idx_provider_entities_lookup
-  ON provider_entities(provider_id, entity_type, external_id);
+CREATE INDEX IF NOT EXISTS idx_provider_entities_internal ON provider_entities(entity_type, internal_id);
+CREATE INDEX IF NOT EXISTS idx_provider_entities_lookup ON provider_entities(provider_id, entity_type, external_id);
 
 CREATE TABLE IF NOT EXISTS team_elo_ratings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
