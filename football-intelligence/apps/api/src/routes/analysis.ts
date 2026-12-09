@@ -74,7 +74,7 @@ analysisRouter.get("/fixtures/:id/prediction",async(req,res)=>{
   const expectedAway=Math.max(.15,Math.min(4,(awayVenueAttack+homeConceded)/2));
   const prediction=predictFromPoisson({home:expectedHome,away:expectedAway});
   const cutoff=fixture.kickoff_at?new Date(fixture.kickoff_at).toISOString():new Date().toISOString();
-  const eloMatches=await databasePool.query<{home_team_id:string;away_team_id:string;home_score:number;away_score:number}>(
+  const eloMatches=await databasePool.query<{homeTeamId:string;awayTeamId:string;homeScore:number;awayScore:number}>(
    `SELECT home_team_id AS "homeTeamId",away_team_id AS "awayTeamId",home_score AS "homeScore",away_score AS "awayScore" FROM fixtures
     WHERE status='FINISHED' AND home_score IS NOT NULL AND away_score IS NOT NULL AND kickoff_at<$1
     ORDER BY kickoff_at ASC LIMIT 10000`,[cutoff]);
