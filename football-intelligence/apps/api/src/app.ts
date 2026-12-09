@@ -7,6 +7,7 @@ import { analysisRouter } from "./routes/analysis";
 import { backtestRouter } from "./routes/backtest";
 import { portfolioRouter } from "./routes/portfolio";
 import { requirePrivateAccess } from "./middleware/private-access";
+import { createRateLimiter } from "./middleware/rate-limit";
 
 export const app = express();
 app.disable("x-powered-by");
@@ -20,6 +21,7 @@ app.get("/ready",async(_request,response)=>{
   response.status(200).json({status:"ready",dependencies:{postgresql:"ok"}});}
   catch{response.status(503).json({status:"not_ready",dependency:"postgresql"});}
 });
+app.use("/api/private/sync",createRateLimiter(5,60_000));
 app.use("/api/fixtures",requirePrivateAccess,fixturesRouter);
 app.use("/api/analysis",requirePrivateAccess,analysisRouter);
 app.use("/api/backtest",requirePrivateAccess,backtestRouter);

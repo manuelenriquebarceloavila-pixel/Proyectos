@@ -25,9 +25,9 @@ analysisRouter.get("/fixtures",async(req,res)=>{
    `SELECT f.id,f.kickoff_at,f.status,f.home_score,f.away_score,ht.name AS home_team,at.name AS away_team,c.name AS competition
     FROM fixtures f JOIN teams ht ON ht.id=f.home_team_id JOIN teams at ON at.id=f.away_team_id
     LEFT JOIN competitions c ON c.id=f.competition_id
-    WHERE f.kickoff_at >= $1::date AND f.kickoff_at < ($1::date + INTERVAL '1 day')
+    WHERE (f.kickoff_at AT TIME ZONE $2)::date=$1::date
     ORDER BY f.kickoff_at ASC`,
-   [date]
+   [date,process.env.APP_TIMEZONE??"America/Bogota"]
   );
   res.json({date,fixtures:result.rows});
  }catch{res.status(503).json({error:"FIXTURE_LIST_UNAVAILABLE"});}

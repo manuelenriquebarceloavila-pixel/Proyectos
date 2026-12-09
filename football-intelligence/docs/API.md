@@ -9,7 +9,7 @@ Base local: `http://localhost:4000`. Todas las rutas de datos requieren `x-app-a
 ## Sincronización
 - `POST /api/private/sync`: sincroniza proveedores configurados y persiste fixtures.
 - Body: `{"dateFrom":"YYYY-MM-DD","dateTo":"YYYY-MM-DD"}`.
-- Rango máximo: 31 días. TheSportsDB se procesa en ventanas de siete días.
+- Rango máximo: 31 días. El endpoint privado limita las sincronizaciones a cinco solicitudes por minuto. TheSportsDB se procesa en ventanas de siete días.
 - Devuelve número de fixtures recibidos, insertados, actualizados, omitidos y proveedores fallidos.
 
 ## Fixtures
