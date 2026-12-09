@@ -4,8 +4,8 @@ import { requestJson, requiredEnv } from "./http";
 interface ApiFootballResponse {
   response?: Array<{
     fixture?: { id?: number; date?: string; status?: { short?: string }; venue?: { name?: string | null } };
-    league?: { name?: string; season?: number };
-    teams?: { home?: { name?: string }; away?: { name?: string } };
+    league?: { id?: number; name?: string; season?: number };
+    teams?: { home?: { id?: number; name?: string }; away?: { id?: number; name?: string } };
     goals?: { home?: number | null; away?: number | null };
   }>;
 }
@@ -43,6 +43,9 @@ export class ApiFootballProvider implements FootballProvider {
       return [{
         provider: this.name,
         providerFixtureId: String(id),
+        providerHomeTeamId: item.teams?.home?.id == null ? null : String(item.teams.home.id),
+        providerAwayTeamId: item.teams?.away?.id == null ? null : String(item.teams.away.id),
+        providerCompetitionId: item.league?.id == null ? null : String(item.league.id),
         competitionName: item.league?.name ?? null,
         season: item.league?.season == null ? null : String(item.league.season),
         homeTeam: home,

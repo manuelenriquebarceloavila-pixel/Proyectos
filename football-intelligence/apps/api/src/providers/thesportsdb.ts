@@ -6,6 +6,9 @@ interface SportsDbResponse {
     idEvent?: string;
     strEvent?: string;
     strLeague?: string;
+    idLeague?: string;
+    idHomeTeam?: string;
+    idAwayTeam?: string;
     dateEvent?: string;
     strTime?: string;
     strStatus?: string;
@@ -49,6 +52,9 @@ export class TheSportsDbProvider implements FootballProvider {
       return [{
         provider: this.name,
         providerFixtureId: item.idEvent,
+        providerHomeTeamId: item.idHomeTeam ?? null,
+        providerAwayTeamId: item.idAwayTeam ?? null,
+        providerCompetitionId: item.idLeague ?? null,
         competitionName: item.strLeague ?? null,
         season: null,
         homeTeam: item.strHomeTeam,

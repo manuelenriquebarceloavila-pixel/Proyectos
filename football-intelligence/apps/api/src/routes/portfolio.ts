@@ -1,9 +1,40 @@
 import { Router } from "express";
 import { databasePool } from "../infrastructure/database";
 import { fractionalKellyStake, removeOverround } from "../domain/markets";
+import { configuredProviders } from "../providers";
+import { persistFixtures } from "../infrastructure/fixture-repository";
+import type { NormalizedFixture } from "../domain/fixture";
 
 export const portfolioRouter=Router();
 function db(){if(!databasePool)throw new Error("DATABASE_NOT_CONFIGURED");return databasePool;}
+
+
+portfolioRouter.post("/sync",async(req,res)=>{
+ const {dateFrom,dateTo=dateFrom}=req.body??{};
+ const valid=(v:unknown):v is string=>typeof v==="string"&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+ if(!valid(dateFrom)||!valid(dateTo)||dateFrom>dateTo){res.status(400).json({error:"INVALID_DATE_RANGE"});return;}
+ const days=(Date.parse(dateTo)-Date.parse(dateFrom))/86400000+1;
+ if(days>31){res.status(400).json({error:"MAXIMUM_SYNC_RANGE_31_DAYS"});return;}
+ const providers=configuredProviders();
+ if(!providers.length){res.status(503).json({error:"NO_PROVIDERS_CONFIGURED"});return;}
+ const results=await Promise.allSettled(providers.map(async provider=>{
+  const all:NormalizedFixture[]=[];
+  if(provider.name==="thesportsdb"){
+   for(let offset=0;offset<days;offset+=7){
+    const start=new Date(Date.parse(dateFrom)+offset*86400000).toISOString().slice(0,10);
+    const end=new Date(Math.min(Date.parse(dateTo),Date.parse(start)+6*86400000)).toISOString().slice(0,10);
+    all.push(...await provider.getFixtures({dateFrom:start,dateTo:end}));
+   }
+  }else all.push(...await provider.getFixtures({dateFrom,dateTo}));
+  return {provider:provider.name,fixtures:all};
+ }));
+ const fixtures=results.flatMap(r=>r.status==="fulfilled"?r.value.fixtures:[]);
+ const failures=results.flatMap((r,i)=>r.status==="rejected"?[providers[i].name]:[]);
+ try{
+  const persisted=fixtures.length?await persistFixtures(fixtures):{inserted:0,updated:0,skipped:0};
+  res.json({period:{dateFrom,dateTo},providersQueried:providers.length,providersFailed:failures,fixturesReceived:fixtures.length,persisted,partial:failures.length>0});
+ }catch{res.status(503).json({error:"SYNC_PERSISTENCE_FAILED",providersFailed:failures});}
+});
 
 portfolioRouter.get("/settings",async(_req,res)=>{
  try{const result=await db().query("SELECT currency,bankroll,risk_per_bet_pct,max_daily_exposure_pct FROM personal_settings WHERE id=1");res.json(result.rows[0]??{currency:"COP",bankroll:"0",risk_per_bet_pct:"1",max_daily_exposure_pct:"5"});}

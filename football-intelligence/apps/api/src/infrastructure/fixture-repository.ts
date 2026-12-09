@@ -15,6 +15,13 @@ async function getOrCreateEntity(client: PoolClient, table: "teams" | "competiti
   return result.rows[0].id;
 }
 
+async function mapProviderEntity(client:PoolClient,provider:string,type:"team"|"competition",externalId:string|null|undefined,internalId:string|null):Promise<void>{
+ if(!externalId||!internalId)return;
+ await client.query(`INSERT INTO provider_entities(provider_id,entity_type,external_id,internal_id,synced_at)
+  VALUES($1,$2,$3,$4,NOW()) ON CONFLICT(provider_id,entity_type,external_id)
+  DO UPDATE SET internal_id=EXCLUDED.internal_id,synced_at=NOW()`,[provider,type,externalId,internalId]);
+}
+
 async function providerId(client: PoolClient, code: string): Promise<string> {
   const result = await client.query<{ id: string }>("SELECT id FROM providers WHERE code=$1 AND enabled=TRUE", [code]);
   if (!result.rowCount) throw new Error(`Provider not registered: ${code}`);
@@ -41,6 +48,9 @@ export async function persistFixtures(fixtures: NormalizedFixture[]): Promise<Pe
       const awayId = await getOrCreateEntity(client, "teams", fixture.awayTeam);
       const competitionId = fixture.competitionName ? await getOrCreateEntity(client, "competitions", fixture.competitionName) : null;
       const venueId = fixture.venue ? await getOrCreateEntity(client, "venues", fixture.venue) : null;
+      await mapProviderEntity(client,provider,"team",fixture.providerHomeTeamId,homeId);
+      await mapProviderEntity(client,provider,"team",fixture.providerAwayTeamId,awayId);
+      await mapProviderEntity(client,provider,"competition",fixture.providerCompetitionId,competitionId);
       const kickoff = fixture.kickoffAt && Number.isFinite(Date.parse(fixture.kickoffAt)) ? new Date(fixture.kickoffAt).toISOString() : null;
       let fixtureId = mapped.rows[0]?.internal_id;
       let existed = Boolean(fixtureId);

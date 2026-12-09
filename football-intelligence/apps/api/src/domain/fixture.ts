@@ -3,6 +3,9 @@ export type FixtureStatus = "SCHEDULED" | "LIVE" | "FINISHED" | "POSTPONED" | "C
 export interface NormalizedFixture {
   provider: "api-football" | "football-data" | "thesportsdb";
   providerFixtureId: string;
+  providerHomeTeamId?: string | null;
+  providerAwayTeamId?: string | null;
+  providerCompetitionId?: string | null;
   competitionName: string | null;
   season: string | null;
   homeTeam: string;

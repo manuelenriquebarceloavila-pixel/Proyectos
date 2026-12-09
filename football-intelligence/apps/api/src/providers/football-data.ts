@@ -6,10 +6,10 @@ interface FootballDataResponse {
     id: number;
     utcDate?: string;
     status?: string;
-    competition?: { name?: string; code?: string };
+    competition?: { id?: number; name?: string; code?: string };
     season?: { startDate?: string };
-    homeTeam?: { name?: string };
-    awayTeam?: { name?: string };
+    homeTeam?: { id?: number; name?: string };
+    awayTeam?: { id?: number; name?: string };
     score?: { fullTime?: { home?: number | null; away?: number | null } };
     venue?: string | null;
   }>;
@@ -42,6 +42,9 @@ export class FootballDataProvider implements FootballProvider {
       return [{
         provider: this.name,
         providerFixtureId: String(item.id),
+        providerHomeTeamId: item.homeTeam?.id == null ? null : String(item.homeTeam.id),
+        providerAwayTeamId: item.awayTeam?.id == null ? null : String(item.awayTeam.id),
+        providerCompetitionId: item.competition?.id == null ? null : String(item.competition.id),
         competitionName: item.competition?.name ?? null,
         season: item.season?.startDate?.slice(0, 4) ?? null,
         homeTeam: home,
