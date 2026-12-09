@@ -6,7 +6,7 @@ Workspace privado de análisis de fútbol y seguimiento personal de apuestas. Di
 - Next.js 15 + React 19 + TypeScript.
 - API Express con rutas de datos privadas protegidas por `APP_ACCESS_KEY`.
 - PostgreSQL con migraciones versionadas.
-- Adaptadores para API-Football, Football-Data.org y TheSportsDB.
+- Adaptadores para OpenLigaDB (sin clave), API-Football, Football-Data.org y TheSportsDB.
 - Persistencia normalizada de partidos y mapeo de IDs externos por proveedor.
 - Históricos de 5, 10 y 20 partidos, forma reciente y modelo Poisson experimental.
 - Backtesting walk-forward con Brier score, log loss, accuracy y bins de calibración.
@@ -21,7 +21,7 @@ Node.js 22+, npm 10+ y Docker Compose.
 ## Arranque local
 1. Copiar `.env.example` como `.env`.
 2. Definir `APP_ACCESS_KEY` con una clave aleatoria larga (mínimo 32 caracteres).
-3. Añadir una o más claves gratuitas de proveedores deportivos en `.env`.
+3. OpenLigaDB funciona sin clave y cubre principalmente ligas alemanas. Añade claves gratuitas de otros proveedores en `.env` para ampliar cobertura.
 4. Ejecutar `docker compose up --build`.
 5. Abrir http://localhost:3000 e ingresar la clave privada.
 

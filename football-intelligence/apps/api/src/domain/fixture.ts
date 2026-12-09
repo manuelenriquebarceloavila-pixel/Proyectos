@@ -1,7 +1,7 @@
 export type FixtureStatus = "SCHEDULED" | "LIVE" | "FINISHED" | "POSTPONED" | "CANCELLED" | "UNKNOWN";
 
 export interface NormalizedFixture {
-  provider: "api-football" | "football-data" | "thesportsdb";
+  provider: "api-football" | "football-data" | "thesportsdb" | "openligadb";
   providerFixtureId: string;
   providerHomeTeamId?: string | null;
   providerAwayTeamId?: string | null;
