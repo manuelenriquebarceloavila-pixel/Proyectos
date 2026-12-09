@@ -22,7 +22,7 @@ app.get("/ready",async(_request,response)=>{
   catch{response.status(503).json({status:"not_ready",dependency:"postgresql"});}
 });
 app.use("/api/private/sync",createRateLimiter(5,60_000));
-app.use("/api/fixtures",requirePrivateAccess,fixturesRouter);
+app.use("/api/fixtures",requirePrivateAccess,createRateLimiter(10,60_000),fixturesRouter);
 app.use("/api/analysis",requirePrivateAccess,analysisRouter);
 app.use("/api/backtest",requirePrivateAccess,backtestRouter);
 app.use("/api/private",requirePrivateAccess,portfolioRouter);
