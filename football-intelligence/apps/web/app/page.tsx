@@ -27,6 +27,10 @@ export default function HomePage() {
   const [odds, setOdds] = useState("1.90");
   const [stake, setStake] = useState("");
   const [probability, setProbability] = useState("");
+  const [evalProbability,setEvalProbability]=useState("55");
+  const [evalOdds,setEvalOdds]=useState("1.90");
+  const [marketOdds,setMarketOdds]=useState(["2.10","3.30","3.60"]);
+  const [evaluation,setEvaluation]=useState<any>(null);
   const [busy, setBusy] = useState(false);
 
   const api = useCallback(async (path: string, init: RequestInit = {}) => {
@@ -90,6 +94,13 @@ export default function HomePage() {
       setFixture(""); setSelection(""); setStake(""); setProbability(""); await load();
     } catch (e) { setError(e instanceof Error ? e.message : "No se pudo guardar la apuesta"); }
     finally { setBusy(false); }
+  };
+
+  const evaluate = async (event: FormEvent) => {
+    event.preventDefault(); setBusy(true); setEvaluation(null);
+    try { const result=await api("/evaluate",{method:"POST",body:JSON.stringify({probability:Number(evalProbability)/100,decimalOdds:Number(evalOdds),marketOdds:marketOdds.map(Number)})}); setEvaluation(result); setError(""); }
+    catch(e){setError(e instanceof Error?e.message:"No se pudo evaluar la cuota");}
+    finally{setBusy(false);}
   };
 
   const settle = async (id: string, status: "won" | "lost" | "void") => {
@@ -156,7 +167,23 @@ export default function HomePage() {
         </section>
       </div>
       <section className="mt-6 rounded-2xl border border-white/10 bg-slate-900 p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs tracking-widest text-emerald-400">03 / HISTORIAL</p><h2 className="mt-1 text-xl font-bold">Últimas apuestas</h2></div><button onClick={()=>void load()} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300">Actualizar</button></div>
+        <div><p className="text-xs tracking-widest text-emerald-400">03 / ODDS LAB</p><h2 className="mt-1 text-xl font-bold">Evaluador de cuotas y valor esperado</h2><p className="mt-1 text-sm text-slate-400">Introduce tu probabilidad y las cuotas del mismo mercado 1X2 para retirar el margen del operador.</p></div>
+        <form onSubmit={evaluate} className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <label className="text-xs text-slate-400">Probabilidad estimada (%)<input type="number" min="0.1" max="99.9" step="0.1" value={evalProbability} onChange={e=>setEvalProbability(e.target.value)} className="mt-1 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-3 text-sm"/></label>
+          <label className="text-xs text-slate-400">Cuota a evaluar<input type="number" min="1.01" step="0.01" value={evalOdds} onChange={e=>setEvalOdds(e.target.value)} className="mt-1 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-3 text-sm"/></label>
+          {marketOdds.map((v,i)=><label key={i} className="text-xs text-slate-400">Cuota {["Local","Empate","Visitante"][i]}<input type="number" min="1.01" step="0.01" value={v} onChange={e=>setMarketOdds(marketOdds.map((x,j)=>i===j?e.target.value:x))} className="mt-1 w-full rounded-xl border border-white/10 bg-slate-950 px-3 py-3 text-sm"/></label>)}
+          <button disabled={busy} className="rounded-xl bg-emerald-400 px-4 py-3 font-bold text-slate-950 disabled:opacity-50 sm:col-span-2 lg:col-span-5">Calcular valor esperado</button>
+        </form>
+        {evaluation&&<div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl bg-slate-950 p-4"><p className="text-xs text-slate-500">EV por unidad</p><p className={`mt-2 text-xl font-black ${evaluation.expectedValuePerUnit>0?"text-emerald-300":"text-rose-300"}`}>{(evaluation.expectedValuePerUnit*100).toFixed(2)}%</p></div>
+          <div className="rounded-xl bg-slate-950 p-4"><p className="text-xs text-slate-500">Probabilidad implícita</p><p className="mt-2 text-xl font-black">{(evaluation.rawImpliedProbability*100).toFixed(2)}%</p></div>
+          <div className="rounded-xl bg-slate-950 p-4"><p className="text-xs text-slate-500">Margen 1X2</p><p className="mt-2 text-xl font-black">{(evaluation.marketOverround*100).toFixed(2)}%</p></div>
+          <div className="rounded-xl bg-slate-950 p-4"><p className="text-xs text-slate-500">Estado del cálculo</p><p className="mt-2 text-sm font-bold text-amber-300">{evaluation.signal==="POSITIVE_MATHEMATICAL_EDGE_UNVALIDATED"?"Ventaja no validada":"Sin ventaja matemática"}</p></div>
+        </div>}
+        {evaluation&&<p className="mt-4 rounded-xl border border-amber-400/20 bg-amber-400/5 p-3 text-xs leading-5 text-amber-200">{evaluation.warning} El Kelly mostrado por el sistema es solo ilustrativo y no debe utilizarse hasta validar el modelo fuera de muestra.</p>}
+      </section>
+      <section className="mt-6 rounded-2xl border border-white/10 bg-slate-900 p-6">
+        <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs tracking-widest text-emerald-400">04 / HISTORIAL</p><h2 className="mt-1 text-xl font-bold">Últimas apuestas</h2></div><button onClick={()=>void load()} className="rounded-lg border border-white/10 px-3 py-2 text-xs text-slate-300">Actualizar</button></div>
         <div className="mt-5 overflow-x-auto"><table className="w-full min-w-[760px] text-left text-sm"><thead className="text-xs text-slate-500"><tr><th className="pb-3">Partido / selección</th><th>Mercado</th><th>Cuota</th><th>Stake</th><th>Estado</th><th>Liquidar</th></tr></thead><tbody>{bets.map(b=><tr key={b.id} className="border-t border-white/5"><td className="py-3"><p className="font-semibold">{b.fixture_label}</p><p className="mt-1 text-xs text-slate-500">{b.selection}</p></td><td className="text-slate-400">{b.market}</td><td>{Number(b.decimal_odds).toFixed(2)}</td><td>{money(Number(b.stake),settings.currency)}</td><td><span className={`rounded-full px-2 py-1 text-xs ${b.status==="won"?"bg-emerald-400/10 text-emerald-300":b.status==="lost"?"bg-rose-400/10 text-rose-300":b.status==="void"?"bg-slate-700 text-slate-300":"bg-amber-400/10 text-amber-300"}`}>{b.status==="won"?"Ganada":b.status==="lost"?"Perdida":b.status==="void"?"Anulada":"Pendiente"}</span></td><td>{b.status==="pending"?<div className="flex gap-1"><button onClick={()=>void settle(b.id,"won")} className="rounded bg-emerald-400/10 px-2 py-1 text-xs text-emerald-300">Ganó</button><button onClick={()=>void settle(b.id,"lost")} className="rounded bg-rose-400/10 px-2 py-1 text-xs text-rose-300">Perdió</button><button onClick={()=>void settle(b.id,"void")} className="rounded bg-slate-700 px-2 py-1 text-xs">Anular</button></div>:<span className="text-xs text-slate-600">Cerrada</span>}</td></tr>)}</tbody></table>{bets.length===0&&<p className="py-8 text-center text-sm text-slate-500">Aún no hay apuestas registradas.</p>}</div>
       </section>
       <footer className="mt-8 border-t border-white/10 py-5 text-xs leading-5 text-slate-500">Las probabilidades y valores esperados son estimaciones, no garantías. No persigas pérdidas ni aumentes stakes para recuperar dinero. Usa únicamente dinero que puedas permitirte perder.</footer>
