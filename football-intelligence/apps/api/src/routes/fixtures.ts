@@ -37,8 +37,10 @@ fixturesRouter.get("/", async (request, response) => {
       : []
   );
 
+  // Keep provider payloads internal; expose only the stable normalized contract.
+  const publicFixtures = fixtures.map(({ raw: _raw, ...fixture }) => fixture);
   response.status(providerErrors.length === providers.length ? 502 : 200).json({
-    fixtures,
+    fixtures: publicFixtures,
     providersQueried: providers.length,
     providersFailed: providerErrors,
     partial: providerErrors.length > 0
