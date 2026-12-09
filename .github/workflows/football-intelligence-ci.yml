@@ -1,0 +1,30 @@
+name: Football Intelligence CI
+
+on:
+  push:
+    branches: [main, "feature/football-intelligence-*"]
+    paths:
+      - "football-intelligence/**"
+      - ".github/workflows/football-intelligence-ci.yml"
+  pull_request:
+    paths:
+      - "football-intelligence/**"
+      - ".github/workflows/football-intelligence-ci.yml"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: football-intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: football-intelligence/package.json
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
