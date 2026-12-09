@@ -1,11 +1,13 @@
 FROM node:22-alpine
+WORKDIR /app
+COPY package.json ./package.json
+COPY apps/api/package.json ./apps/api/package.json
+COPY apps/web/package.json ./apps/web/package.json
+RUN npm install --workspace @football-intelligence/api --include-workspace-root=false
+COPY apps/api/ ./apps/api/
+COPY database/ ./database/
 WORKDIR /app/apps/api
-COPY apps/api/package*.json ./
-RUN npm install --omit=dev
-COPY apps/api/tsconfig.json ./tsconfig.json
-COPY apps/api/src ./src
-COPY database /app/database
-RUN npm install --include=dev && npm run build && npm prune --omit=dev
+RUN npm run build
 ENV NODE_ENV=production
 EXPOSE 4000
 CMD ["npm","start"]
