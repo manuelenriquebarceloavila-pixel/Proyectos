@@ -75,3 +75,24 @@ analysisRouter.get("/fixtures/:id/prediction",async(req,res)=>{
   res.json({fixture,ready:true,model:"poisson-form-baseline-v1",window:windowSize,expectedGoals:{home:Number(expectedHome.toFixed(3)),away:Number(expectedAway.toFixed(3))},probabilities:{homeWin:prediction.homeWin,draw:prediction.draw,awayWin:prediction.awayWin,over25:prediction.over25,btts:prediction.bothTeamsToScore,mostLikelyScore:prediction.mostLikelyScore},samples:{home:homeMatches.length,away:awayMatches.length,homeAtHome:homeHome.length,awayAway:awayAway.length},form:{home:summarize(homeMatches),away:summarize(awayMatches)},methodology:{description:"Estimación Poisson simple basada en promedios de goles recientes; no es xG y no ajusta por fuerza de rivales, competición, alineaciones ni lesiones.",calibrated:false},warning:"Probabilidades experimentales sin calibración histórica. No constituyen garantía ni recomendación automática de apuesta."});
  }catch{res.status(503).json({error:"PREDICTION_UNAVAILABLE"});}
 });
+
+analysisRouter.get("/players/top-scorers",async(req,res)=>{
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
+ const from=typeof req.query.from==="string"?req.query.from:"";
+ const to=typeof req.query.to==="string"?req.query.to:"";
+ const limit=Math.min(50,Math.max(1,Number(req.query.limit??20)));
+ const valid=(v:string)=>/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(v)&&!Number.isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v;
+ if(!valid(from)||!valid(to)||from>to){res.status(400).json({error:"INVALID_DATE_RANGE"});return;}
+ try{
+  const result=await databasePool.query(
+   `SELECT p.id,p.name,t.name AS team,COUNT(*)::int AS goals,
+     COUNT(*) FILTER(WHERE fe.detail='Penalty')::int AS penalties
+    FROM fixture_events fe JOIN players p ON p.id=fe.player_id
+    LEFT JOIN teams t ON t.id=fe.team_id JOIN fixtures f ON f.id=fe.fixture_id
+    WHERE fe.event_type='GOAL' AND f.kickoff_at >= $1::date AND f.kickoff_at < ($2::date + INTERVAL '1 day')
+    GROUP BY p.id,p.name,t.name ORDER BY goals DESC,p.name LIMIT $3`,
+   [from,to,limit]
+  );
+  res.json({period:{from,to},scorers:result.rows,sourceCoverage:"Only providers supplying goal events are included; OpenLigaDB coverage is competition-dependent."});
+ }catch{res.status(503).json({error:"TOP_SCORERS_UNAVAILABLE"});}
+});

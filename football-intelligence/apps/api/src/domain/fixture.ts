@@ -1,5 +1,15 @@
 export type FixtureStatus = "SCHEDULED" | "LIVE" | "FINISHED" | "POSTPONED" | "CANCELLED" | "UNKNOWN";
 
+export interface NormalizedGoalEvent {
+  providerGoalId: string | null;
+  providerPlayerId: string | null;
+  playerName: string | null;
+  minute: number | null;
+  isPenalty: boolean;
+  isOwnGoal: boolean;
+  raw: unknown;
+}
+
 export interface NormalizedFixture {
   provider: "api-football" | "football-data" | "thesportsdb" | "openligadb";
   providerFixtureId: string;
@@ -15,6 +25,7 @@ export interface NormalizedFixture {
   homeScore: number | null;
   awayScore: number | null;
   venue: string | null;
+  goals?: NormalizedGoalEvent[];
   raw: unknown;
 }
 

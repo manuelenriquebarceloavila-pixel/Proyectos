@@ -21,6 +21,7 @@ Base local: `http://localhost:4000`. Todas las rutas de datos requieren `x-app-a
 - `GET /api/analysis/fixtures?date=YYYY-MM-DD`: fixtures guardados de una fecha.
 - `GET /api/analysis/teams?q=nombre`: búsqueda de equipos.
 - `GET /api/analysis/teams/:id/form?window=5|10|20`: forma y partidos recientes.
+- `GET /api/analysis/players/top-scorers?from=YYYY-MM-DD&to=YYYY-MM-DD&limit=20`: goleadores de los proveedores que reportan eventos de gol.
 - `GET /api/analysis/fixtures/:id/prediction?window=5|10|20`: probabilidades Poisson experimentales, cuando hay al menos cinco partidos previos por equipo. Se excluyen partidos posteriores al kickoff del fixture analizado.
 
 ## Backtesting
