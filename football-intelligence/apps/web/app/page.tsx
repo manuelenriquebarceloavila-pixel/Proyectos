@@ -120,7 +120,7 @@ export default function HomePage() {
     <main className="mx-auto min-h-screen max-w-7xl px-5 py-7 md:px-10">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
         <div><p className="text-xs font-bold uppercase tracking-[.25em] text-emerald-400">Personal sports analytics</p><h1 className="mt-2 text-3xl font-black">Football <span className="text-emerald-400">Intelligence</span></h1><p className="mt-1 text-sm text-slate-400">Tu centro privado de análisis y control de apuestas</p></div>
-        <div className="flex items-center gap-3"><span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs text-emerald-300">● Sesión privada</span><button onClick={() => { sessionStorage.removeItem("fi-access-key"); setAccessKey(""); setConnected(false); }} className="rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300">Salir</button></div>
+        <div className="flex items-center gap-3"><a href="/analysis" className="rounded-xl border border-emerald-400/30 px-3 py-2 text-xs text-emerald-300">Partidos y análisis</a><span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs text-emerald-300">● Sesión privada</span><button onClick={() => { sessionStorage.removeItem("fi-access-key"); setAccessKey(""); setConnected(false); }} className="rounded-xl border border-white/10 px-3 py-2 text-xs text-slate-300">Salir</button></div>
       </header>
       {error && <div className="mt-5 rounded-xl border border-rose-400/30 bg-rose-400/10 p-3 text-sm text-rose-300">{error}</div>}
       <section className="grid gap-4 py-7 sm:grid-cols-2 lg:grid-cols-4">

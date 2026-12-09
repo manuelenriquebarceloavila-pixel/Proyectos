@@ -4,6 +4,7 @@ import helmet from "helmet";
 import { checkDatabase } from "./infrastructure/database";
 import { fixturesRouter } from "./routes/fixtures";
 import { analysisRouter } from "./routes/analysis";
+import { backtestRouter } from "./routes/backtest";
 import { portfolioRouter } from "./routes/portfolio";
 import { requirePrivateAccess } from "./middleware/private-access";
 
@@ -21,5 +22,6 @@ app.get("/ready",async(_request,response)=>{
 });
 app.use("/api/fixtures",fixturesRouter);
 app.use("/api/analysis",analysisRouter);
+app.use("/api/backtest",backtestRouter);
 app.use("/api/private",requirePrivateAccess,portfolioRouter);
 app.use((_request,response)=>response.status(404).json({error:"NOT_FOUND"}));
