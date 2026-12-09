@@ -9,7 +9,7 @@ export function calculateEloHistory(matches:EloHistoryMatch[],homeTeamId?:string
   const home=ratings.get(match.homeTeamId)??1500;
   const away=ratings.get(match.awayTeamId)??1500;
   const expected=expectedScore(home+homeAdvantage,away);
-  const actual=match.homeScore>match.awayScore?1:match.homeScore===match.awayScore?.5:0;
+  const actual=match.homeScore>match.awayScore?1:match.homeScore === match.awayScore ? 0.5 : 0;
   const margin=match.homeScore===match.awayScore?1:Math.log(Math.abs(match.homeScore-match.awayScore)+1);
   const delta=kFactor*margin*(actual-expected);
   ratings.set(match.homeTeamId,home+delta);
