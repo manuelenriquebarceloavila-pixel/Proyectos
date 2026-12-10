@@ -6,7 +6,7 @@ type R={fixture:{homeTeam:string;awayTeam:string};home:P[];away:P[];missing:{hom
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const shift=(d:string,n:number)=>new Date(Date.parse(d+"T12:00:00Z")+n*86400000).toISOString().slice(0,10);
 export default function ShootersPage(){
- const [date,setDate]=useState(today()),[from,setFrom]=useState(shift(today(),-7)),[fixtures,setFixtures]=useState<F[]>([]),[selected,setSelected]=useState(""),[report,setReport]=useState<R|null>(null),[key,setKey]=useState(""),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState("");
+ const [date,setDate]=useState(today()),[from,setFrom]=useState(shift(today(),-6)),[fixtures,setFixtures]=useState<F[]>([]),[selected,setSelected]=useState(""),[report,setReport]=useState<R|null>(null),[key,setKey]=useState(""),[busy,setBusy]=useState(false),[message,setMessage]=useState(""),[error,setError]=useState("");
  useEffect(()=>{setKey(sessionStorage.getItem("fi-access-key")??"");},[]);
  async function load(){if(!key)return;setBusy(true);setError("");try{const r=await fetch("/api/analysis/fixtures?date="+date,{headers:{"x-app-access-key":key}});const d=await r.json();if(!r.ok)throw Error(d.error??"No se pudieron cargar partidos");setFixtures(d.fixtures??[]);setSelected("");setReport(null);}catch(e){setError(e instanceof Error?e.message:"Error");}finally{setBusy(false);}}
  useEffect(()=>{if(key)void load();},[key]);
