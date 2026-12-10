@@ -13,10 +13,17 @@ describe("GET /health", () => {
   });
 
   it("protects private analysis and backtest endpoints", async () => {
-    const analysis = await request(app).get("/api/analysis/fixtures?date=2026-12-09");
-    const backtest = await request(app).get("/api/backtest");
-    expect(analysis.status).toBe(401);
-    expect(backtest.status).toBe(401);
+    const previousKey = process.env.APP_ACCESS_KEY;
+    process.env.APP_ACCESS_KEY = "football-intelligence-test-private-key-0001";
+    try {
+      const analysis = await request(app).get("/api/analysis/fixtures?date=2026-12-09");
+      const backtest = await request(app).get("/api/backtest");
+      expect(analysis.status).toBe(401);
+      expect(backtest.status).toBe(401);
+    } finally {
+      if (previousKey === undefined) delete process.env.APP_ACCESS_KEY;
+      else process.env.APP_ACCESS_KEY = previousKey;
+    }
   });
 
   it("returns a structured 404 for unknown routes", async () => {
