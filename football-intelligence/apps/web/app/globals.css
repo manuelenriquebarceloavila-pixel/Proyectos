@@ -1,17 +1,30 @@
 @import "tailwindcss";
-
-:root {
-  color-scheme: dark;
-  --background: #080d18;
-  --surface: #111a2b;
-  --muted: #91a0b8;
-  --accent: #39d98a;
-}
-
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: radial-gradient(ellipse at top, #14233a 0%, var(--background) 55%);
-  color: #f4f7fb;
-  font-family: Arial, Helvetica, sans-serif;
-}
+:root{color-scheme:dark;--background:#07130f;--surface:#10251b;--surface-2:#153323;--line:rgba(159,202,164,.18);--muted:#9ab0a1;--accent:#49d58a;--text:#edf6ef}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:#07130f;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{text-decoration:none}button,input,select{font:inherit}
+.fi-app{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr);background:radial-gradient(ellipse at 50% -20%,#183b29 0%,#091810 48%,#07130f 100%)}
+.fi-sidebar{position:sticky;top:0;height:100vh;padding:24px 16px 18px;background:linear-gradient(180deg,#102c1d,#0b1d14);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}
+.fi-brand{display:flex;align-items:center;gap:11px;padding:3px 8px 27px;color:#effaf1;font-size:12px;letter-spacing:.12em;font-weight:800}
+.fi-brand b{color:#58d991}.fi-brand small{display:block;color:#789282;font-size:8px;letter-spacing:.2em;margin-top:4px}
+.fi-brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:12px 4px 12px 4px;color:#062012;font-size:23px;font-weight:950;font-style:italic;background:linear-gradient(140deg,#a5ef71,#21b978);box-shadow:0 5px 20px #20b66a33}
+.fi-side-label{padding:13px 11px 9px;color:#6f8b79;font-size:9px;font-weight:800;letter-spacing:.2em}
+.fi-nav{display:grid;gap:6px}.fi-nav-link{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid transparent;border-radius:9px;color:#b5c9ba;font-size:12px;font-weight:650;transition:.18s}
+.fi-nav-link:hover{color:#fff;background:#ffffff08;border-color:#ffffff10}.fi-nav-link[href="/analysis/shooters"]{color:#75e7a7}
+.fi-nav-icon{width:19px;text-align:center;font-size:16px;color:#67d995}
+.fi-sidebar-bottom{margin-top:auto;padding:14px 10px 5px;border-top:1px solid var(--line);color:#9eb7a5;font-size:9px;font-weight:800;letter-spacing:.1em}
+.fi-sidebar-bottom small{display:block;padding:6px 0 0 15px;color:#678271;font-size:10px;font-weight:500;letter-spacing:0}
+.fi-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4cdb8b;box-shadow:0 0 10px #4cdb8b88;margin-right:7px}
+.fi-main{min-width:0}.fi-topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;border-bottom:1px solid var(--line);background:#0b1d15d9}
+.fi-topbar strong{display:block;font-size:14px;letter-spacing:.01em}.fi-top-kicker{display:block;color:#6f9b7d;font-size:8px;font-weight:800;letter-spacing:.2em;margin-bottom:3px}
+.fi-top-status{border:1px solid #3b8d5b66;border-radius:30px;padding:8px 12px;color:#9bdab0;font-size:9px;font-weight:800;letter-spacing:.12em}
+.fi-content{width:100%;max-width:1660px;margin:0 auto;padding:24px 30px 44px}.fi-content main{max-width:none!important;padding:0!important}
+.fi-content [class*="bg-slate-900"]{background:#10251b!important}.fi-content [class*="bg-slate-950"]{background:#091a12!important}
+.fi-content [class*="border-white/10"],.fi-content [class*="border-white/5"]{border-color:var(--line)!important}
+.fi-content [class*="text-slate-400"]{color:#a3b9a9!important}.fi-content [class*="text-slate-500"],.fi-content [class*="text-slate-600"]{color:#789181!important}
+.fi-content [class*="text-emerald-400"],.fi-content [class*="text-emerald-300"]{color:#6ce5a0!important}.fi-content [class*="bg-emerald-400"]{background:#51d68c!important}
+.fi-content [class*="text-slate-950"]{color:#082014!important}.fi-content input,.fi-content select{background-color:#091a12!important;border-color:#345440!important}
+.fi-content button,.fi-content a{transition:background .16s,border-color .16s,transform .16s}.fi-content button:hover{border-color:#5acb88}
+.fi-content header{border-color:var(--line)!important}.fi-content article,.fi-content section{box-shadow:0 8px 26px #00000012}
+@media(max-width:900px){.fi-app{grid-template-columns:1fr}.fi-sidebar{position:relative;height:auto;padding:12px 14px 10px;border-right:0;border-bottom:1px solid var(--line)}.fi-brand{padding:0 4px 10px}.fi-side-label,.fi-sidebar-bottom{display:none}.fi-nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px;scrollbar-width:thin}.fi-nav-link{flex:0 0 auto;padding:9px 10px;font-size:11px;white-space:nowrap}.fi-topbar{height:55px;padding:0 16px}.fi-content{padding:18px 14px 32px}}
+@media(max-width:520px){.fi-top-status{font-size:8px;padding:7px 9px}.fi-content h1{font-size:25px!important}.fi-content section{border-radius:13px!important}}
