@@ -6,6 +6,10 @@
     "apps/api",
     "apps/web"
   ],
+  "overrides": {
+    "postcss": "^8.5.23",
+    "tinypool": "^2.1.2"
+  },
   "scripts": {
     "dev": "npm run dev --workspace @football-intelligence/api & npm run dev --workspace @football-intelligence/web",
     "build": "npm run build --workspace @football-intelligence/api && npm run build --workspace @football-intelligence/web",
