@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/football-intelligence-sync.yml"
 
 permissions:
   contents: read
@@ -19,4 +23,5 @@ jobs:
     steps:
       - name: Synchronize fixtures and results
         run: |
-          curl --fail --silent --show-error --max-time 540             "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync"
+          curl --fail --silent --show-error --max-time 540 \
+            "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync"
