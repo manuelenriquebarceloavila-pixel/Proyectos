@@ -103,3 +103,69 @@ analysisRouter.get("/players/top-scorers",async(req,res)=>{
   res.json({period:{from,to},scorers:result.rows,sourceCoverage:"Only providers supplying goal events are included; OpenLigaDB coverage is competition-dependent."});
  }catch{res.status(503).json({error:"TOP_SCORERS_UNAVAILABLE"});}
 });
+
+
+// Ranked model candidates for upcoming fixtures. These are probability signals,
+// not value bets: an odds feed is required before claiming positive expected value.
+analysisRouter.get("/suggestions",async(req,res)=>{
+ if(!databasePool){res.status(503).json({error:"DATABASE_NOT_CONFIGURED"});return;}
+ const days=Math.min(14,Math.max(1,Number(req.query.days??7)));
+ const windowSize=Number(req.query.window??10);
+ if(![5,10,20].includes(windowSize)){res.status(400).json({error:"WINDOW_MUST_BE_5_10_OR_20"});return;}
+ try{
+  const fixtures=await databasePool.query(
+   `SELECT f.id,f.kickoff_at,ht.name AS home_team,at.name AS away_team,
+      f.home_team_id,f.away_team_id,c.name AS competition
+    FROM fixtures f
+    JOIN teams ht ON ht.id=f.home_team_id
+    JOIN teams at ON at.id=f.away_team_id
+    LEFT JOIN competitions c ON c.id=f.competition_id
+    WHERE f.status IN ('SCHEDULED','TIMED','UNKNOWN')
+      AND f.kickoff_at > NOW()
+      AND f.kickoff_at <= NOW()+($1::text || ' days')::interval
+    ORDER BY f.kickoff_at ASC LIMIT 150`,[days]);
+  const suggestions:any[]=[];
+  let insufficientHistory=0;
+  for(const fixture of fixtures.rows){
+   const [homeMatches,awayMatches]=await Promise.all([
+    findRecentTeamMatches(fixture.home_team_id,windowSize,fixture.kickoff_at),
+    findRecentTeamMatches(fixture.away_team_id,windowSize,fixture.kickoff_at)
+   ]);
+   if(homeMatches.length<5||awayMatches.length<5){insufficientHistory++;continue;}
+   const homeHome=homeMatches.filter((m:any)=>m.was_home);
+   const awayAway=awayMatches.filter((m:any)=>!m.was_home);
+   const avg=(rows:any[],field:string)=>rows.reduce((s:number,m:any)=>s+Number(m[field]),0)/rows.length;
+   const homeScored=avg(homeMatches,"team_goals"),homeConceded=avg(homeMatches,"opponent_goals");
+   const awayScored=avg(awayMatches,"team_goals"),awayConceded=avg(awayMatches,"opponent_goals");
+   const expectedHome=Math.max(.15,Math.min(4,((homeHome.length?avg(homeHome,"team_goals"):homeScored)+awayConceded)/2));
+   const expectedAway=Math.max(.15,Math.min(4,((awayAway.length?avg(awayAway,"team_goals"):awayScored)+homeConceded)/2));
+   const model=predictFromPoisson({home:expectedHome,away:expectedAway});
+   const markets=[
+    {market:"1X2",selection:"Victoria local",probability:model.homeWin},
+    {market:"1X2",selection:"Empate",probability:model.draw},
+    {market:"1X2",selection:"Victoria visitante",probability:model.awayWin},
+    {market:"Goles",selection:"Más de 2.5",probability:model.over25},
+    {market:"Ambos anotan",selection:"Sí",probability:model.bothTeamsToScore}
+   ];
+   const best=markets.sort((a,b)=>b.probability-a.probability)[0];
+   suggestions.push({
+    fixtureId:fixture.id,kickoffAt:fixture.kickoff_at,competition:fixture.competition,
+    homeTeam:fixture.home_team,awayTeam:fixture.away_team,
+    recommendation:best,expectedGoals:{home:Number(expectedHome.toFixed(2)),away:Number(expectedAway.toFixed(2))},
+    probabilities:{homeWin:model.homeWin,draw:model.draw,awayWin:model.awayWin,over25:model.over25,btts:model.bothTeamsToScore},
+    sample:{home:homeMatches.length,away:awayMatches.length},
+    status:best.probability>=.58?"MODEL_SIGNAL":"LOW_CONFIDENCE",
+    oddsAvailable:false,
+    explanation:"Selección con mayor probabilidad estimada entre los mercados base. Sin cuota verificada no se puede calcular valor esperado ni afirmar que sea una apuesta rentable."
+   });
+  }
+  suggestions.sort((a,b)=>b.recommendation.probability-a.recommendation.probability);
+  res.json({
+   generatedAt:new Date().toISOString(),periodDays:days,window:windowSize,
+   fixturesScanned:fixtures.rowCount??fixtures.rows.length,
+   suggestions:suggestions.slice(0,30),insufficientHistory,
+   oddsFeedConnected:false,modelCalibrated:false,
+   notice:"Estas son señales probabilísticas del modelo, no apuestas de valor verificadas. Para recomendar una apuesta como oportunidad de valor se requiere comparar contra cuotas actuales y validar el modelo fuera de muestra."
+  });
+ }catch{res.status(503).json({error:"SUGGESTIONS_UNAVAILABLE"});}
+});
