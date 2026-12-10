@@ -1,0 +1,22 @@
+name: Football Intelligence data sync
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: football-intelligence-data-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Synchronize fixtures and results
+        run: |
+          curl --fail --silent --show-error --max-time 540             "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync"
