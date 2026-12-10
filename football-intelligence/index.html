@@ -21,8 +21,41 @@ body{background:radial-gradient(ellipse at 50% -25%,#1b4b2c 0%,#0a1b11 42%,#0714
 .ticket{padding:15px;top:78px}.ticket .big{font-size:31px}.warning{border-radius:8px;line-height:1.5}.players{border-radius:12px;padding:20px;background:linear-gradient(145deg,#142f1e,#0e2116)}.player-method{gap:8px}.method-card{border-radius:8px;background:#0b1c11;border-color:#31543b}.player-status{border-radius:8px}
 @media(max-width:1100px){.layout{grid-template-columns:205px minmax(0,1fr) 260px}.ticket{grid-column:auto}}
 @media(max-width:720px){.layout{display:flex;flex-direction:column;padding:9px}.side{order:0}.side .league-list{display:none}.ticket{order:3}.hero{min-height:0;padding:16px}.hero-badge{display:none}.marketrow{grid-template-columns:repeat(2,minmax(0,1fr))}.player-method{grid-template-columns:1fr}}
+
+/* Reference-matched dashboard: green sportsbook layout */
+.fi-topnav{height:42px;display:flex;align-items:center;gap:8px;padding:0 clamp(12px,2vw,28px);background:#102d1d;border-bottom:1px solid #31543b;position:sticky;top:68px;z-index:4;overflow-x:auto}
+.topnav-label{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#759982;margin-right:12px;white-space:nowrap}
+.topnav-item{height:100%;padding:0 15px;border:0;border-bottom:2px solid transparent;background:transparent;color:#a9c1af;font-size:10px;font-weight:850;letter-spacing:.7px;white-space:nowrap;cursor:pointer}
+.topnav-item.active,.topnav-item:hover{color:#6de59d;border-bottom-color:#55d88b;background:#ffffff06}
+.topnav-spacer{flex:1}.topnav-live{font-size:9px;color:#a6c5ae;white-space:nowrap}.topnav-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#52dc8b;margin-right:6px;box-shadow:0 0 8px #52dc8b}
+.layout{grid-template-columns:225px minmax(420px,1fr) 275px;gap:10px;padding:12px 14px;align-items:start}
+.side,.ticket{border-radius:10px;background:linear-gradient(180deg,#153522,#0d2116);border-color:#345940}
+.side{padding:12px;top:124px}.ticket{padding:14px;top:124px}
+.side h3,.ticket h3{font-size:10px;letter-spacing:1.3px}
+.nav{font-size:12px;padding:10px 9px;border-radius:7px;margin:2px 0}
+.hero{min-height:128px;padding:18px 21px;border-radius:10px;margin-bottom:10px}
+.hero h1{font-size:clamp(21px,1.8vw,27px);margin:8px 0}.hero p{font-size:12px}
+.filters{margin:10px 0;gap:7px}.field input,.field select{min-height:38px;padding:8px 10px;border-radius:7px}
+.btn{min-height:38px;padding:0 14px;border-radius:7px;font-size:10px;letter-spacing:.5px}
+.stats{gap:7px;margin:10px 0}.stat{padding:10px;border-radius:8px}.stat b{font-size:21px}
+.tabs{gap:4px;margin:0 0 10px}.tab{font-size:11px;padding:10px 12px}
+.match{border-radius:8px;margin-bottom:8px}.matchhead{padding:8px 11px}.matchbody{padding:10px 11px}.teams{font-size:14px}.marketrow{gap:5px;margin-top:9px}.market{padding:7px 4px;border-radius:6px}.market small{font-size:9px;min-height:22px}.market b{font-size:13px}
+.match-no-data{grid-column:1/-1;border:1px dashed #49634d;border-radius:7px;padding:9px;color:#c5cfae;font-size:10px}
+.players{padding:18px;border-radius:10px;background:linear-gradient(145deg,#153522,#0e2116)}
+.players-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.players-head h2{font-size:21px;margin:7px 0}.players-head p{max-width:650px}.player-live{white-space:nowrap;color:#83e8a8;font-size:9px;font-weight:900;border:1px solid #3d8053;border-radius:30px;padding:7px 9px}
+.player-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;margin:18px 0 9px}.player-controls .btn{width:100%}.btn-secondary{background:#1c4930;color:#b9f3ca;border:1px solid #3d7950}
+.player-help{font-size:10px;line-height:1.6;color:#8fa99a;padding:10px 12px;background:#0c1d13;border:1px solid #294934;border-radius:7px}
+.player-select-row{display:flex;align-items:end;gap:12px;margin:14px 0}.player-select-row .field{flex:1}.player-state{font-size:10px;color:#92b49d;padding:10px 0}
+.player-results{margin-top:14px}.player-notice,.player-empty{padding:14px;border:1px dashed #42624a;border-radius:8px;color:#c4d6c8;font-size:12px;line-height:1.6}.player-notice.error{border-color:#8c5149;background:#3b1e1b;color:#ffd2c9}.player-notice.success{border-color:#438d5b;background:#123b25;color:#b8f5cb}
+.player-match-title{font-size:17px;font-weight:900;margin:8px 0 13px}.player-match-title span{color:#65d992;font-size:10px;margin:0 8px}
+.player-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.player-team{min-width:0;padding:12px;background:#0d1d13;border:1px solid #31543a;border-radius:8px}.player-team-title{font-size:14px;font-weight:900;margin-bottom:10px}
+.player-card{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:10px 0;border-top:1px solid #ffffff10}.player-rank{width:25px;height:25px;border-radius:6px;background:#1c5432;color:#80eaa6;display:grid;place-items:center;font-weight:900;font-size:11px}.player-main{min-width:0}.player-name{font-size:12px;font-weight:850}.player-position{font-size:9px;color:#8da596;margin-top:3px}.player-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px}.player-metrics span{padding:6px;background:#14291b;border-radius:5px}.player-metrics small{display:block;color:#809b88;font-size:8px}.player-metrics b{display:block;font-size:12px;margin-top:2px;color:#e5f4e8}.player-score{grid-column:2;display:flex;align-items:center;gap:6px;color:#9db6a3}.player-score small{font-size:8px}.player-score b{font-size:14px;color:#77e7a0}.player-score em{font-size:9px;color:#829b89;font-style:normal}.forward-tag{display:inline-block;margin-top:7px;color:#8de9ad;background:#163b25;padding:4px 6px;border-radius:4px;font-size:8px;font-weight:900}
+.player-method-note{margin-top:12px;color:#8fa99a;font-size:10px;line-height:1.6;border-top:1px solid #ffffff12;padding-top:10px}
+@media(max-width:1120px){.layout{grid-template-columns:190px minmax(0,1fr)}.ticket{grid-column:2;position:static}.side{grid-row:1/span 2}}
+@media(max-width:720px){.fi-topnav{top:60px;height:39px}.layout{display:flex;flex-direction:column;padding:9px;gap:10px}.side{position:static;order:0;width:100%}.side .league-list{display:none}.layout>main{width:100%;order:1}.ticket{position:static;order:2;width:100%}.hero{min-height:0;padding:15px}.hero h1{font-size:21px}.hero-badge{display:none}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat{padding:8px}.stat b{font-size:18px}.marketrow{grid-template-columns:repeat(2,minmax(0,1fr))}.player-controls{grid-template-columns:1fr 1fr}.player-controls .field:first-child{grid-column:1/-1}.player-controls .btn{font-size:9px;padding:0 8px}.player-select-row{display:block}.player-columns{grid-template-columns:1fr}.players-head{display:block}.player-live{display:inline-block;margin-top:8px}}
 </style></head><body>
 <header class="top"><div class="brand">FOOTBALL <span>INTELLIGENCE</span></div><div class="topright"><span class="live-dot"></span> MOTOR DE PRONÓSTICOS <span id="status">CONECTANDO</span></div></header>
+<nav class="fi-topnav"><span class="topnav-label">CENTRO DEPORTIVO</span><button class="topnav-item active" data-view="matches">▦ JORNADA</button><button class="topnav-item" data-view="parlays">✦ COMBINADAS</button><button class="topnav-item" data-view="players">⚽ PATEADORES</button><span class="topnav-spacer"></span><span class="topnav-live"><i></i> DATOS DEPORTIVOS</span></nav>
 <div class="layout">
 <aside class="side"><h3>Menú principal</h3><div class="nav active" data-view="matches">⚽ Partidos y pronósticos</div><div class="nav" data-view="parlays">🎯 Parleys recomendados</div><div class="nav" data-view="players">👟 Pateadores y remates</div><div class="league-list"><h3>Ligas del día</h3><div id="leagues"><div class="league">Cargando ligas…</div></div></div></aside>
 <main>
@@ -32,7 +65,20 @@ body{background:radial-gradient(ellipse at 50% -25%,#1b4b2c 0%,#0a1b11 42%,#0714
 <div class="tabs"><div class="tab active" data-view="matches">Todos los partidos</div><div class="tab" data-view="parlays">4 opciones de parley</div><div class="tab" data-view="players">Pateadores</div></div>
 <section id="matchesView"><div class="loading">Consultando partidos y estadísticas…</div></section>
 <section id="parlaysView" class="hidden"><div id="parlays" class="parlays"></div></section>
-<section id="playersView" class="hidden"><div class="players"><h2>👟 Pateadores y remates a puerta</h2><p>Este módulo está reservado para identificar jugadores con mayor probabilidad de realizar remates, remates a puerta o marcar gol.</p><div class="player-method"><div class="method-card"><b>01 · DELANTEROS</b><span>Delanteros centro y atacantes con presencia constante en el área.</span></div><div class="method-card"><b>02 · EXTREMOS</b><span>Extremos y mediapuntas que generan ocasiones y remates.</span></div><div class="method-card"><b>03 · FORMA RECIENTE</b><span>Minutos, titularidad, goles, remates y remates al arco por partido.</span></div></div><div class="player-status"><span class="status-icon">⌛</span><span><b>Selección de jugadores pendiente de datos verificables.</b><br>El módulo priorizará los atacantes más influyentes de cada equipo y separará los mercados de gol, remates y remates al arco. No mostrará nombres ni porcentajes hasta disponer de estadísticas reales y suficientes.</span></div></div></section>
+<section id="playersView" class="hidden">
+<div class="players">
+ <div class="players-head"><div><div class="eyebrow">PLAYER INTELLIGENCE · DATOS VERIFICADOS</div><h2>Los mejores atacantes de cada equipo</h2><p>Clasificación basada en los últimos diez partidos finalizados anteriores al encuentro. Prioriza delanteros, extremos y jugadores con mayor volumen de remates.</p></div><span class="player-live">● ANÁLISIS INDIVIDUAL</span></div>
+ <div class="player-controls">
+  <label class="field">Fecha del encuentro<input id="playerDate" type="date"></label>
+  <label class="field">Estadísticas desde<input id="playerFrom" type="date"></label>
+  <label class="field">Estadísticas hasta<input id="playerTo" type="date"></label>
+  <button class="btn" id="playerLoad">CARGAR PARTIDOS</button>
+  <button class="btn btn-secondary" id="playerSync">IMPORTAR ESTADÍSTICAS</button>
+ </div>
+ <div class="player-help">La importación consulta estadísticas oficiales de API-Football. Máximo siete días por operación; requiere configurar la clave privada en Supabase, nunca en el navegador.</div>
+ <div class="player-select-row"><label class="field">Selecciona el encuentro<select id="playerFixture"><option value="">Primero carga los partidos</option></select></label><span id="playerState" class="player-state">Esperando selección</span></div>
+ <div id="playerResults" class="player-results"><div class="empty">Carga los partidos de la fecha y selecciona un encuentro para ver sus mejores pateadores.</div></div>
+</div></section>
 <div class="footer">Probabilidades experimentales calculadas con Poisson y resultados históricos disponibles. No están calibradas como probabilidades reales ni garantizan resultados. No hay cuotas de casas de apuestas conectadas.</div>
 </main>
 <aside class="ticket"><h3>Resumen del análisis</h3><div class="muted">Mejor probabilidad individual del día</div><div class="big" id="bestprob">—</div><div class="muted" id="bestpick">Esperando el análisis…</div><div class="warning">Las combinadas multiplican probabilidades aproximadas y suponen independencia entre partidos. Una probabilidad conjunta alta no significa rentabilidad.</div><div style="margin-top:14px"><h3>Datos del motor</h3><div class="muted" id="engineinfo">Historial local de partidos. Última sincronización automática cada 6 horas.</div></div></aside>
@@ -41,18 +87,64 @@ body{background:radial-gradient(ellipse at 50% -25%,#1b4b2c 0%,#0a1b11 42%,#0714
 const API="https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis";const $=id=>document.getElementById(id);let current=null;
 const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$("date").value=localDate;
 const pct=n=>(Number(n)*100).toFixed(1)+"%";const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function show(view){["matches","parlays","players"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view))}
+function show(view){["matches","parlays","players"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));if(view==="players")void loadPlayerFixtures()}
 document.querySelectorAll("[data-view]").forEach(x=>x.addEventListener("click",()=>show(x.dataset.view)));
-function matchCard(m){const mk=m.markets||[];const marketNames={home_win:"Gana local",draw:"Empate",away_win:"Gana visita",over25:"Más 2.5",btts:"Ambos marcan"};return '<article class="match"><div class="matchhead"><span>'+esc(m.competition)+'</span><span>'+new Date(m.kickoffAt).toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"})+' · '+(m.sample?.home||0)+'/'+(m.sample?.away||0)+' partidos</span></div><div class="matchbody"><div class="teams"><div>'+esc(m.homeTeam)+'</div><span class="vs">VS</span><div>'+esc(m.awayTeam)+'</div></div><div class="time">'+new Date(m.kickoffAt).toLocaleDateString("es-CO",{weekday:"short",day:"2-digit",month:"short"})+'</div><div class="marketrow">'+mk.map((x,i)=>'<div class="market '+(i===0?"best":"")+'"><small>'+esc(marketNames[x.key]||x.selection)+'</small><b>'+pct(x.probability)+'</b></div>').join("")+'</div></div></article>'}
+function matchCard(m){
+ const mk=Array.isArray(m.markets)?m.markets:[],names={home_win:"Gana local",draw:"Empate",away_win:"Gana visita",over25:"Más 2.5 goles",btts:"Ambos marcan"};
+ const marketHtml=mk.length?mk.map((x,i)=>'<div class="market '+(i===0?'best':'')+'"><small>'+esc(names[x.key]||x.selection||x.market||'Mercado')+'</small><b>'+pct(x.probability)+'</b></div>').join(""):'<div class="match-no-data">Historial insuficiente para generar probabilidades fiables.</div>';
+ const status=m.status==="MODEL_SIGNAL"?"SEÑAL DEL MODELO":m.status==="LOW_CONFIDENCE"?"CONFIANZA BAJA":"HISTORIAL INSUFICIENTE";
+ const time=m.kickoffAt&&Number.isFinite(Date.parse(m.kickoffAt))?new Date(m.kickoffAt).toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}):"Hora pendiente";
+ return '<article class="match"><div class="matchhead"><span>'+esc(m.competition||"Competición")+'</span><span>'+time+' · '+status+'</span></div><div class="matchbody"><div class="teams"><div>'+esc(m.homeTeam)+'</div><span class="vs">VS</span><div>'+esc(m.awayTeam)+'</div></div><div class="time">'+(m.kickoffAt?new Date(m.kickoffAt).toLocaleDateString("es-CO",{weekday:"short",day:"2-digit",month:"short"}):"Fecha pendiente")+'</div><div class="marketrow">'+marketHtml+'</div></div></article>';
+}
 function parlayCard(p,i){const titles=["Parley de 2 selecciones · Más conservador","Parley de 3 selecciones","Parley alternativo de 3","Parley de 4 selecciones"];return '<article class="parlay"><div class="eyebrow">OPCIÓN '+(i+1)+'</div><h3>'+titles[i]+'</h3><div class="prob">'+pct(p.probability)+'</div><div class="muted">Probabilidad conjunta aproximada · Cuota justa matemática '+p.fairOdds+'</div>'+p.legs.map(l=>'<div class="leg"><b>'+esc(l.homeTeam)+' vs '+esc(l.awayTeam)+'</b><span>'+esc(l.competition)+' · '+esc(l.selection)+' · '+pct(l.probability)+'</span></div>').join("")+'</article>'}
-async function load(){const b=$("run");b.disabled=true;b.textContent="ANALIZANDO…";$("matchesView").innerHTML='<div class="loading">Calculando probabilidades para los partidos de esta fecha…</div>';try{const u=new URL(API);u.searchParams.set("date",$("date").value);u.searchParams.set("days","1");u.searchParams.set("window",$("window").value);u.searchParams.set("league",$("league").value);const r=await fetch(u);const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||"Error consultando análisis");current=d;$("status").textContent="CONECTADO";$("count").textContent=d.matchesCount??0;$("covered").textContent=d.matches?.length??0;$("parlaycount").textContent=d.parlays?.length??0;$("engineinfo").textContent=(d.fixturesScanned??0)+" partidos del calendario revisados. Datos de jugadores: "+(d.playerDataAvailable?"disponibles":"sin alimentar")+".";
+async function load(){const b=$("run");b.disabled=true;b.textContent="ANALIZANDO…";$("matchesView").innerHTML='<div class="loading">Calculando probabilidades para los partidos de esta fecha…</div>';try{const u=new URL(API);u.searchParams.set("date",$("date").value);u.searchParams.set("days","1");u.searchParams.set("window",$("window").value);u.searchParams.set("league",$("league").value);const r=await fetch(u);const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||"Error consultando análisis");current=d;$("status").textContent="CONECTADO";$("count").textContent=d.matchesCount??d.matches?.length??0;$("covered").textContent=d.coveredMatches??(d.matches??[]).filter(m=>m.recommendation).length;$("parlaycount").textContent=d.parlays?.length??0;$("engineinfo").textContent=(d.fixturesScanned??0)+" partidos del calendario revisados. Datos de jugadores: "+(d.playerDataAvailable?"disponibles":"sin alimentar")+".";
 const leagueSel=$("league"),previous=leagueSel.value;const leagues=d.leagues||[];leagueSel.innerHTML='<option value="all">Todas las ligas</option>'+leagues.map(l=>'<option value="'+esc(l.id)+'">'+esc(l.name)+'</option>').join("");if(leagues.some(l=>String(l.id)===previous))leagueSel.value=previous;
 $("leagues").innerHTML=leagues.length?leagues.map(l=>'<div class="league '+(String(l.id)===$("league").value?"selected":"")+'" data-league="'+esc(l.id)+'">'+esc(l.name)+'</div>').join(""):'<div class="league">No hay ligas en esta fecha</div>';
 document.querySelectorAll("[data-league]").forEach(el=>el.addEventListener("click",()=>{$("league").value=el.dataset.league;load()}));
 $("matchesView").innerHTML=d.matches?.length?d.matches.map(matchCard).join(""):'<div class="empty">No hay partidos con historial suficiente para esta fecha y competición. Prueba otra fecha o todas las ligas.</div>';
 $("parlays").innerHTML=d.parlays?.length?d.parlays.map(parlayCard).join(""):'<div class="empty">No hay suficientes partidos con historial para construir 4 opciones de parley.</div>';
-if(d.matches?.length){const best=[...d.matches].sort((a,b)=>b.recommendation.probability-a.recommendation.probability)[0];$("bestprob").textContent=pct(best.recommendation.probability);$("bestpick").textContent=best.homeTeam+" vs "+best.awayTeam+" · "+best.recommendation.selection}else{$("bestprob").textContent="—";$("bestpick").textContent="Sin pronósticos suficientes"}
+const bestCandidates=(d.matches??[]).filter(m=>m.recommendation&&Number.isFinite(m.recommendation.probability));if(bestCandidates.length){const best=bestCandidates.sort((a,b)=>b.recommendation.probability-a.recommendation.probability)[0];$("bestprob").textContent=pct(best.recommendation.probability);$("bestpick").textContent=best.homeTeam+" vs "+best.awayTeam+" · "+best.recommendation.selection}else{$("bestprob").textContent="—";$("bestpick").textContent="Sin historial suficiente para estimar"}
 if(d.playerDataNotice){const notice=document.querySelector("#playersView .player-status");if(notice){notice.innerHTML='<span class="status-icon">ℹ</span><span><b>Datos individuales aún no disponibles.</b><br>'+esc(d.playerDataNotice)+' Se mostrarán jugadores y métricas únicamente cuando la fuente entregue estadísticas verificadas.</span>'}}
 }catch(e){$("status").textContent="ERROR";$("matchesView").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}finally{b.disabled=false;b.textContent="ANALIZAR JORNADA"}}
+
+const playerApi=(action,params={})=>{const u=new URL(API);u.searchParams.set("action",action);Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,String(v)));return u};
+const playerToday=localDate;
+const shiftDate=(value,days)=>new Date(Date.parse(value+"T12:00:00Z")+days*86400000).toISOString().slice(0,10);
+$("playerDate").value=playerToday;$("playerFrom").value=shiftDate(playerToday,-6);$("playerTo").value=playerToday;
+function playerMessage(message,type="info"){const el=$("playerResults");el.innerHTML='<div class="player-notice '+type+'">'+esc(message)+'</div>'}
+function playerCard(p,index){return '<article class="player-card"><div class="player-rank">'+(index+1)+'</div><div class="player-main"><div class="player-name">'+esc(p.name)+'</div><div class="player-position">'+esc(p.position||"Posición no informada")+' · '+p.appearances+' partidos · '+p.minutes+' minutos</div><div class="player-metrics"><span><small>GOLES</small><b>'+p.goals+'</b></span><span><small>REMATES</small><b>'+p.shots+'</b></span><span><small>AL ARCO</small><b>'+p.shotsOnTarget+'</b></span><span><small>REMATES AL ARCO / 90</small><b>'+p.shotsOnTargetPer90+'</b></span></div>'+(p.forward?'<span class="forward-tag">DELANTERO / EXTREMO PRIORIZADO</span>':'')+'</div><div class="player-score"><small>ÍNDICE OFENSIVO</small><b>'+p.attackingIndex+'<em>/100</em></b></div></article>'}
+function playerTeam(title,rows,missing){return '<section class="player-team"><div class="player-team-title">'+esc(title)+'</div>'+(rows.length?rows.map(playerCard).join(""):'<div class="player-empty">'+(missing?'No hay estadísticas individuales importadas para este equipo.':'No se encontraron jugadores con minutos suficientes.')+'</div>')+'</section>'}
+async function loadPlayerFixtures(){
+ const date=$("playerDate").value;if(!date){playerMessage("Selecciona una fecha válida.","error");return}
+ $("playerLoad").disabled=true;$("playerState").textContent="Consultando…";
+ try{const r=await fetch(playerApi("players-fixtures",{date}));const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||"No se pudieron cargar partidos");
+ const sel=$("playerFixture"),fixtures=d.fixtures||[];sel.innerHTML='<option value="">Selecciona un encuentro</option>'+fixtures.map(f=>'<option value="'+esc(f.id)+'">'+esc(f.home_team)+' vs '+esc(f.away_team)+' · '+esc(f.competition||"Competición")+'</option>').join("");
+ $("playerState").textContent=fixtures.length+" partidos encontrados";playerMessage(fixtures.length?"Selecciona un partido para consultar los candidatos ofensivos.":"No hay partidos guardados para esa fecha. Sincroniza primero el calendario y vuelve a cargar.","info");
+ }catch(e){$("playerState").textContent="Error";playerMessage(e.message||"No se pudieron cargar partidos.","error")}
+ finally{$("playerLoad").disabled=false}
+}
+async function loadPlayerReport(id){
+ if(!id){playerMessage("Selecciona un encuentro para consultar los pateadores.");return}
+ $("playerState").textContent="Analizando jugadores…";
+ try{const r=await fetch(playerApi("players",{fixture:id}));const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||"No se pudo analizar el encuentro");
+ $("playerState").textContent="Análisis completado";
+ $("playerResults").innerHTML='<div class="player-match-title">'+esc(d.fixture.homeTeam)+' <span>VS</span> '+esc(d.fixture.awayTeam)+'</div><div class="player-columns">'+playerTeam(d.fixture.homeTeam,d.home||[],d.missing?.home)+playerTeam(d.fixture.awayTeam,d.away||[],d.missing?.away)+'</div><div class="player-method-note">'+esc(d.methodology||"Índice experimental basado en estadísticas individuales verificadas. No representa una probabilidad.")+'</div>';
+ }catch(e){$("playerState").textContent="No disponible";playerMessage(e.message||"No se pudo consultar el análisis.","error")}
+}
+$("playerLoad").addEventListener("click",()=>void loadPlayerFixtures());
+$("playerDate").addEventListener("change",()=>void loadPlayerFixtures());
+$("playerFixture").addEventListener("change",e=>void loadPlayerReport(e.target.value));
+$("playerSync").addEventListener("click",async()=>{
+ const dateFrom=$("playerFrom").value,dateTo=$("playerTo").value;
+ if(!dateFrom||!dateTo||dateFrom>dateTo){playerMessage("Revisa el rango de fechas de importación.","error");return}
+ const days=(Date.parse(dateTo+"T00:00:00Z")-Date.parse(dateFrom+"T00:00:00Z"))/86400000+1;
+ if(days>7){playerMessage("La importación permite un máximo de siete días por operación.","error");return}
+ const btn=$("playerSync");btn.disabled=true;btn.textContent="IMPORTANDO…";$("playerState").textContent="Importando estadísticas…";
+ try{const r=await fetch(playerApi("players-sync"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dateFrom,dateTo})});const d=await r.json();if(!r.ok||d.ok===false)throw Error(d.message||d.detail||d.code||"No se pudo importar");
+ playerMessage("Importación completada: "+d.fixturesProcessed+" partidos con estadísticas · "+d.statsSaved+" registros individuales · "+d.fixturesWithoutStats+" sin estadísticas del proveedor.","success");
+ await loadPlayerFixtures();
+ }catch(e){playerMessage(e.message||"Error importando estadísticas.","error");$("playerState").textContent="Requiere configuración"}
+ finally{btn.disabled=false;btn.textContent="IMPORTAR ESTADÍSTICAS"}
+});
 $("run").addEventListener("click",load);$("league").addEventListener("change",()=>{if(current)load()});load();
 </script></body></html>
