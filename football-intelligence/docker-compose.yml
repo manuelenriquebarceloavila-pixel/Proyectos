@@ -44,7 +44,8 @@ services:
         condition: service_started
   web:
     build:
-      context: ./apps/web
+      context: .
+      dockerfile: apps/web/Dockerfile
       args:
         API_INTERNAL_URL: http://api:4000
     ports:
