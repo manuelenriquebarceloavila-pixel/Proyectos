@@ -43,7 +43,7 @@ body{background:radial-gradient(ellipse at 50% -25%,#1b4b2c 0%,#0a1b11 42%,#0714
 .match-no-data{grid-column:1/-1;border:1px dashed #49634d;border-radius:7px;padding:9px;color:#c5cfae;font-size:10px}
 .players{padding:18px;border-radius:10px;background:linear-gradient(145deg,#153522,#0e2116)}
 .players-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.players-head h2{font-size:21px;margin:7px 0}.players-head p{max-width:650px}.player-live{white-space:nowrap;color:#83e8a8;font-size:9px;font-weight:900;border:1px solid #3d8053;border-radius:30px;padding:7px 9px}
-.player-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;margin:18px 0 9px}.player-controls .btn{width:100%}.btn-secondary{background:#1c4930;color:#b9f3ca;border:1px solid #3d7950}
+.player-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:end;margin:18px 0 9px}.player-controls .btn{width:100%}.btn-sync{background:#204b32;color:#c6f2d1;border:1px solid #3c7950}.btn-secondary{background:#1c4930;color:#b9f3ca;border:1px solid #3d7950}
 .player-help{font-size:10px;line-height:1.6;color:#8fa99a;padding:10px 12px;background:#0c1d13;border:1px solid #294934;border-radius:7px}
 .player-select-row{display:flex;align-items:end;gap:12px;margin:14px 0}.player-select-row .field{flex:1}.player-state{font-size:10px;color:#92b49d;padding:10px 0}
 .player-results{margin-top:14px}.player-notice,.player-empty{padding:14px;border:1px dashed #42624a;border-radius:8px;color:#c4d6c8;font-size:12px;line-height:1.6}.player-notice.error{border-color:#8c5149;background:#3b1e1b;color:#ffd2c9}.player-notice.success{border-color:#438d5b;background:#123b25;color:#b8f5cb}
@@ -60,7 +60,7 @@ body{background:radial-gradient(ellipse at 50% -25%,#1b4b2c 0%,#0a1b11 42%,#0714
 <aside class="side"><h3>Menú principal</h3><div class="nav active" data-view="matches">⚽ Partidos y pronósticos</div><div class="nav" data-view="parlays">🎯 Parleys recomendados</div><div class="nav" data-view="players">👟 Pateadores y remates</div><div class="league-list"><h3>Ligas del día</h3><div id="leagues"><div class="league">Cargando ligas…</div></div></div></aside>
 <main>
 <section class="hero"><div><div class="eyebrow">ANÁLISIS DIARIO · HISTORIAL PROPIO</div><h1>Pronósticos con datos, no con corazonadas.</h1><p>Consulta por fecha y liga. El motor compara el rendimiento reciente de cada equipo.</p></div><div class="hero-badge">BASE HISTÓRICA<br><b>2.816 PARTIDOS</b></div></section>
-<section class="filters"><label class="field">Fecha de partidos<input type="date" id="date"></label><label class="field">Liga / competición<select id="league"><option value="all">Todas las ligas</option></select></label><label class="field">Historial analizado<select id="window"><option value="5">Últimos 5</option><option value="10" selected>Últimos 10</option><option value="20">Últimos 20</option></select></label><button class="btn" id="run">ANALIZAR JORNADA</button></section>
+<section class="filters"><label class="field">Fecha de partidos<input type="date" id="date"></label><label class="field">Liga / competición<select id="league"><option value="all">Todas las ligas</option></select></label><label class="field">Historial analizado<select id="window"><option value="5">Últimos 5</option><option value="10" selected>Últimos 10</option><option value="20">Últimos 20</option></select></label><button class="btn btn-sync" id="syncCalendar">↻ SINCRONIZAR CALENDARIO</button><button class="btn" id="run">ANALIZAR JORNADA</button></section>
 <section class="stats"><div class="stat"><small>PARTIDOS DEL DÍA</small><b id="count">—</b></div><div class="stat"><small>CON HISTORIAL SUFICIENTE</small><b id="covered">—</b></div><div class="stat"><small>COMBINADAS GENERADAS</small><b id="parlaycount">—</b></div></section>
 <div class="tabs"><div class="tab active" data-view="matches">Todos los partidos</div><div class="tab" data-view="parlays">4 opciones de parley</div><div class="tab" data-view="players">Pateadores</div></div>
 <section id="matchesView"><div class="loading">Consultando partidos y estadísticas…</div></section>
@@ -146,5 +146,8 @@ $("playerSync").addEventListener("click",async()=>{
  }catch(e){playerMessage(e.message||"Error importando estadísticas.","error");$("playerState").textContent="Requiere configuración"}
  finally{btn.disabled=false;btn.textContent="IMPORTAR ESTADÍSTICAS"}
 });
+
+async function syncCalendar(){const btn=$("syncCalendar");btn.disabled=true;btn.textContent="SINCRONIZANDO…";$("status").textContent="ACTUALIZANDO";try{const u=new URL(API);u.searchParams.set("action","sync");const r=await fetch(u);const d=await r.json();if(!r.ok)throw Error(d.detail||d.error||"No se pudo sincronizar el calendario");$("engineinfo").textContent=d.skipped?d.reason:("Calendario actualizado: "+(d.fixturesUpserted??d.recordsWritten??0)+" partidos procesados.");await load()}catch(e){$("status").textContent="ERROR";$("matchesView").innerHTML='<div class="empty">'+esc(e.message||"Error sincronizando calendario")+'</div>'}finally{btn.disabled=false;btn.textContent="↻ SINCRONIZAR CALENDARIO"}}
+$("syncCalendar").addEventListener("click",()=>void syncCalendar());
 $("run").addEventListener("click",load);$("league").addEventListener("change",()=>{if(current)load()});load();
 </script></body></html>
