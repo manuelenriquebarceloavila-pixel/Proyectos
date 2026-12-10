@@ -1,0 +1,72 @@
+name: Publish project site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "football-intelligence/**"
+      - "mente-viajera/**"
+      - "football-intelligence-preview/**"
+      - "index.html"
+      - ".github/workflows/publish-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp -R football-intelligence _site/football-intelligence
+          if [ -d mente-viajera ]; then cp -R mente-viajera _site/mente-viajera; fi
+          if [ -d football-intelligence-preview ]; then cp -R football-intelligence-preview _site/football-intelligence-preview; fi
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="es">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <meta name="theme-color" content="#080d0b">
+            <title>Proyectos</title>
+            <style>
+              *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#080d0b;color:#f4f8f5;font:16px/1.5 Inter,system-ui,Arial;display:grid;place-items:center;padding:24px}
+              main{width:min(760px,100%)}h1{font-size:clamp(30px,6vw,48px);margin:0 0 8px;letter-spacing:-1.5px}p{color:#9aada1;margin:0 0 28px}
+              a{display:block;text-decoration:none;color:#f4f8f5;background:#111a16;border:1px solid #293a30;border-radius:14px;padding:20px;margin:12px 0}
+              a:hover{border-color:#19d879;background:#14231a}b{display:block;font-size:20px}small{color:#9aada1}
+              .accent{color:#19d879}
+            </style>
+          </head>
+          <body><main><h1>Mis <span class="accent">proyectos</span></h1><p>Aplicaciones y herramientas en desarrollo.</p>
+            <a href="./football-intelligence/"><b>⚽ Football Intelligence</b><small>Pronósticos, análisis de partidos y combinadas experimentales.</small></a>
+            <a href="./mente-viajera/"><b>✈️ Mente Viajera</b><small>Explora el otro proyecto.</small></a>
+          </main></body></html>
+          HTML
+          touch _site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
