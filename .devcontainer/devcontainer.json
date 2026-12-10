@@ -15,6 +15,7 @@
     }
   },
   "postCreateCommand": "cd football-intelligence && npm install --global npm@11.6.2 && npm install && npm run setup",
-  "postStartCommand": "cd football-intelligence && docker compose up -d --build",
+  "postStartCommand": "bash football-intelligence/scripts/codespaces-start.sh",
+  "postAttachCommand": "bash football-intelligence/scripts/codespaces-start.sh",
   "shutdownAction": "stopContainer"
 }
