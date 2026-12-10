@@ -12,6 +12,13 @@ describe("GET /health", () => {
     expect(typeof response.body.timestamp).toBe("string");
   });
 
+  it("protects private analysis and backtest endpoints", async () => {
+    const analysis = await request(app).get("/api/analysis/fixtures?date=2026-12-09");
+    const backtest = await request(app).get("/api/backtest");
+    expect(analysis.status).toBe(401);
+    expect(backtest.status).toBe(401);
+  });
+
   it("returns a structured 404 for unknown routes", async () => {
     const response = await request(app).get("/route-that-does-not-exist");
 
