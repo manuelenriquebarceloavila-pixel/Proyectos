@@ -15,6 +15,25 @@ Workspace privado de análisis de fútbol y seguimiento personal de apuestas. Di
 ## Estado de rigor
 El modelo de goles actual es una línea base de promedios de goles observados; no es xG ni incorpora calidad de rivales, alineaciones, lesiones o suspensiones. No hay todavía feed automático de cuotas. El evaluador de valor esperado requiere probabilidades y cuotas ingresadas manualmente. Ninguna predicción es garantía de resultado.
 
+## Vista previa desde tablet con GitHub Codespaces
+
+El repositorio incluye una configuración de Codespaces para iniciar la aplicación en un entorno remoto, sin instalar Docker en el dispositivo.
+
+1. En GitHub, abre la rama `feature/football-intelligence-foundation`.
+2. Abre el menú **Code** y la pestaña **Codespaces**.
+3. Crea un Codespace en esta rama y selecciona una máquina de 2 núcleos.
+4. Espera a que termine la configuración. Docker Compose inicia PostgreSQL, aplica migraciones y levanta la API y la web.
+5. En la pestaña **Ports**, abre el puerto 3000.
+6. Para obtener la clave privada del workspace, ejecuta en la terminal:
+   ```bash
+   cd football-intelligence
+   grep '^APP_ACCESS_KEY=' .env | cut -d= -f2-
+   ```
+   Copia el valor y pégalo en la pantalla de acceso. No compartas esa clave.
+7. Detén el Codespace cuando termines para no consumir horas de cómputo innecesariamente.
+
+La vista de Codespaces es un entorno de prueba privado y temporal; no sustituye un despliegue de producción con alojamiento y base de datos persistentes. Las cuentas personales de GitHub incluyen una cuota mensual gratuita, sujeta a límites de cómputo y almacenamiento.
+
 ## Requisitos
 Node.js 22+, npm 10+ y Docker Compose.
 
