@@ -1,0 +1,19 @@
+{
+  "name": "football-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "overrides": {
+    "postcss": "^8.5.23"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @football-intelligence/api & npm run dev --workspace @football-intelligence/web",
+    "build": "npm run build --workspace @football-intelligence/api && npm run build --workspace @football-intelligence/web",
+    "test": "npm run test --workspace @football-intelligence/api",
+    "typecheck": "npm run typecheck --workspace @football-intelligence/api && npm run typecheck --workspace @football-intelligence/web",
+    "setup": "node scripts/bootstrap.mjs"
+  }
+}

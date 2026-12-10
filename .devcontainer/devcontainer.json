@@ -1,0 +1,21 @@
+{
+  "name": "Football Intelligence",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 2
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Football Intelligence",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "cd football-intelligence && npm install --global npm@11.6.2 && npm install && npm run setup",
+  "postStartCommand": "bash football-intelligence/scripts/codespaces-start.sh",
+  "postAttachCommand": "bash football-intelligence/scripts/codespaces-start.sh",
+  "shutdownAction": "stopContainer"
+}

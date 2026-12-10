@@ -1,0 +1,60 @@
+name: Football Intelligence CI
+
+concurrency:
+  group: football-intelligence-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "football-intelligence/**"
+      - ".github/workflows/football-intelligence-ci.yml"
+  pull_request:
+    paths:
+      - "football-intelligence/**"
+      - ".github/workflows/football-intelligence-ci.yml"
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: football-intelligence
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: football-intelligence/package.json
+      - run: npm install --global npm@11.6.2
+      - run: npm install
+      - run: npm audit --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run setup
+      - run: docker compose config --quiet
+      - run: docker compose build
+      - run: docker compose up -d postgres
+      - run: docker compose run --rm migrate
+      - run: docker compose up -d api web
+      - run: |
+          api_ready=0
+          for attempt in $(seq 1 30); do
+            if docker compose exec -T api node -e "fetch('http://localhost:4000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"; then api_ready=1; break; fi
+            sleep 2
+          done
+          test "$api_ready" -eq 1
+          web_ready=0
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:3000 >/dev/null; then web_ready=1; break; fi
+            sleep 2
+          done
+          test "$web_ready" -eq 1
+          APP_KEY=$(grep '^APP_ACCESS_KEY=' .env | cut -d= -f2-)
+          curl -fsS -H "x-app-access-key: $APP_KEY" "http://localhost:3000/api/analysis/fixtures?date=2026-12-09" || { docker compose logs --no-color api web; exit 1; }
+          curl -fsS -H "x-app-access-key: $APP_KEY" "http://localhost:3000/api/private/settings" || { docker compose logs --no-color api web; exit 1; }
+      - if: always()
+        run: docker compose down -v
