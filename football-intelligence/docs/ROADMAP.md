@@ -23,6 +23,9 @@
 - [ ] xG, alineaciones, lesiones y suspensiones con fuentes verificables.
 - [ ] Feed de cuotas en vivo e histórico con timestamp y casa.
 - [ ] Calibración y validación por liga/mercado/temporada antes de habilitar value bets.
+- [x] Persistencia versionada de ejecuciones de entrenamiento y perfiles de calibración (migración 006).
+- [ ] Evaluación automática de predicciones al finalizar partidos y registro inmutable de métricas.
+- [ ] Entrenamiento walk-forward programado, comparación con versión activa y activación/rechazo automático.
 - [ ] Mercados de hándicap y props con datos suficientes.
 - [ ] Modelado de correlación para combinadas.
 
