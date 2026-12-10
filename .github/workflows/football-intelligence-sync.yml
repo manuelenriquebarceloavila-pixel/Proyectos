@@ -25,3 +25,5 @@ jobs:
         run: |
           curl --fail --silent --show-error --max-time 540 \
             "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync"
+
+# Retry after adding a non-partial fixture identity index for PostgREST upserts.
