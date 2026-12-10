@@ -1,4 +1,4 @@
-name: Publicar Mente Viajera en GitHub Pages
+name: Publicar sitios en GitHub Pages
 
 on:
   workflow_dispatch:
@@ -7,6 +7,7 @@ on:
       - main
     paths:
       - "mente-viajera/**"
+      - "football-intelligence-preview/**"
       - ".github/workflows/mente-viajera-build.yml"
 
 permissions:
@@ -34,9 +35,15 @@ jobs:
         working-directory: mente-viajera
         run: npm install
 
-      - name: Compilar para GitHub Pages
+      - name: Compilar Mente Viajera
         working-directory: mente-viajera
         run: npm run build -- --base=/Proyectos/
+
+      - name: Preparar sitio combinado
+        run: |
+          mkdir -p site/football-intelligence
+          cp -R mente-viajera/dist/. site/
+          cp -R football-intelligence-preview/. site/football-intelligence/
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
@@ -44,7 +51,7 @@ jobs:
       - name: Preparar archivos publicados
         uses: actions/upload-pages-artifact@v3
         with:
-          path: mente-viajera/dist
+          path: site
 
   deploy:
     environment:
