@@ -24,6 +24,6 @@ jobs:
       - name: Synchronize fixtures and results
         run: |
           curl --fail --silent --show-error --max-time 540 \
-            "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync"
+            "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-sync"
 
-# Retry after adding a non-partial fixture identity index for PostgREST upserts.
+# OpenLigaDB sync is throttled server-side and writes through the private service-role connection.
