@@ -1,5 +1,6 @@
 FROM node:22-alpine
 WORKDIR /app
+RUN npm install --global npm@11.6.2
 COPY package*.json ./
 RUN npm install
 COPY . .
