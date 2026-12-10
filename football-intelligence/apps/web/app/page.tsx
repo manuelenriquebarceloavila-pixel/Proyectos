@@ -10,7 +10,7 @@ type Bet = {
 type Settings = { currency: string; bankroll: string; risk_per_bet_pct: string; max_daily_exposure_pct: string };
 type Performance = { settled: number; won: number; lost: number; pending: number; voided: number; net_profit: string | number; yieldPct: number };
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API = "";
 const money = (value: number, currency = "COP") => new Intl.NumberFormat("es-CO", {
   style: "currency", currency, maximumFractionDigits: currency === "COP" ? 0 : 2
 }).format(value);
