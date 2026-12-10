@@ -21,6 +21,7 @@ app.get("/ready",async(_request,response)=>{
   response.status(200).json({status:"ready",dependencies:{postgresql:"ok"}});}
   catch{response.status(503).json({status:"not_ready",dependency:"postgresql"});}
 });
+app.use("/api",createRateLimiter(120,60_000));
 app.use("/api/private/sync",createRateLimiter(5,60_000));
 app.use("/api/fixtures",requirePrivateAccess,createRateLimiter(10,60_000),fixturesRouter);
 app.use("/api/analysis",requirePrivateAccess,analysisRouter);
