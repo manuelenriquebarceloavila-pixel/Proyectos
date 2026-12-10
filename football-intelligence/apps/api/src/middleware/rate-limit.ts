@@ -9,7 +9,7 @@ export function createRateLimiter(limit:number,windowMs:number){
   if(!bucket||bucket.resetAt<=now){bucket={count:0,resetAt:now+windowMs};buckets.set(key,bucket);}
   if(bucket.count>=limit){
    response.setHeader("Retry-After",Math.ceil((bucket.resetAt-now)/1000));
-   response.status(429).json({error:"RATE_LIMITED",message:"Too many synchronization requests. Try again later."});
+   response.status(429).json({error:"RATE_LIMITED",message:"Too many requests. Try again later."});
    return;
   }
   bucket.count++;
