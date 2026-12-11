@@ -156,7 +156,7 @@ function show(view){["matches","parlays"].forEach(v=>$(v+"View").classList.toggl
 document.querySelectorAll("[data-view]").forEach(x=>x.addEventListener("click",()=>show(x.dataset.view)));
 function matchCard(m){
  const mk=Array.isArray(m.markets)?m.markets:[],names={home_win:"Gana local",draw:"Empate",away_win:"Gana visita",over25:"Más 2.5 goles",btts:"Ambos marcan"};
- const marketHtml=mk.length?mk.map((x,i)=>'<div class="market '+(i===0?'best':'')+'"><small>'+esc(names[x.key]||x.selection||x.market||'Mercado')+'</small><b>'+pct(x.probability)+'</b></div>').join(""):'<div class="match-no-data">Historial insuficiente para generar probabilidades fiables.</div>'';
+ const marketHtml=mk.length?mk.map((x,i)=>'<div class="market '+(i===0?'best':'')+'"><small>'+esc(names[x.key]||x.selection||x.market||'Mercado')+'</small><b>'+pct(x.probability)+'</b></div>').join(""):'<div class="match-no-data">Historial insuficiente para generar probabilidades fiables.</div>';
  const modelStatus=m.status==="MODEL_SIGNAL"?"SEÑAL DEL MODELO":m.status==="LOW_CONFIDENCE"?"CONFIANZA BAJA":"HISTORIAL INSUFICIENTE";const status=m.fixtureStatus==="LIVE"?"EN VIVO":m.fixtureStatus==="FINISHED"?"FINALIZADO · "+modelStatus:modelStatus;
  const time=m.kickoffAt&&Number.isFinite(Date.parse(m.kickoffAt))?new Date(m.kickoffAt).toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}):"Hora pendiente";
  
