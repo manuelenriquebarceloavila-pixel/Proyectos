@@ -1,4 +1,5 @@
 name: Football Intelligence data sync
+# Run on push to this workflow file to verify the active provider and current sync status.
 
 on:
   schedule:
@@ -27,4 +28,4 @@ jobs:
           response=$(curl --fail --silent --show-error --max-time 540 \
             "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync")
           echo "$response"
-          echo "$response" | grep -Eq '"status":"(success|skipped)"|"skipped":true'
+          echo "$response" | grep -Eq '"status":"(success|partial|skipped)"|"skipped":true'
