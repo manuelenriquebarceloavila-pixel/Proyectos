@@ -219,7 +219,45 @@ body{background:#080f1b;color:#eef4fb;font-family:Inter,system-ui,-apple-system,
 .empty,.loading{background:#101d2e;border:1px solid #2a405a;border-radius:10px;color:#b2c2d4;padding:22px}
 @media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.ticket{position:static;grid-column:1/-1}.side{top:120px}}
 @media(max-width:700px){.top{height:56px}.fi-topnav{top:56px;height:43px}.layout{display:flex;flex-direction:column;padding:10px;gap:10px}.side{position:static;order:0}.side>.nav,.side>.league-list{display:none}.hero{padding:17px;align-items:flex-start}.hero h1{font-size:21px}.hero-badge{display:block;font-size:9px;padding:9px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field input,.field select{width:100%;min-width:0}.history-auto{grid-column:1/-1}.btn-primary-action{grid-column:1/-1;width:100%}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:9px}.stat small{font-size:8px}.stat b{font-size:19px}.marketrow{grid-template-columns:repeat(2,minmax(0,1fr))}.league-group-head{padding:13px}.league-group-matches{padding:7px}.matchbody{padding:12px}.teams{font-size:14px}.ticket{order:4}}
-.fixture-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 2px 10px}.fixture-section-title h2{font-size:18px;margin:3px 0;color:#f1f6fc}.fixture-section-title p{font-size:11px;color:#9db0c6;margin:0}.fixture-count-label{border:1px solid #35516d;background:#11243a;border-radius:7px;padding:7px 10px;color:#69e5af;font-size:9px;font-weight:900;white-space:nowrap}@media(max-width:700px){.fixture-section-title h2{font-size:16px}.fixture-section-title p{font-size:10px}}</style></head><body>
+.fixture-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 2px 10px}.fixture-section-title h2{font-size:18px;margin:3px 0;color:#f1f6fc}.fixture-section-title p{font-size:11px;color:#9db0c6;margin:0}.fixture-count-label{border:1px solid #35516d;background:#11243a;border-radius:7px;padding:7px 10px;color:#69e5af;font-size:9px;font-weight:900;white-space:nowrap}@media(max-width:700px){.fixture-section-title h2{font-size:16px}.fixture-section-title p{font-size:10px}}
+/* Responsive correction: stable three-column desktop and single-column mobile */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+.layout{width:100%;max-width:1500px;margin:0 auto;grid-template-columns:minmax(215px,250px) minmax(0,1fr) minmax(270px,320px);gap:16px;padding:20px clamp(10px,1.6vw,24px)}
+.layout>*,main{min-width:0}
+.hero,.side,.ticket,.panel,.match,.league-group{min-width:0;max-width:100%}
+.filters{align-items:stretch}
+.field{min-width:0}
+.field input,.field select{max-width:100%}
+.league-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.league-group-name{min-width:0;overflow-wrap:anywhere}
+.matchhead{flex-wrap:wrap}
+@media(max-width:1180px){
+ .layout{grid-template-columns:minmax(190px,230px) minmax(0,1fr)}
+ .ticket{grid-column:2;position:static;order:3}
+ .side{grid-row:auto;position:static}
+}
+@media(max-width:760px){
+ .top{height:auto;min-height:60px;gap:10px;flex-wrap:wrap;padding:12px}
+ .topright{font-size:10px;flex-wrap:wrap}
+ .layout{display:flex;flex-direction:column;width:100%;padding:10px;gap:12px}
+ main{width:100%;order:1}
+ .side{width:100%;order:2;position:static}
+ .ticket{width:100%;order:3;position:static}
+ .hero{padding:16px;min-height:0}
+ .hero h1{font-size:22px}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .filters .btn{grid-column:1/-1;width:100%}
+ .field input,.field select{width:100%;min-width:0}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stat{padding:9px;overflow-wrap:anywhere}
+ .stat b{font-size:18px}
+ .marketrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .teams{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);font-size:13px}
+ .matchhead{align-items:flex-start}
+ .league-group-head{align-items:flex-start}
+ .parlays{grid-template-columns:1fr}
+}
+</style></head><body>
 <header class="top"><div class="brand">FOOTBALL <span>INTELLIGENCE</span></div><div class="topright"><span class="live-dot"></span> MOTOR DE PRONÓSTICOS <span id="status">CONECTANDO</span></div></header>
 <nav class="fi-topnav"><span class="topnav-label">CENTRO DEPORTIVO</span><button class="topnav-item active" data-view="matches">▦ JORNADA</button><button class="topnav-item" data-view="parlays">✦ COMBINADAS</button><span class="topnav-spacer"></span><span class="topnav-live"><i></i> DATOS DEPORTIVOS</span></nav>
 <div class="layout">
