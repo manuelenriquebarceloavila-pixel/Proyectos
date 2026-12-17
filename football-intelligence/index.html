@@ -161,7 +161,7 @@ body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1c5732 0%,
 const API="https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis";const $=id=>document.getElementById(id);let current=null;
 const today=new Date();const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);$("date").value=localDate;
 const pct=n=>(Number(n)*100).toFixed(1)+"%";const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LEAGUE_PRIORITY=["Premier League","Champions League","La Liga","Primera División","Serie A","Bundesliga","Ligue 1","Europa League","DFB Pokal","2. Fußball-Bundesliga","3. Liga"];
+const LEAGUE_PRIORITY=["Premier League","La Liga","LaLiga","Primera División","Serie A","Bundesliga","Ligue 1","Champions League","Europa League","DFB Pokal","2. Fußball-Bundesliga","3. Liga"];
 function leagueRank(name){const n=String(name??"").toLowerCase();const i=LEAGUE_PRIORITY.findIndex(x=>n.includes(x.toLowerCase()));return i<0?LEAGUE_PRIORITY.length:i;}
 function show(view){["matches","parlays"].forEach(v=>$(v+"View").classList.toggle("hidden",v!==view));document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x.dataset.view===view));}
 document.querySelectorAll("[data-view]").forEach(x=>x.addEventListener("click",()=>show(x.dataset.view)));
