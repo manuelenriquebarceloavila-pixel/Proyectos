@@ -1,5 +1,5 @@
 name: Football Intelligence data sync
-# Validate the active football data provider after each workflow change.
+# Verify API-Football sync and league coverage after backend changes.
 
 on:
   schedule:
