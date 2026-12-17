@@ -1,5 +1,5 @@
 name: Football Intelligence data sync
-# Verify API-Football sync and league coverage after backend changes.
+# Keep the primary league sync verified and scheduled every six hours.
 
 on:
   schedule:
