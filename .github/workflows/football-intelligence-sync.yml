@@ -23,7 +23,8 @@ jobs:
     steps:
       - name: Synchronize fixtures and results
         run: |
-          curl --fail --silent --show-error --max-time 540 \
-            "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-sync"
-
-# OpenLigaDB sync is throttled server-side and writes through the private service-role connection.
+          set -euo pipefail
+          response=$(curl --fail --silent --show-error --max-time 540 \
+            "https://xhnumwhvkbxdzeewthgk.supabase.co/functions/v1/football-analysis?action=sync")
+          echo "$response"
+          echo "$response" | grep -Eq '"status":"(success|skipped)"|"skipped":true'
