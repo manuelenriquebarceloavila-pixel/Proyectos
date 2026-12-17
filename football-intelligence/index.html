@@ -170,7 +170,56 @@ body{background:radial-gradient(ellipse at 50% -20%,#1a2d4a 0,#0a1220 48%,#070c1
 .league-group-matches{display:grid;gap:10px;padding:11px}
 .league-group-matches .match{margin:0}
 @media(max-width:600px){.league-group-head{padding:13px}.league-group-name{font-size:12px}.league-group-count{font-size:9px}.league-group-matches{padding:8px;gap:8px}}
-</style></head><body>
+
+/* Full sportsbook-style visual system override */
+:root{color-scheme:dark;--bg:#080f1b;--panel:#101c2d;--panel2:#17283e;--line:#293e59;--muted:#9aacc3;--green:#19d68b;--lime:#b5ed45;--gold:#f4c45e;--red:#ff6978}
+body{background:#080f1b;color:#eef4fb;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.top{height:62px;background:#091321;border-bottom:1px solid #263a53;padding:0 clamp(14px,2vw,30px)}
+.brand{font-size:20px;letter-spacing:-.6px}.brand span{color:#2fe19b}
+.topright{font-size:10px;font-weight:800;letter-spacing:.7px}
+.fi-topnav{top:62px;height:48px;background:#101e30;border-bottom:1px solid #2a405c;padding:0 clamp(14px,2vw,30px);gap:5px}
+.topnav-label{color:#7189a5}.topnav-item{font-size:11px;padding:0 18px}.topnav-item.active{color:#5be5ad;background:#162b41;border-bottom:3px solid #28d993}
+.topnav-live{color:#9cb1c9;font-size:9px;font-weight:900;letter-spacing:1px}
+.layout{max-width:1600px;grid-template-columns:230px minmax(0,1fr) 285px;gap:14px;padding:16px}
+.side,.ticket,.panel{background:#101b2b;border:1px solid #293d57;border-radius:12px;box-shadow:0 8px 26px #0002}
+.side{top:124px;padding:15px}.side h3,.ticket h3{color:#91a8c2;font-size:10px;letter-spacing:1.2px}
+.nav{border-radius:8px;color:#b8c8da;font-weight:650}.nav.active{background:#17334a;color:#5be4ad}.nav:hover{background:#1a2e45}
+.league-list{border-color:#293d57}.league{padding:9px 8px;border-radius:7px;color:#b6c6d9}.league.selected,.league:hover{background:#19344a;color:#62e7b0}
+.hero{background:linear-gradient(110deg,#142b43 0%,#17374a 58%,#164237 100%);border:1px solid #31556d;border-radius:13px;padding:23px 25px;box-shadow:0 12px 28px #0003}
+.eyebrow{color:#66e5ae;font-size:10px;letter-spacing:1.6px}.hero h1{font-size:clamp(22px,2vw,29px);font-weight:900;letter-spacing:-.7px}.hero p{color:#b6c9dc;font-size:12px}
+.hero-badge{background:#0d1c2b;border:1px solid #41627a;border-radius:10px;padding:13px 16px;color:#c3d4e5;font-size:10px;font-weight:800}.hero-badge b{color:#64e5ad;font-size:13px}
+.filters{background:#101c2c;border:1px solid #2a405a;border-radius:12px;padding:13px;margin-bottom:13px;align-items:end}
+.field{color:#9fb2c8;font-size:10px;font-weight:800;letter-spacing:.5px}.field input,.field select{background:#091625;border:1px solid #304862;border-radius:8px;color:#f0f5fb;min-height:41px}
+.history-auto{background:#10283a;border:1px solid #31566b;border-radius:8px;padding:7px 12px}.history-auto b{color:#64e5ad}.history-auto small{color:#a9bed0}
+.btn-primary-action,.btn{background:linear-gradient(105deg,#18c987,#9bdc54);color:#06180f;border-radius:8px;font-weight:950;letter-spacing:.35px;min-height:41px;box-shadow:0 6px 17px #20d68a25}
+.stats{gap:9px}.stat{background:linear-gradient(145deg,#14253b,#101c2d);border:1px solid #2b415c;border-radius:10px;padding:13px}.stat small{color:#9cb0c7;font-weight:800;letter-spacing:.7px}.stat b{font-size:23px;color:#f5f8fc}
+.tabs{border-color:#2a4059}.tab{color:#9aacc2;font-size:11px;font-weight:850;letter-spacing:.4px}.tab.active{color:#5be4ad;border-color:#28d993}
+#matchesView{min-width:0}
+.match{background:#101e30;border:1px solid #2a415d;border-radius:11px;box-shadow:0 7px 20px #0002;margin:0;overflow:hidden}
+.matchhead{background:#162940;border-bottom:1px solid #2b435f;padding:11px 15px}
+.competition-chip{background:#1b3851;border:1px solid #385a76;color:#c9d9e9;border-radius:5px;font-size:10px;font-weight:900;letter-spacing:.5px;padding:5px 8px}
+.match-status{color:#a9bdd1;font-size:10px;font-weight:800}
+.matchbody{padding:16px}.teams{font-size:16px;font-weight:900;color:#f4f7fc}.vs{display:inline-grid;place-items:center;background:#0b1929;border:1px solid #304a66;border-radius:6px;color:#68e6b0;padding:4px 8px;font-size:10px}
+.time{color:#93a9c1;font-size:10px;font-weight:750;margin:10px 0}
+.marketrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.market{background:#0b1929;border:1px solid #304761;border-radius:8px;min-height:66px;padding:10px}
+.market.best{background:linear-gradient(145deg,#103a32,#102b2e);border-color:#288966}
+.market small{color:#a9bdd1;font-size:10px;font-weight:800}.market b{display:block;color:#65e5ad;font-size:18px;font-weight:950;margin-top:4px}
+.match-no-data{background:#0b1929;border:1px dashed #3a4c62;border-radius:8px;color:#a7b8cb;padding:13px;font-size:11px}
+.league-group{margin:0 0 12px;background:#0e1a2a;border:1px solid #2b425e;border-radius:11px;overflow:hidden}
+.league-group-head{padding:14px 16px;background:linear-gradient(100deg,#192e47,#12243a);border-bottom:1px solid transparent}
+.league-group[open]>.league-group-head{border-bottom-color:#2a405a}
+.league-group-name{font-size:13px;letter-spacing:.2px}.league-chevron{background:#0b1a2a;color:#60e4ac}
+.league-group-count{background:#0c1b2b;border:1px solid #2e4965;border-radius:20px;padding:5px 9px;color:#a9bed2}
+.league-group-matches{padding:10px;gap:9px}
+.ticket{padding:16px;height:max-content;position:sticky;top:124px}
+.ticket .big{color:#62e5ad;font-size:34px;font-weight:950}
+.ticket .warning{background:#2b2516;border:1px solid #5c4b28;color:#dfc78e;border-radius:8px;padding:10px;font-size:10px;line-height:1.5}
+.footer{color:#8196ae;font-size:10px;border-top:1px solid #263b55;margin-top:18px;padding-top:13px}
+.empty,.loading{background:#101d2e;border:1px solid #2a405a;border-radius:10px;color:#b2c2d4;padding:22px}
+@media(max-width:1050px){.layout{grid-template-columns:190px minmax(0,1fr)}.ticket{position:static;grid-column:1/-1}.side{top:120px}}
+@media(max-width:700px){.top{height:56px}.fi-topnav{top:56px;height:43px}.layout{display:flex;flex-direction:column;padding:10px;gap:10px}.side{position:static;order:0}.side>.nav,.side>.league-list{display:none}.hero{padding:17px;align-items:flex-start}.hero h1{font-size:21px}.hero-badge{display:block;font-size:9px;padding:9px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field input,.field select{width:100%;min-width:0}.history-auto{grid-column:1/-1}.btn-primary-action{grid-column:1/-1;width:100%}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stat{padding:9px}.stat small{font-size:8px}.stat b{font-size:19px}.marketrow{grid-template-columns:repeat(2,minmax(0,1fr))}.league-group-head{padding:13px}.league-group-matches{padding:7px}.matchbody{padding:12px}.teams{font-size:14px}.ticket{order:4}}
+.fixture-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:14px 2px 10px}.fixture-section-title h2{font-size:18px;margin:3px 0;color:#f1f6fc}.fixture-section-title p{font-size:11px;color:#9db0c6;margin:0}.fixture-count-label{border:1px solid #35516d;background:#11243a;border-radius:7px;padding:7px 10px;color:#69e5af;font-size:9px;font-weight:900;white-space:nowrap}@media(max-width:700px){.fixture-section-title h2{font-size:16px}.fixture-section-title p{font-size:10px}}</style></head><body>
 <header class="top"><div class="brand">FOOTBALL <span>INTELLIGENCE</span></div><div class="topright"><span class="live-dot"></span> MOTOR DE PRONÓSTICOS <span id="status">CONECTANDO</span></div></header>
 <nav class="fi-topnav"><span class="topnav-label">CENTRO DEPORTIVO</span><button class="topnav-item active" data-view="matches">▦ JORNADA</button><button class="topnav-item" data-view="parlays">✦ COMBINADAS</button><span class="topnav-spacer"></span><span class="topnav-live"><i></i> DATOS DEPORTIVOS</span></nav>
 <div class="layout">
@@ -180,7 +229,8 @@ body{background:radial-gradient(ellipse at 50% -20%,#1a2d4a 0,#0a1220 48%,#070c1
 <section class="filters"><label class="field">Desde la fecha<input type="date" id="date"></label><label class="field">Liga / competición<select id="league"><option value="all">Todas las ligas</option></select></label><div class="history-auto"><span class="history-pulse"></span><div><b>HISTORIAL AUTOMÁTICO</b><small>El motor selecciona la muestra óptima por equipo</small></div></div><button class="btn btn-primary-action" id="run"><span>✦</span> ACTUALIZAR Y ANALIZAR</button></section>
 
 <section class="stats"><div class="stat"><small>PARTIDOS EN AGENDA</small><b id="count">—</b></div><div class="stat"><small>CON HISTORIAL SUFICIENTE</small><b id="covered">—</b></div><div class="stat"><small>COMBINADAS GENERADAS</small><b id="parlaycount">—</b></div></section>
-<div class="tabs"><div class="tab active" data-view="matches">Todos los partidos</div><div class="tab" data-view="parlays">4 opciones de parley</div></div>
+<div class="tabs"><div class="tab active" data-view="matches">TODOS LOS PARTIDOS</div><div class="tab" data-view="parlays">COMBINADAS</div></div>
+<div class="fixture-section-title"><div><span class="eyebrow">CENTRO DE APUESTAS · PRONÓSTICOS</span><h2>Partidos por competición</h2><p>Despliega cada liga para consultar sus encuentros y mercados disponibles.</p></div><span class="fixture-count-label" id="fixtureGroupCount">LIGAS: —</span></div>
 <section id="matchesView"><div class="loading">Consultando partidos y estadísticas…</div></section>
 <section id="parlaysView" class="hidden"><div id="parlays" class="parlays"></div></section>
 
@@ -216,7 +266,7 @@ $("leagues").innerHTML=leagues.length?leagues.map(l=>'<div class="league '+(Stri
 document.querySelectorAll("[data-league]").forEach(el=>el.addEventListener("click",()=>{$("league").value=el.dataset.league;load()}));
 const orderedMatches=[...(d.matches||[])].sort((a,b)=>leagueRank(a.competition)-leagueRank(b.competition)||String(a.kickoffAt).localeCompare(String(b.kickoffAt)));
 const groupedMatches=new Map();orderedMatches.forEach(m=>{const key=m.competition||"Otras competiciones";if(!groupedMatches.has(key))groupedMatches.set(key,[]);groupedMatches.get(key).push(m)});
-$("matchesView").innerHTML=orderedMatches.length?[...groupedMatches.entries()].map(([name,items],index)=>'<details class="league-group" '+(index===0?'open':'')+'><summary class="league-group-head"><span class="league-group-name"><span class="league-chevron">›</span>'+esc(name)+'</span><span class="league-group-count">'+items.length+' '+(items.length===1?'PARTIDO':'PARTIDOS')+'</span></summary><div class="league-group-matches">'+items.map(matchCard).join("")+'</div></details>').join(""):'<div class="empty">No hay partidos registrados para esta fecha. Cambia la fecha o sincroniza el calendario.</div>';
+$("fixtureGroupCount").textContent="LIGAS: "+groupedMatches.size;$("matchesView").innerHTML=orderedMatches.length?[...groupedMatches.entries()].map(([name,items],index)=>'<details class="league-group" '+(index===0?'open':'')+'><summary class="league-group-head"><span class="league-group-name"><span class="league-chevron">›</span>'+esc(name)+'</span><span class="league-group-count">'+items.length+' '+(items.length===1?'PARTIDO':'PARTIDOS')+' · VER '+(index===0?'MENOS':'PARTIDOS')+'</span></summary><div class="league-group-matches">'+items.map(matchCard).join("")+'</div></details>').join(""):'<div class="empty">No hay partidos registrados para esta fecha. Cambia la fecha o sincroniza el calendario.</div>';
 $("parlays").innerHTML=d.parlays?.length?d.parlays.map(parlayCard).join(""):'<div class="empty">No hay suficientes partidos con historial para construir 4 opciones de parley.</div>';
 const bestCandidates=(d.matches??[]).filter(m=>m.recommendation&&Number.isFinite(m.recommendation.probability));if(bestCandidates.length){const best=bestCandidates.sort((a,b)=>b.recommendation.probability-a.recommendation.probability)[0];$("bestprob").textContent=pct(best.recommendation.probability);$("bestpick").textContent=best.homeTeam+" vs "+best.awayTeam+" · "+best.recommendation.selection}else{$("bestprob").textContent="—";$("bestpick").textContent="Sin historial suficiente para estimar"}
 }catch(e){$("status").textContent="ERROR";$("matchesView").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}finally{b.disabled=false;b.innerHTML="<span>✦</span> ANALIZAR TODO"}}
