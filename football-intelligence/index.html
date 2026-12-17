@@ -157,6 +157,19 @@ body{background:radial-gradient(ellipse at 50% -20%,#1a2d4a 0,#0a1220 48%,#070c1
 .market{background:#0b1728;border:1px solid #2d435e;border-radius:9px;min-height:73px}.market.best{background:linear-gradient(145deg,#123b32,#102a2a);border-color:#2e9d77}.market b{color:#68e6ae;font-size:17px}.market small{color:#b5c3d6}
 .match-status{background:#0d1929;border-color:#344b67}.competition-chip{background:#1a3149;border-color:#3c5874;color:#d0e0f4}.summary,.analysis-summary,.parlay{background:#111e30;border:1px solid #2c405a;border-radius:14px}#engineinfo{color:#9fb2ca;font-size:11px}
 @media(max-width:720px){.layout{gap:10px}.hero{padding:18px}.filters{padding:12px}.history-auto{width:100%}.btn-primary-action{width:100%}.marketrow{gap:7px}.market{min-width:0}}
+
+/* Collapsible competition sections */
+.league-group{margin:0 0 13px;border:1px solid #2b405b;border-radius:13px;background:#101b2c;overflow:hidden}
+.league-group-head{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;cursor:pointer;background:linear-gradient(100deg,#172b43,#132337);user-select:none}
+.league-group-head::-webkit-details-marker{display:none}
+.league-group-head:hover{background:linear-gradient(100deg,#1b3650,#172b42)}
+.league-group-name{display:flex;align-items:center;gap:11px;color:#f1f6ff;font-weight:850;font-size:14px}
+.league-chevron{display:grid;place-items:center;width:23px;height:23px;border:1px solid #3a5674;border-radius:7px;color:#61e3aa;font-size:22px;line-height:15px;transition:transform .18s ease}
+.league-group[open] .league-chevron{transform:rotate(90deg)}
+.league-group-count{color:#83a0bc;font-size:10px;font-weight:900;letter-spacing:.8px;white-space:nowrap}
+.league-group-matches{display:grid;gap:10px;padding:11px}
+.league-group-matches .match{margin:0}
+@media(max-width:600px){.league-group-head{padding:13px}.league-group-name{font-size:12px}.league-group-count{font-size:9px}.league-group-matches{padding:8px;gap:8px}}
 </style></head><body>
 <header class="top"><div class="brand">FOOTBALL <span>INTELLIGENCE</span></div><div class="topright"><span class="live-dot"></span> MOTOR DE PRONÓSTICOS <span id="status">CONECTANDO</span></div></header>
 <nav class="fi-topnav"><span class="topnav-label">CENTRO DEPORTIVO</span><button class="topnav-item active" data-view="matches">▦ JORNADA</button><button class="topnav-item" data-view="parlays">✦ COMBINADAS</button><span class="topnav-spacer"></span><span class="topnav-live"><i></i> DATOS DEPORTIVOS</span></nav>
@@ -202,7 +215,8 @@ leagueSel.innerHTML='<option value="all">Todas las ligas</option>'+leagues.map(l
 $("leagues").innerHTML=leagues.length?leagues.map(l=>'<div class="league '+(String(l.id)===$("league").value?"selected":"")+'" data-league="'+esc(l.id)+'">'+esc(l.name)+'</div>').join(""):'<div class="league">No hay ligas en esta fecha</div>';
 document.querySelectorAll("[data-league]").forEach(el=>el.addEventListener("click",()=>{$("league").value=el.dataset.league;load()}));
 const orderedMatches=[...(d.matches||[])].sort((a,b)=>leagueRank(a.competition)-leagueRank(b.competition)||String(a.kickoffAt).localeCompare(String(b.kickoffAt)));
-$("matchesView").innerHTML=orderedMatches.length?orderedMatches.map(matchCard).join(""):'<div class="empty">No hay partidos registrados para esta fecha. Cambia la fecha o sincroniza el calendario.</div>';
+const groupedMatches=new Map();orderedMatches.forEach(m=>{const key=m.competition||"Otras competiciones";if(!groupedMatches.has(key))groupedMatches.set(key,[]);groupedMatches.get(key).push(m)});
+$("matchesView").innerHTML=orderedMatches.length?[...groupedMatches.entries()].map(([name,items],index)=>'<details class="league-group" '+(index===0?'open':'')+'><summary class="league-group-head"><span class="league-group-name"><span class="league-chevron">›</span>'+esc(name)+'</span><span class="league-group-count">'+items.length+' '+(items.length===1?'PARTIDO':'PARTIDOS')+'</span></summary><div class="league-group-matches">'+items.map(matchCard).join("")+'</div></details>').join(""):'<div class="empty">No hay partidos registrados para esta fecha. Cambia la fecha o sincroniza el calendario.</div>';
 $("parlays").innerHTML=d.parlays?.length?d.parlays.map(parlayCard).join(""):'<div class="empty">No hay suficientes partidos con historial para construir 4 opciones de parley.</div>';
 const bestCandidates=(d.matches??[]).filter(m=>m.recommendation&&Number.isFinite(m.recommendation.probability));if(bestCandidates.length){const best=bestCandidates.sort((a,b)=>b.recommendation.probability-a.recommendation.probability)[0];$("bestprob").textContent=pct(best.recommendation.probability);$("bestpick").textContent=best.homeTeam+" vs "+best.awayTeam+" · "+best.recommendation.selection}else{$("bestprob").textContent="—";$("bestpick").textContent="Sin historial suficiente para estimar"}
 }catch(e){$("status").textContent="ERROR";$("matchesView").innerHTML='<div class="empty">'+esc(e.message)+'</div>'}finally{b.disabled=false;b.innerHTML="<span>✦</span> ANALIZAR TODO"}}
