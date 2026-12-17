@@ -1,5 +1,5 @@
 name: Football Intelligence data sync
-# Keep the primary league sync verified and scheduled every six hours.
+# Sync primary competitions plus ESPN LaLiga fallback every six hours.
 
 on:
   schedule:
